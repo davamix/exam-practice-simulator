@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | v0.5, agreed |
+| **Status** | v0.6, agreed |
 | **Last updated** | 2026-12-07 |
 | **Releases** | None yet |
 
@@ -181,7 +181,7 @@ Requirements are grouped by area. Each area has its own ID prefix:
 | QB-1 | On the main screen, the user imports a question file by choosing a JSON file from their computer. | Requested |
 | QB-2 | The app accepts every file that follows [Appendix A](#appendix-a-question-file-format), whatever its course. | Requested |
 | QB-3 | The app refuses a file whose `version` it doesn't support, and the message says which version the file has and which the app supports. Version 1 is the only supported one. | Requested |
-| QB-4 | The app refuses a file that isn't valid JSON, or that breaks a rule marked "checked" in Appendix A. The message says what is wrong with the first problem found, and names the question's ID when the problem is in a question. | Agreed |
+| QB-4 | The app refuses a file that the browser can't read, that isn't valid JSON, or that breaks a rule marked "checked" in Appendix A. The message says what is wrong with the first problem found, and names the question's ID when the problem is in a question. | Agreed |
 | QB-5 | A refused file changes nothing: the question bank and the test length stay as they were. | Agreed |
 | QB-6 | Importing a course's file again replaces that course's questions. No question is ever in the bank twice. | Requested |
 | QB-7 | The question bank holds one course at a time: importing another course's file replaces the current one. | Agreed |
@@ -390,6 +390,7 @@ The backlog: ideas no release plans yet, listed so they are not lost. An idea pi
 | 0.3 | 2026-12-07 | Second review: Q2 and Q9 answered, with four navigation actions during a test. TQ-7 agreed. Added TQ-19 to TQ-22. TQ-12, TQ-15, TQ-17, the glossary, the example and the test screen changed to match. New question Q10. |
 | 0.4 | 2026-12-07 | Third review: Q3 to Q8 and Q10 answered as drafted, and every remaining proposal agreed as written. Added NF-13, from Q7. The specification is agreed. |
 | 0.5 | 2026-12-07 | From the P2 spec review (P2 Q1 and Q2): in Appendix A, a text with only spaces counts as empty, and the `explanation` fields must be present, even when they are null. |
+| 0.6 | 2026-12-07 | From the P3 spec review (P3 Q1): QB-4 also covers a file that the browser can't read. |
 
 ---
 
