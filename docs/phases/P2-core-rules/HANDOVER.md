@@ -29,7 +29,7 @@ Only the documents exist. SPEC.md is agreed, with no open question. No code is w
 
 ## Next steps
 
-1. T3: the test session, with the table of SPEC.md §4.3.4, the random walks and the deliberate bugs.
+1. T4: marking and the score, with their tests and deliberate bugs.
 
 ## Tasks
 
@@ -39,7 +39,7 @@ The task IDs come from SPEC.md §7.
 |---|---|---|
 | T1 | Done | 31 deliberate bugs, all caught |
 | T2 | Done | 19 deliberate bugs, all caught |
-| T3 | To do | |
+| T3 | Done | 42 deliberate bugs, all caught |
 | T4 | To do | |
 | T5 | To do | |
 | T6 | To do | |
@@ -86,6 +86,15 @@ Newest first.
     - N from the stem's wording: "uses the options marked correct, whatever the stem says".
   - Test length (10), in `test-length.test.ts`: 64 instead of 65, or 65 for a smaller bank, by the tests of the default; accepting 0 or 251, refusing 1 or 250, and not trimming, by the tests of those entries; three looser ways to read a number, by "refuses an entry that isn't only digits".
   - Draw (9), in `draw.test.ts`: taking the questions before shuffling, not shuffling them, repeating one, or leaving one out, by the test of equal chances and the example's draw; options not shuffled, in the same order for every question, shuffled before the questions, or with another random source, by the example's draw; options shuffled inside the bank, also by the test with the frozen bank.
+  - Test session (42), in `test-session.test.ts`:
+    - Each condition of SPEC.md §4.3.4 removed, one at a time, and also first and previous that need an answer, final that looks only at the current question or needs the final one too, and finish from any question: the group of tests of that action.
+    - More than N selected, a selected option disabled, single-choice that adds or can be cleared, multi-select that replaces, an unknown key accepted, a new object when nothing changes: the two groups on selecting.
+    - The selection lost on leaving, on arriving or only when incomplete: "going away from a question and back".
+    - `finalReached` lost on going back, never set, or set one question early: "going straight to the final question". False in a test of length 1: "a test of length 1".
+    - The options in the file's order, a wrong position, or the view telling which option is correct: "the view of a test".
+    - The session or a selection changed in place: almost every test, because the sessions are frozen.
+    - The random walks caught 21 of the 42 as well, none of them alone.
+  - Six of the session's bugs first stopped the test file from loading, so no test had caught them (KF-20). The setup was moved into the tests, and all 42 were run again.
 
 ### 2026-12-07 (review)
 

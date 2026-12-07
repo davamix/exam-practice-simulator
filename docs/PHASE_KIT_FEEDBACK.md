@@ -22,6 +22,7 @@ New problems are added as they are found, with the next `KF-n`.
 | KF-7 | Medium | `phase-docs`, `phase-close` | No step for a SPEC question that a measurement answers |
 | KF-8 | Medium | `doc-review`, `plan-draft`, `phase-close` | The README's status goes out of date |
 | KF-9 | Medium | `phase-close`, contract §9 | Feedback for the kit is collected only at a phase's close, and only as issues |
+| KF-20 | Medium | `deliberate_bugs.py` | A test file that doesn't load counts as a caught bug |
 | KF-10 | Low | The kit's repository, `project-init` | No `.gitattributes`, so line endings change on Windows |
 | KF-11 | Low | `deliberate_bugs.py` | Vitest's and Playwright's test names start with "ts" |
 | KF-12 | Low | `deliberate-bugs` | A bug that the compiler must catch can't count as caught |
@@ -31,6 +32,7 @@ New problems are added as they are found, with the next `KF-n`.
 | KF-16 | Low | README, `project-init` | "Stop before each phase" doesn't map clearly to a gate |
 | KF-17 | Low | README | Adding the marketplace looks like installing the plugin |
 | KF-19 | Low | `phase-docs` | It doesn't read the decisions in an earlier phase's SPEC |
+| KF-21 | Low | HANDOVER template | The prompt talks about the `deviation` gate as if it were on |
 | KF-18 | Idea | The whole process | A lot of process for a small project |
 
 KF-1 to KF-4 and KF-11 have a patch that was tried: see [the appendix](#appendix-patch-for-deliberate_bugspy).
@@ -89,6 +91,12 @@ KF-1 to KF-4 and KF-11 have a patch that was tried: see [the appendix](#appendix
 - **What happened:** problems turn up in every skill, from the first one on, but only `phase-close` asks for them. By then they have to be remembered. The only destination is a GitHub issue for each. For this project, the user asked for a document instead.
 - **Suggested change:** give feedback a place in the contract, such as a file like this one that any skill can add to when it finds something. `phase-close` then reviews it, and offers to file issues.
 
+### KF-20: a test file that doesn't load counts as a caught bug
+
+- **What happened:** 6 of 42 bugs were reported as `caught by test-session.test.ts > tests/core/test-session.test.ts`. No test had run: the bug made the file's own setup code throw while Vitest loaded it. It was noticed only by reading the names, because the total said `caught 42 of 42`. The setup was moved into the tests, and named tests then caught all six.
+- **Cause:** Vitest reports a file that doesn't load as one failed test, with the file's path as both `classname` and `name`. The script already leaves out pytest's version of this, the message `collection failure`, but not Vitest's.
+- **Suggested change:** leave out a failed case whose `name` equals its `classname`, so the bug is reported as `failed with no failing test found`. In the skill, say that a test's setup belongs inside the test. The appendix's patch doesn't cover this.
+
 ## Low
 
 ### KF-10: no `.gitattributes`, so line endings change on Windows
@@ -136,6 +144,11 @@ KF-1 to KF-4 and KF-11 have a patch that was tried: see [the appendix](#appendix
 
 - **What happened:** step 4 collects lessons from three sections of the earlier phases' HANDOVER.md. P1's decisions P1-D1 to P1-D5 are in its SPEC.md §4.5 instead, as contract §3 says for decisions taken while writing it. Two of them matter to P2: `shuffle` already exists for its draw (P1-D2), and how files import each other (P1-D3). They were found only because Claude also read P1's SPEC.
 - **Suggested change:** add "SPEC.md §4.5" to the sections that step 4 reads.
+
+### KF-21: the handover's prompt talks about the `deviation` gate as if it were on
+
+- **What happened:** the prompt says "follow the review gates in CLAUDE.md: with the deviation gate on, stop and ask me before changing course". This project's gates don't include `deviation`. The sentence can be read as "if it is on", or as the user saying that it is on, and the contract lets a prompt change the gates for its session. The same goes for "with the pr gate on".
+- **Suggested change:** "if the deviation gate is on", or have `phase-docs` write the prompt for the gates the project has.
 
 ## Ideas
 
