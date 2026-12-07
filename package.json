@@ -8,8 +8,10 @@
     "node": ">=24"
   },
   "scripts": {
+    "dev": "vite",
     "typecheck": "tsc -b",
-    "test": "node scripts/vitest.ts run"
+    "test": "node scripts/vitest.ts run",
+    "build": "vite build"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
