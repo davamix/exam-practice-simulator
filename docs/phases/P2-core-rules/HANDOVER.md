@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Not started. SPEC.md is agreed. |
+| **Status** | In progress |
 | **Spec** | [SPEC.md](SPEC.md), version v0.2 |
 | **Branch** | `phase/p2-core-rules` |
 | **Last session** | 2026-12-07 |
