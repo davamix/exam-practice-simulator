@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | In progress |
+| **Status** | In progress: all tasks done; pull request [#2](https://github.com/davamix/exam-practice-simulator/pull/2) is open |
 | **Spec** | [SPEC.md](SPEC.md), version v0.2 |
 | **Branch** | `phase/p2-core-rules` |
 | **Last session** | 2026-12-07 |
@@ -19,17 +19,23 @@ Start or continue phase P2 (Core rules) of exam-practice-simulator.
 1. Use the phase-kit:phase-start skill for P2. Read only docs/phases/P2-core-rules/HANDOVER.md and SPEC.md; they contain everything needed.
 2. Carry on from "Next steps" in the handover. Work through the tasks in SPEC.md §7 in order, on branch phase/p2-core-rules. Commit after each task, once the checks pass.
 3. Follow SPEC.md. If something in it is wrong or unclear, follow the review gates in CLAUDE.md: with the deviation gate on, stop and ask me before changing course. Record every decision or deviation in the handover.
-4. This phase is only src/core and its tests: nothing changes on the screen. Each task includes its deliberate bugs (SPEC.md §6.1), run with the patched copy of the kit's script that CLAUDE.md's Environment describes. If you need a document other than these two, note it in the handover as a gap.
-5. Before the session ends, or once all tasks are done, use the phase-kit:handover skill. When the done criteria pass, it opens the pull request; with the pr gate on, wait for me to merge it.
+4. All tasks are done, and pull request #2 is open. It may have been merged, or have review comments: check first with `gh pr view 2 --comments`. Once it is merged, use the phase-kit:phase-close skill. A change to the code needs its deliberate bugs too, run with the patched copy of the kit's script that CLAUDE.md's Environment describes.
+5. Before the session ends, use the phase-kit:handover skill. With the pr gate on, wait for me to merge the pull request. Don't start P3 or its documents without my confirmation.
 ```
 
 ## Current state
 
-Only the documents exist. SPEC.md is agreed, with no open question. No code is written, and the branch doesn't exist yet.
+Every rule of the app is in `src/core`, with the interfaces of SPEC.md §4.2 as written there. P3 can draw the screens on `updateApp`, `viewTest` and the types of `app-state.ts`. Nothing changed on the screen.
+
+`npm run check` passes on the user's PC: the type check, 232 core and tool tests, 6 app tests and the content check. The example gives 3 of 4, 75%, and m02-q02 failed. All 137 deliberate bugs are caught, and the real question file is accepted with the counts of SPEC.md §6.2.
+
+Pull request [#2](https://github.com/davamix/exam-practice-simulator/pull/2) is open and waits for the user's merge. CI passed on `16103ac`, the last commit with code, in 46 seconds; the pull request shows the result for later ones.
 
 ## Next steps
 
-1. T6: the manual check with the real file, CLAUDE.md's Code structure and the README's status line.
+1. Deal with any review comments on the pull request.
+2. After the merge, close the phase with `phase-close`. The kit feedback is already in `docs/PHASE_KIT_FEEDBACK.md`.
+3. Ask for the user's confirmation before any work on P3, its documents included.
 
 ## Tasks
 
@@ -42,7 +48,7 @@ The task IDs come from SPEC.md §7.
 | T3 | Done | 42 deliberate bugs, all caught |
 | T4 | Done | 17 deliberate bugs, all caught |
 | T5 | Done | 28 deliberate bugs, all caught |
-| T6 | Done | Manual check passed: every count as in SPEC.md §6.2 |
+| T6 | In review | Manual check passed: every count as in SPEC.md §6.2 |
 
 ## Decisions and deviations
 
@@ -50,6 +56,8 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 
 | ID | Date | Decision | Reason | Review |
 |---|---|---|---|---|
+| P2-D9 | 2026-12-07 | `tests/core/helpers.ts` also has `bankOf`, which gives the bank of a file that must be accepted. | Six of the test files need a bank, and this way it always goes through the import check. | — |
+| P2-D10 | 2026-12-07 | Inside `question-file.ts`, the check stops at the first problem by throwing an error that `readQuestionFile` turns into its result. | The order of the checks is then the order of the lines. Returning a result from each step would hide it among early returns. | — |
 
 ## Known issues
 
@@ -66,7 +74,9 @@ None is known: connecting the core to the screens is P3's own scope.
 
 ## How to verify
 
-Nothing to verify yet. Once there is code: `npm run check`.
+- `npm run check` runs everything. `npm test -- tests/core` runs only the rules, in less than a second.
+- The whole example is the last test of `tests/core/app-state.test.ts`.
+- On the screen there is nothing new to see.
 
 ## Session log
 
@@ -74,7 +84,11 @@ Newest first.
 
 ### 2026-12-07 (implementation)
 
-- Deliberate bugs, by module:
+- Done: T1 to T6, and the pull request. SPEC.md needed no change.
+- Manual check 1 of SPEC.md §6.2 passes: the import check accepts the real file, and every count is the expected one. The script printed only counts, and stayed outside the repository.
+- Documents: SPEC.md and this handover were enough to build the phase, in a session that hadn't written them. P1's handover was opened only to record the deliberate bugs in the same form.
+- For P3: Playwright can load `tests/fixtures/question-files.ts`. This was tried with a temporary app test.
+- Deliberate bugs, by module. All 137 are caught by a named test:
   - Import check (31), in `question-file.test.ts`. "Refused", "accepted" and "first problem" are its groups of tests:
     - Accepting version 2, 1 option, no question, no correct option, a repeated ID or a repeated key: the "refused" test with that name.
     - Accepting module 0, a version that isn't whole, blank texts, a missing explanation, `"1"` or `"true"`, or counting only spaces as blank: the "refused" test of each field.

@@ -4,8 +4,8 @@ Problems found in [phase-kit](https://github.com/davamix/phase-kit) while buildi
 
 - **Kit version:** 0.1.0, contract 1, commit `deb130c`.
 - **Environment:** Windows 11, VS Code, Git Bash and PowerShell 7, Python 3.12, WSL without a usable distribution.
-- **Covers so far:** every skill except `release`, from the brief to P1's close. **Not used yet:** `release`, parallel phases, and changing a SPEC during implementation.
-- **Not tested by P1:** whether a phase's documents are enough on their own. The session that wrote them also built the phase.
+- **Covers so far:** every skill except `release`, from the brief to P2's pull request. **Not used yet:** `release`, parallel phases, and changing a SPEC during implementation.
+- **Are a phase's documents enough on their own?** In P2, yes: a new session built the phase from its SPEC.md and HANDOVER.md, with no change to the SPEC. P1 couldn't show it, because the session that wrote its documents also built it.
 
 New problems are added as they are found, with the next `KF-n`.
 
