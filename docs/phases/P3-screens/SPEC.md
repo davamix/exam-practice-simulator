@@ -720,20 +720,21 @@ In order. Each task takes one working session or less. T2 to T7 include their te
 
 The checks that must all pass before the phase is merged.
 
-- [ ] All tasks done
-- [ ] `npm run check` passes locally, and CI passes on the pull request
-- [ ] The example gives its numbers on the screen, from the import to the review: 3 of 4, 75%, and m02-q02 failed
-- [ ] The measurements of §4.3.10 are in the handover
-- [ ] Every deliberate bug is caught, and the handover lists them with the tests that caught them
-- [ ] The manual checks of §6.2 pass on the user's PC, the user's one included
-- [ ] CLAUDE.md's Code structure has the new files, and it is within its budget
-- [ ] HANDOVER.md is up to date, with every decision and the pending wiring left for later
+- [x] All tasks done
+- [x] `npm run check` passes locally, and CI passes on the pull request
+- [x] The example gives its numbers on the screen, from the import to the review: 3 of 4, 75%, and m02-q02 failed
+- [x] The measurements of §4.3.10 are in the handover
+- [x] Every deliberate bug is caught, and the handover lists them with the tests that caught them
+- [x] The manual checks of §6.2 pass on the user's PC, the user's one included
+- [x] CLAUDE.md's Code structure has the new files, and it is within its budget
+- [x] HANDOVER.md is up to date, with every decision and the pending wiring left for later
 
 ## 9. Open questions
 
+None.
+
 | # | Question | Draft assumption |
 |---|---|---|
-| Q4 | Does Edge save the selected options to disk, with the state of its open tabs? T1 measures it, so this needs no answer now. | It can, and `autocomplete="off"` on the forms prevents it. If it doesn't, Claude stops and asks. |
 
 ### 9.1 Answered questions
 
@@ -742,6 +743,7 @@ The checks that must all pass before the phase is merged.
 | Q1 | A file that the browser can't read | The app says so, and nothing else changes, as with a refused file (QB-5). QB-4 says so since specification v0.6. |
 | Q2 | The number before each failed question in the review | Its place in the list of failed questions: 1, 2, 3, …. The test can't be reopened, so its positions lead nowhere. |
 | Q3 | A quicker way to answer with the keyboard | None: only the browser's own keys, which is what NF-10 asks for. Enter on an option does nothing. |
+| Q4 | Whether Edge saves the selected options to disk, with the state of its open tabs | Measured in T1, as assumed: it does, and `autocomplete="off"` on the forms prevents it. The table is in the handover. |
 | Q5 | Enter on an option, found in T4: Edge doesn't submit the form, as §4.3.4 said | Nothing changes for the user. The handler stays, because the HTML standard allows the submission, and its test submits the form directly. |
 
 ## 10. Change log

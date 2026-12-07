@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | In progress: all tasks done; pull request [#3](https://github.com/davamix/exam-practice-simulator/pull/3) is open |
+| **Status** | Done. Merged in pull request [#3](https://github.com/davamix/exam-practice-simulator/pull/3) on 2026-12-07. |
 | **Spec** | [SPEC.md](SPEC.md), version v0.3 |
 | **Branch** | `phase/p3-screens` |
 | **Last session** | 2026-12-07 |
@@ -11,30 +11,19 @@ This document tracks the phase as it's built. Update it at the end of every sess
 
 ## Prompt to start or continue
 
-Paste this prompt into a new Claude Code session to start or continue the phase. When the phase is done, replace it with "Phase done: no prompt needed."
-
-```text
-Start or continue phase P3 (Screens) of exam-practice-simulator.
-
-1. Use the phase-kit:phase-start skill for P3. Read only docs/phases/P3-screens/HANDOVER.md and SPEC.md; they contain everything needed.
-2. Carry on from "Next steps" in the handover. Work through the tasks in SPEC.md §7 in order, on branch phase/p3-screens. Commit after each task, once the checks pass.
-3. Follow SPEC.md. If something in it is wrong or unclear, follow the review gates in CLAUDE.md. Record every decision or deviation in the handover.
-4. All tasks are done, and pull request #3 is open. If it is merged, close the phase with phase-kit:phase-close. Otherwise, deal with its review comments, if there are any.
-5. Before the session ends, or once all tasks are done, use the phase-kit:handover skill. When the done criteria pass, it opens the pull request; then wait for me to merge it.
-```
+Phase done: no prompt needed.
 
 ## Current state
 
-The whole app works, from the import to the review and the next test, with the mouse or with the keyboard alone. The example gives its numbers on the screen: 3 of 4, 75%, and m02-q02 failed.
+Merged into `main`. The whole app works, from the import to the review and the next test, with the mouse or with the keyboard alone. The example gives its numbers on the screen: 3 of 4, 75%, and m02-q02 failed.
 
-`npm run check` passes on the user's PC, on commit `866b5e9`: the type check, 274 core, text and tool tests, 70 app tests in Edge 158, and the content check, which compared the files with the real question file. All 185 deliberate bugs are caught. Pull request [#3](https://github.com/davamix/exam-practice-simulator/pull/3) is open, and CI passes on it.
+`npm run check` passes on the user's PC, on commit `866b5e9`: the type check, 274 core, text and tool tests, 70 app tests in Edge 158, and the content check, which compared the files with the real question file. All 185 deliberate bugs are caught. CI passes too.
 
 Manual check 1 passes: the screens look right at 800 and 2560 pixels, with the example and with long texts. Manual check 2 is an automated test. Manual check 3 passes: the user did its 7 steps with the real question file, everything works as expected, and the text reads clearly. Nothing had to change.
 
 ## Next steps
 
-1. Deal with the review comments of the pull request, if there are any. The decisions marked `To review` are P3-D16 and P3-D17.
-2. Once the user has merged it, close the phase with `phase-close`. Q4 then moves to SPEC.md §9.1: it is as assumed.
+None for P3. P4 (Acceptance and release 1.0) can start, once the user confirms it. Its documents aren't written yet: `phase-docs` writes them.
 
 ## Tasks
 
@@ -49,7 +38,7 @@ The task IDs come from SPEC.md §7.
 | T5 | Done | 21 deliberate bugs, all caught |
 | T6 | Done | 28 deliberate bugs, all caught |
 | T7 | Done | 40 deliberate bugs, all caught. Manual check 1 passes, and manual check 2 is an automated test. |
-| T8 | In review | CLAUDE.md and the README are up to date. The user's manual check passes. |
+| T8 | Done | CLAUDE.md and the README are up to date. The user's manual check passes. |
 
 ## Decisions and deviations
 
@@ -60,8 +49,8 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 | P3-D13 | 2026-12-07 | The unit tests of `text.ts` write the few words they are about: which version comes first, singular and plural, and how a question or an option is named. | P3-D12 lets the wording change freely, but a test can't notice swapped versions, or "1 questions", without any words. | — |
 | P3-D14 | 2026-12-07 | `Send` and `Screen` are in `src/ui/screen.ts`, and the core exports its type `StateOf`. | SPEC.md §4.2.2 allows the first. The screens need the type of their own state. | — |
 | P3-D15 | 2026-12-07 | The test of choosing the same file again checks that the file control is empty after each choice. | Playwright reports every choice as a change, so it can't show that the browser wouldn't. | — |
-| P3-D16 | 2026-12-07 | The options' form keeps the handler that stops a submission, for another reason than SPEC.md §4.3.4 gives. | Measured: in Edge 158, Enter on a radio button or a checkbox submits a form only if it has a submit button, and this one has none. The HTML standard says that a browser submits it, so the line stays. Its test submits the form directly. SPEC.md v0.3 says so (Q5). | To review |
-| P3-D17 | 2026-12-07 | The hidden file control is also in a form with `autocomplete="off"`. `privateForm` in `elements.ts` makes the three forms. | Found by the test of the profile folder: for a control outside a form, Edge writes its state too. It was only "a file control with 0 files", but now the test can require no form state at all. SPEC.md v0.3 says so (P3-D5). | To review |
+| P3-D16 | 2026-12-07 | The options' form keeps the handler that stops a submission, for another reason than SPEC.md §4.3.4 gives. | Measured: in Edge 158, Enter on a radio button or a checkbox submits a form only if it has a submit button, and this one has none. The HTML standard says that a browser submits it, so the line stays. Its test submits the form directly. SPEC.md v0.3 says so (Q5). | Agreed |
+| P3-D17 | 2026-12-07 | The hidden file control is also in a form with `autocomplete="off"`. `privateForm` in `elements.ts` makes the three forms. | Found by the test of the profile folder: for a control outside a form, Edge writes its state too. It was only "a file control with 0 files", but now the test can require no form state at all. SPEC.md v0.3 says so (P3-D5). | Agreed |
 | P3-D18 | 2026-12-07 | Controls have a `scroll-margin`. | Found by the keyboard test: when Tab leads to a control outside the window, Edge scrolls just enough for the control, and cuts off its outline (NF-10). | — |
 | P3-D19 | 2026-12-07 | The contrast is also measured with the mouse over each button. | The first style sheet had blue text on a blue button in that case: 1.3:1 (NF-11). | — |
 
@@ -114,6 +103,10 @@ None is known. The speed of NF-9 and the version in the page are P4's own scope.
 ## Session log
 
 Newest first.
+
+### 2026-12-07 (close)
+
+- Done: pull request #3 is merged, and the phase is closed. Q4 moved to SPEC.md §9.1. P3-D16 and P3-D17 are agreed: they were in the pull request that the user merged.
 
 ### 2026-12-07 (implementation)
 
