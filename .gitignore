@@ -1,0 +1,10 @@
+# Question files: copyrighted content, for personal study only. Never commit them.
+/questions/
+
+# Claude Code's local settings
+.claude/settings.local.json
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
