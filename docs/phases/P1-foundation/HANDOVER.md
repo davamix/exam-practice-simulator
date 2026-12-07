@@ -25,11 +25,11 @@ Start or continue phase P1 (Project foundation) of exam-practice-simulator.
 
 ## Current state
 
-Nothing is built yet. The phase's documents are written, and SPEC.md is waiting for review.
+Nothing is built yet. SPEC.md is agreed and ready to implement.
 
 ## Next steps
 
-1. Once SPEC.md is `Ready`, start T1: `package.json` with the versions of SPEC.md §4.4, `.gitattributes`, the three TypeScript projects, Vitest, and `shuffle` with its tests.
+1. Start T1: `package.json` with the versions of SPEC.md §4.4, `.gitattributes`, the three TypeScript projects, Vitest, and `shuffle` with its tests.
 
 ## Tasks
 
