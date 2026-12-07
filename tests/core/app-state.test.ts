@@ -1,12 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { initialState, updateApp } from '../../src/core/app-state.ts';
-import type { AppAction, AppState } from '../../src/core/app-state.ts';
+import type { AppAction, AppState, StateOf } from '../../src/core/app-state.ts';
 import type { RandomSource } from '../../src/core/shuffle.ts';
 import { viewTest } from '../../src/core/test-session.ts';
 import { generatedFile, lighthouse } from '../fixtures/question-files.ts';
 import { bankOf, deepFreeze, seeded, sequence } from './helpers.ts';
-
-type StateOf<Screen extends AppState['screen']> = Extract<AppState, { screen: Screen }>;
 
 /** For the actions that must not use any random number. */
 const noRandom = sequence();

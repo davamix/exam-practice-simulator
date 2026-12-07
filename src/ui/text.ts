@@ -1,14 +1,29 @@
 // Every text the app shows, in one place (D-11). Text from the question file goes into some of them as it is.
+import type { TestResult } from '../core/marking.ts';
 import { correctKeys, SUPPORTED_VERSION } from '../core/question-file.ts';
 import type { FieldName, FileRule, ImportProblem, Place, Question, QuestionBank } from '../core/question-file.ts';
 
 export const text = {
   appName: 'Exam practice simulator',
-  nothingYet: 'There is nothing to practise yet: the app is still being built.',
 
+  // The main screen
+  fileNeeded: 'To start, import a question file.',
+  importFirst: 'Import a question file',
+  importAnother: 'Import another file',
+  stillLoaded: (course: string) => `${course} is still loaded.`,
+  testLength: 'Number of questions',
+  lengthRange: (largest: number) => `(1 to ${largest})`,
+  lengthNotAllowed: (largest: number) => `Enter a whole number from 1 to ${largest}.`,
+  startTest: 'Start test',
   courseSummary: ({ questions, generated }: QuestionBank) =>
     `${counted(questions.length, 'question')} · generated ${generated}`,
 
+  // The test screen
+  position: (position: number, testLength: number) => `Question ${position} of ${testLength}`,
+
+  // The review screen
+  score: ({ correctCount, testLength, percentage }: TestResult) =>
+    `${correctCount} of ${testLength} correct (${percentage}%)`,
   sourceLesson: ({ moduleTitle, lesson }: Question) => `${moduleTitle} · ${lesson}`,
   /** The question's ID and the source keys of its correct set, such as "m02-q02, options A, B, D" (RV-6). */
   sourceKeys: (question: Question) => {

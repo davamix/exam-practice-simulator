@@ -1,10 +1,5 @@
-import { text } from './ui/text.ts';
+import { startApp } from './ui/app.ts';
 
-const app = document.querySelector<HTMLElement>('#app');
-if (!app) throw new Error('The page has no #app element.');
-
-const heading = document.createElement('h1');
-heading.textContent = text.appName;
-const notice = document.createElement('p');
-notice.textContent = text.nothingYet;
-app.replaceChildren(heading, notice);
+const root = document.querySelector<HTMLElement>('#app');
+if (!root) throw new Error('The page has no #app element.');
+startApp(root, Math.random);

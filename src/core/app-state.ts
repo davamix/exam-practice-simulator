@@ -35,7 +35,8 @@ export type AppAction =
   | { readonly type: 'start' | 'finish' | 'abandon' | 'new-test' }
   | SessionAction;
 
-type StateOf<Screen extends AppState['screen']> = Extract<AppState, { screen: Screen }>;
+/** The state of one of the three screens. */
+export type StateOf<Screen extends AppState['screen']> = Extract<AppState, { screen: Screen }>;
 
 /** Setup, with no question bank. */
 export const initialState: AppState = { screen: 'setup', loaded: null, problem: null };

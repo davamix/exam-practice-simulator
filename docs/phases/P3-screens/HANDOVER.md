@@ -25,11 +25,11 @@ Start or continue phase P3 (Screens) of exam-practice-simulator.
 
 ## Current state
 
-T1 and T2 are done. The measurements confirm every assumption of SPEC.md, Q4 included. The messages for a refused file exist, and no screen shows them yet.
+T1 to T3 are done. The measurements confirm every assumption of SPEC.md, Q4 included. The main screen works, with the import, its messages and the test length. Starting a test shows only its heading.
 
 ## Next steps
 
-1. T3: `app.ts`, `elements.ts`, the main screen and `app-test.ts`.
+1. T4: the test screen.
 
 ## Tasks
 
@@ -39,7 +39,7 @@ The task IDs come from SPEC.md §7.
 |---|---|---|
 | T1 | Done | Every assumption of SPEC.md §4.3.10 holds. The results are below. |
 | T2 | Done | 24 deliberate bugs, all caught |
-| T3 | To do | |
+| T3 | Done | 35 deliberate bugs, all caught |
 | T4 | To do | |
 | T5 | To do | |
 | T6 | To do | |
@@ -53,6 +53,8 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 | ID | Date | Decision | Reason | Review |
 |---|---|---|---|---|
 | P3-D13 | 2026-12-07 | The unit tests of `text.ts` write the few words they are about: which version comes first, singular and plural, and how a question or an option is named. | P3-D12 lets the wording change freely, but a test can't notice swapped versions, or "1 questions", without any words. | — |
+| P3-D14 | 2026-12-07 | `Send` and `Screen` are in `src/ui/screen.ts`, and the core exports its type `StateOf`. | SPEC.md §4.2.2 allows the first. The screens need the type of their own state. | — |
+| P3-D15 | 2026-12-07 | The test of choosing the same file again checks that the file control is empty after each choice. | Playwright reports every choice as a change, so it can't show that the browser wouldn't. | — |
 
 ## Measurements of T1
 
