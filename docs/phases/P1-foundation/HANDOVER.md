@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| **Status** | In progress |
+| **Status** | In progress: all tasks built; waiting for the user's double-click check, then the pull request |
 | **Spec** | [SPEC.md](SPEC.md), version v0.1 |
 | **Branch** | `phase/p1-foundation` |
-| **Last session** | 2026-12-07 (documents only) |
+| **Last session** | 2026-12-07 |
 
 This document tracks the phase as it's built. Update it at the end of every session, so the next one can continue from here.
 
@@ -19,17 +19,19 @@ Start or continue phase P1 (Project foundation) of exam-practice-simulator.
 1. Use the phase-kit:phase-start skill for P1. Read only docs/phases/P1-foundation/HANDOVER.md and SPEC.md; they contain everything needed.
 2. Carry on from "Next steps" in the handover. Work through the tasks in SPEC.md §7 in order, on branch phase/p1-foundation. Commit after each task, once the checks pass.
 3. Follow SPEC.md. If something in it is wrong or unclear, follow the review gates in CLAUDE.md: with the deviation gate on, stop and ask me before changing course. Record every decision or deviation in the handover.
-4. CLAUDE.md's Commands and Checks are empty until T7: until then, run the commands of SPEC.md §4.2.1 that exist. T5's manual check needs the real question file in questions/, which must never be committed. The double-click check in SPEC.md §6.2 is mine: ask me for it before opening the pull request.
+4. All tasks are built. The double-click check in SPEC.md §6.2 is mine: ask me for it, if the handover doesn't record its result, before opening the pull request. The pull request may already be open or merged: check first.
 5. Before the session ends, or once all tasks are done, use the phase-kit:handover skill. When the done criteria pass, it opens the pull request; with the pr gate on, wait for me to merge it. Don't start P2 or its documents without my confirmation.
 ```
 
 ## Current state
 
-Nothing is built yet. SPEC.md is agreed and ready to implement.
+The app builds into one HTML file, `dist/exam-practice-simulator.html`, which opens from disk in Edge and shows the app's name. Its security policy refuses every connection and every script but its own. `npm run check` passes on the user's PC and in a fresh clone: the type check, 36 core and tool tests, 6 app tests and the content check. The CI workflow is written, but hasn't run yet: it needs the pull request.
 
 ## Next steps
 
-1. Start T1: `package.json` with the versions of SPEC.md §4.4, `.gitattributes`, the three TypeScript projects, Vitest, and `shuffle` with its tests.
+1. The user double-clicks `dist\exam-practice-simulator.html` in File Explorer (SPEC.md §6.2, check 1). Run `npm run build` first if `dist` is missing.
+2. Open the pull request with the `handover` skill, and wait for CI. T6 is done when it passes.
+3. After the merge, close the phase with `phase-close`. Then also move SPEC.md's Q1 to §9.1: T4 answered it as assumed.
 
 ## Tasks
 
@@ -73,7 +75,7 @@ For P3's tests:
 
 ## Known issues
 
-None.
+- The kit's `deliberate_bugs.py` 0.1.0 starts a bare `bash`, which on Windows can be WSL's launcher: every bug is then reported as "failed with no failing test found", though no test ran. CLAUDE.md's Environment has the workaround. It is feedback for the kit, to propose at `phase-close`.
 
 ## Pending wiring
 
@@ -84,13 +86,25 @@ Connections to other phases left for later. ID `—` until `phase-close` registe
 
 ## How to verify
 
-Nothing to verify yet.
+1. `npm ci`, then `npm run check`: it ends with "No real question content", compared with the texts of 1 question file.
+2. Double-click `dist\exam-practice-simulator.html`: Edge opens it and shows "Exam practice simulator".
 
 ## Session log
 
 Newest first.
 
-### 2026-12-07
+### 2026-12-07 (implementation)
+
+- Done: T1 to T5 and T7; T6 except for CI's first run.
+- Manual check 2 of SPEC.md §6.2 passes: with a real stem in a new file, the content check failed, naming the file and the question's ID; so it did with a file forced into git from `questions/`. Both temporary files were deleted, and neither was committed.
+- Deliberate bugs, all caught in the end:
+  - `shuffle` (4): a biased range, an item that never stays in place and rounding up, by the test of equal chances; changing the input, by its own test. Using `document` or `process` in the core fails the type check.
+  - Build step (8): accepting a second script or an image, leaving other files, dropping the styles, leaving the style sheet's link, requiring styles, a policy that allows connections, and a check that depends on capitals.
+  - App tests (8): a policy that allows connections, any script or an image, or refuses the app's own script or styles; a second file in `dist`; low contrast; a message in the console.
+  - Content check (10): among them 5 or 7 words instead of 6, skipping explanations, and printing the text. Missing the last sequence of a text wasn't caught at first: the test "finds an option of exactly 6 words, alone in a file" was added for it.
+- Notes: a shell that starts in `f:\…` broke Vitest (P1-D6) and one app test. Both work from either folder name now.
+
+### 2026-12-07 (documents)
 
 - Done: SPEC.md v0.1 and this handover.
 - Notes: the word-sequence numbers of SPEC.md §4.3.3, and Node.js running a TypeScript script directly, were measured on the user's PC while writing the SPEC.
