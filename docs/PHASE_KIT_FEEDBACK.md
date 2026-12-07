@@ -30,6 +30,7 @@ New problems are added as they are found, with the next `KF-n`.
 | KF-15 | Low | Brief template, `project-init` | The "Repository" section is easy to misread, and is asked about twice |
 | KF-16 | Low | README, `project-init` | "Stop before each phase" doesn't map clearly to a gate |
 | KF-17 | Low | README | Adding the marketplace looks like installing the plugin |
+| KF-19 | Low | `phase-docs` | It doesn't read the decisions in an earlier phase's SPEC |
 | KF-18 | Idea | The whole process | A lot of process for a small project |
 
 KF-1 to KF-4 and KF-11 have a patch that was tried: see [the appendix](#appendix-patch-for-deliberate_bugspy).
@@ -130,6 +131,11 @@ KF-1 to KF-4 and KF-11 have a patch that was tried: see [the appendix](#appendix
 
 - **What happened:** the marketplace had been added on this PC, but the plugin wasn't installed, so "Start a new project with phase-kit" found no skill. Claude followed the kit from the marketplace's copy and installed it. The skills appeared only after VS Code was restarted.
 - **Suggested change:** end the README's "Install" section with a check: start a new session, type `/phase-kit`, and see the skills listed.
+
+### KF-19: `phase-docs` doesn't read the decisions in an earlier phase's SPEC
+
+- **What happened:** step 4 collects lessons from three sections of the earlier phases' HANDOVER.md. P1's decisions P1-D1 to P1-D5 are in its SPEC.md §4.5 instead, as contract §3 says for decisions taken while writing it. Two of them matter to P2: `shuffle` already exists for its draw (P1-D2), and how files import each other (P1-D3). They were found only because Claude also read P1's SPEC.
+- **Suggested change:** add "SPEC.md §4.5" to the sections that step 4 reads.
 
 ## Ideas
 
