@@ -29,7 +29,7 @@ Only the documents exist. SPEC.md is agreed, with no open question. No code is w
 
 ## Next steps
 
-1. T4: marking and the score, with their tests and deliberate bugs.
+1. T5: the app state, the whole example through it, and the deliberate bugs.
 
 ## Tasks
 
@@ -40,7 +40,7 @@ The task IDs come from SPEC.md §7.
 | T1 | Done | 31 deliberate bugs, all caught |
 | T2 | Done | 19 deliberate bugs, all caught |
 | T3 | Done | 42 deliberate bugs, all caught |
-| T4 | To do | |
+| T4 | Done | 17 deliberate bugs, all caught |
 | T5 | To do | |
 | T6 | To do | |
 
@@ -94,6 +94,10 @@ Newest first.
     - The options in the file's order, a wrong position, or the view telling which option is correct: "the view of a test".
     - The session or a selection changed in place: almost every test, because the sessions are frozen.
     - The random walks caught 21 of the 42 as well, none of them alone.
+  - Marking (17), in `marking.test.ts`:
+    - Accepting a part of the correct set, one option more, any answer of the right size or with one correct option: "fails a question with …". Needing the order of the file: "accepts exactly the correct set, in any order of selection".
+    - Dividing first, rounding down, up, halves down or halves to even: the percentages of the examples, and the test of every score up to 250 questions.
+    - Counting or listing the wrong questions, another order of the list or of the options, the correct set as the answer, or more data than the interface has: the tests of the example and of the order.
   - Six of the session's bugs first stopped the test file from loading, so no test had caught them (KF-20). The setup was moved into the tests, and all 42 were run again.
 
 ### 2026-12-07 (review)
