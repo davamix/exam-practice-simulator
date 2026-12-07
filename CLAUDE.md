@@ -9,6 +9,7 @@ A web application for practising a certification exam: the user imports a JSON f
 - **Kit:** phase-kit, contract 1. Its CONTRACT.md defines the documents, IDs, statuses, git rules and review gates.
 - **Review gates:** spec, plan, phase-spec, pr
 - **Between phases:** stop and ask for the user's confirmation before starting any work on the next phase, its documents included.
+- **Kit feedback:** this is the first project to test phase-kit, and the user is developing the kit. When a kit skill, script, template or the contract is wrong, unclear or missing something, add it to `docs/PHASE_KIT_FEEDBACK.md` when it is found, with the next `KF-n`: what happened, the cause, a suggested change. The user takes it from there, so don't file issues, and don't change the installed plugin.
 - **This file's budget:** 12 KB. It is loaded in every session, so it holds only what every session needs; a lesson for one layer or a few phases goes into a project skill in `.claude/skills/`.
 - **Documents:** `docs/SPECIFICATION.md` (what; requirements `XX-n`, questions `Qn`), `docs/IMPLEMENTATION_PLAN.md` (how; decisions `D-n`, phases `PN` and their status in §5.1, pending wiring `W-n`), and one folder per phase, `docs/phases/PN-<name>/`, with its `SPEC.md` and `HANDOVER.md`.
 - **Working on a phase:** read only its HANDOVER.md and SPEC.md (skill `phase-kit:phase-start`). Each HANDOVER.md starts with a prompt that starts or continues the phase.
@@ -24,30 +25,58 @@ This project's own skills, in `.claude/skills/` (plan §7):
 
 ## Commands
 
-Filled in by P1.
-
 | Task | Command |
 |---|---|
+| Install the development tools | `npm ci` |
+| Run every check, as CI does | `npm run check` |
+| Type check | `npm run typecheck` |
+| Core and tool tests (Vitest) | `npm test`, or `npm test -- <file> -t "<name>"` for some of them |
+| Build `dist/exam-practice-simulator.html` | `npm run build` |
+| App tests on the built file, in Edge (Playwright) | `npm run test:app` builds first; `npx playwright test <file>` doesn't |
+| Look for real question content | `npm run check:content` |
+| Quick look while working | `npm run dev`; no check counts there |
 
 ## Checks
 
-What the `handover` skill runs at the end of a session, in this order, and when. Filled in by P1.
+What the `handover` skill runs at the end of a session, in this order, and when.
 
-1. 
+1. `npm run check`, always: it takes less than a minute. It runs the type check, the core and tool tests, the app tests and the content check, and stops at the first failure.
+2. The content check must say that it compared the files with the texts of a question file. If it says there is none, `questions/` is missing, and real content wouldn't be noticed.
 
 ## Phase rules
 
 Rules `phase-docs` applies when it writes a phase's SPEC.md, on top of the kit's: which device a check counts on, what must be measured before a design relies on it, how a screen's layout is checked.
 
-- None yet.
+- **App checks count only on the built file,** opened from `file://` in the installed Edge. Vite's server behaves differently.
+- **A screen's layout** is checked by app tests in windows 800 and 2560 CSS pixels wide, with the longest texts of NF-6.
+- **The user checks by hand** with the real question file, on their PC. Automated tests use only `tests/fixtures/` or content generated from it.
 
 ## Code structure
 
-Filled in by P1, then kept current by each phase: the modules and packages, and where things live, one line each. The detail is in the phases' SPEC.md.
+Kept current by each phase. The detail is in the phases' SPEC.md.
+
+- `index.html`, `src/main.ts`: the page, and the code that starts the app.
+- `src/core/`: the rules, as pure code. It compiles without the DOM or Node.js, and imports nothing from outside the folder.
+  - `shuffle.ts`: random order, and the `RandomSource` type.
+- `src/ui/`: what the user sees. `text.ts` has every text, `styles.css` every style.
+- `build/single-file.ts`: the Vite plugin that puts the script and the styles into the page, with its security policy.
+- `scripts/`: `check-content.ts`, and `vitest.ts`, which starts Vitest from the folder's real path.
+- `tests/core/`, `tests/tools/`: Vitest, for `src/core` and for `build` and `scripts`. `tests/app/`: Playwright; `open-app.ts` opens the built file.
+- `tests/fixtures/lighthouse.json`: the example of specification §4.4, as a question file.
+- `tsconfig.*.json`: one project each for the core, the app, and the tools with the tests.
 
 ## Conventions
 
-The rules every change follows: style, user-facing text, time, logging, tests. Filled in by P1.
+- **No dependency at run time,** and only the development ones of plan §3. Versions are pinned exactly.
+- **Text from a question file** reaches the page only through `textContent` or text nodes, never `innerHTML`.
+- **The security policy** refuses `style` attributes in HTML, images, fonts and every connection: styles go in `styles.css`.
+- **The app stores and logs nothing.** An app test fails on any message in the console.
+- **Every text the user sees** is in `src/ui/text.ts`, in English.
+- **Randomness** is a `RandomSource` parameter, so tests can fix it.
+- **Imports** name the file with its `.ts` extension, and only syntax that can be erased is used (no `enum`): Node.js runs the scripts directly.
+- **Style:** 2 spaces, single quotes, semicolons, lines up to about 120 characters. There is no formatter.
+- **Comments** say why, or what a function promises. They cite a decision or requirement ID where it explains the code.
+- **Tests** have names that state the behaviour. A new test that passes at once is shown able to fail (`phase-kit:deliberate-bugs`).
 
 ## Release
 
@@ -64,6 +93,8 @@ How a release is built and checked, for the `release` skill. Filled in by the fi
 - **Python:** `python` (3.12). `python3` is a Store shortcut. The kit's scripts need Python 3.9 or later.
 - **GitHub CLI:** `gh`, signed in as davamix.
 - **Tools:** Node.js 24.18 and npm 12.0, both on PATH. The browser is Microsoft Edge 158.
+- **Folder names:** VS Code can start a shell in `f:\…` instead of `F:\…`. The npm commands handle it, but `npx vitest` fails there with "Cannot read properties of undefined (reading 'config')": use `npm test`.
+- **Deliberate bugs:** the kit's `deliberate_bugs.py` (0.1.0) starts a bare `bash`, which on this PC is WSL's launcher, and every bug then "fails with no failing test found". Until the kit is fixed, run a copy outside the repository with the patch in `docs/PHASE_KIT_FEEDBACK.md`'s appendix. For the tests' names, add `--reporter=junit --outputFile.junit=test-results/junit.xml` to `npm test --`.
 - **Question file:** `questions/AWS Cloud Practitioner Essentials.json`, git-ignored, for checks by hand only. Specification A.6 has its counts.
 
 ## Git

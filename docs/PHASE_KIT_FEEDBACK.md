@@ -1,0 +1,259 @@
+# phase-kit feedback
+
+Problems found in [phase-kit](https://github.com/davamix/phase-kit) while building this project, the first one to test it. It is for whoever works on the kit, so each item stands on its own: what happened, why, and a suggested change.
+
+- **Kit version:** 0.1.0, contract 1, commit `deb130c`.
+- **Environment:** Windows 11, VS Code, Git Bash and PowerShell 7, Python 3.12, WSL without a usable distribution.
+- **Covers so far:** `project-init`, `doc-review`, `plan-draft`, `phase-docs`, `phase-start`, `deliberate-bugs` and `handover`, up to P1's pull request. **Not used yet:** `phase-close`, `release`, parallel phases, and changing a SPEC during implementation.
+- **Not tested by P1:** whether a phase's documents are enough on their own. The session that wrote them also built the phase.
+
+New problems are added as they are found, with the next `KF-n`.
+
+## Summary
+
+| ID | Severity | Where | Problem |
+|---|---|---|---|
+| KF-1 | High | `deliberate_bugs.py` | On Windows it can start WSL instead of Git Bash, and no test runs |
+| KF-2 | High | `deliberate_bugs.py` | A command that always fails counts as catching every bug |
+| KF-3 | High | `deliberate_bugs.py` | A report from the previous run can be credited to the next bug |
+| KF-4 | Medium | `deliberate_bugs.py` | It exits 0 even when nothing was caught or applied |
+| KF-5 | Medium | `handover` | The pull request's links lead to the wrong page |
+| KF-6 | Medium | `handover`, SPEC template | Unclear whether the user's manual checks come before or after the pull request |
+| KF-7 | Medium | `phase-docs`, `phase-close` | No step for a SPEC question that a measurement answers |
+| KF-8 | Medium | `doc-review`, `plan-draft`, `phase-close` | The README's status goes out of date |
+| KF-9 | Medium | `phase-close`, contract §9 | Feedback for the kit is collected only at a phase's close, and only as issues |
+| KF-10 | Low | The kit's repository, `project-init` | No `.gitattributes`, so line endings change on Windows |
+| KF-11 | Low | `deliberate_bugs.py` | Vitest's test names start with "ts" |
+| KF-12 | Low | `deliberate-bugs` | A bug that the compiler must catch can't count as caught |
+| KF-13 | Low | `phase-docs` | Unclear version when a SPEC is agreed without changes |
+| KF-14 | Low | Specification template | It links to the plan before the plan exists |
+| KF-15 | Low | Brief template, `project-init` | The "Repository" section is easy to misread, and is asked about twice |
+| KF-16 | Low | README, `project-init` | "Stop before each phase" doesn't map clearly to a gate |
+| KF-17 | Low | README | Adding the marketplace looks like installing the plugin |
+| KF-18 | Idea | The whole process | A lot of process for a small project |
+
+KF-1 to KF-4 and KF-11 have a patch that was tried: see [the appendix](#appendix-patch-for-deliberate_bugspy).
+
+## High
+
+### KF-1: `deliberate_bugs.py` can start WSL instead of Git Bash
+
+- **What happened:** every bug was reported as `failed with no failing test found (… a compile error?)`. No test had run. Each log had only `WSL ERROR: CreateProcessCommon: execvpe(/bin/bash) failed`.
+- **Cause:** line 199 runs `["bash", "-c", …]`. Windows looks in `System32` before `PATH`, and finds WSL's `bash.exe` there, even when the script is started from Git Bash. On a PC with a working WSL distribution, the tests would probably run inside Linux, with other tools; this wasn't tried.
+- **Suggested change:** on Windows, use the Git Bash next to git: `git --exec-path`, three folders up, then `bin/bash.exe`. `shutil.which("bash")` isn't enough: it finds Git Bash from Git Bash, but WSL from PowerShell.
+- **Also affected:** `handover` says to run `bash "…/wait_ci.sh"`. From PowerShell, `bash` is WSL here too. It worked from the Bash tool. The skill could say to use that tool.
+
+### KF-2: a command that always fails counts as catching every bug
+
+- **What happened:** found while looking into KF-1, and reproduced: with a command that prints a failing test and exits 1 whatever the code, the result is `caught 2 of 2`.
+- **Cause:** the command never runs without a bug first, so nothing shows that the tests pass on the correct code.
+- **Why it matters:** the tool exists to prove that tests can fail. A broken setup, or a test that was already failing, looks like a perfect result.
+- **Suggested change:** run the command once before the first bug, and stop if it fails. This would also have shown KF-1 at once.
+
+### KF-3: a report from the previous run can be credited to the next bug
+
+- **What happened:** a bug that only the type check could catch was reported as `caught by … doesn't change its input`, a test that didn't run. The name came from the previous run's report.
+- **Cause:** `started = time.time() - 1` accepts reports up to one second older than the run. Vitest finishes in less than a second, so the last report is often that recent. If the next bug fails without writing a report, such as one that doesn't compile, it counts as caught.
+- **Suggested change:** note each report's modification time and size before the run, and read only the ones that are new or changed.
+
+## Medium
+
+### KF-4: the runner exits 0 whatever the result
+
+- **What happened:** the exit code was 0 with `caught 0 of 4`, and also when no bug could be applied.
+- **Suggested change:** exit 1 unless every bug was caught.
+
+### KF-5: the pull request's links lead to the wrong page
+
+- **What happened:** the template in `handover` links to `docs/IMPLEMENTATION_PLAN.md`, `SPEC.md` and `HANDOVER.md` with relative paths. GitHub doesn't resolve those against the repository in a pull request. From this project's pull request, the plan's link would lead to GitHub's page for opening a new pull request. The pull requests of workout-timer have the same links, for example its #8.
+- **Suggested change:** use full addresses, `https://github.com/<owner>/<repo>/blob/<branch>/docs/…`. With the phase's branch, they show the handover as it is in the pull request, but stop working if the branch is deleted.
+
+### KF-6: do the user's manual checks come before or after the pull request?
+
+- **What happened:** SPEC template §8 has the criterion "The manual checks pass on the devices they name", and `handover` opens the pull request only when every criterion passes, except those that need the pull request. But its template also has "Left for the reviewer: `- [ ] <manual check>`". In P1 only the user could do one of the checks, so Claude had to choose: it stopped and asked before opening the pull request.
+- **Suggested change:** say which it is. For example, in SPEC §6.2 each check names who does it and when: before the pull request, or during its review.
+
+### KF-7: no step for a SPEC question that a measurement answers
+
+- **What happened:** following "Measure first", P1's SPEC had a question (Q1) with an assumption, and a task to measure it. The measurement confirmed the assumption. Nothing says what to do then: "SPEC change during implementation" covers only contradictions, and `phase-close` doesn't mention open questions. `check_docs.py` doesn't notice a question that is still open when its phase is `Done`.
+- **Suggested change:** a step in `phase-close` that moves answered questions to §9.1, without a new version, and a check for open questions in a `Done` phase.
+
+### KF-8: the README's status goes out of date
+
+- **What happened:** `project-init` writes a README with the status "specification draft", and a link to the plan "once it exists". No other skill mentions the README. In this project it was updated by hand three times: with the plan's first draft, when the plan was agreed, and in P1.
+- **Suggested change:** either the skills that change CLAUDE.md's status line also change the README's, or the README has no status and links to plan §5.1.
+
+### KF-9: feedback for the kit is collected only at a phase's close, and only as issues
+
+- **What happened:** problems turn up in every skill, from the first one on, but only `phase-close` asks for them. By then they have to be remembered. The only destination is a GitHub issue for each. For this project, the user asked for a document instead.
+- **Suggested change:** give feedback a place in the contract, such as a file like this one that any skill can add to when it finds something. `phase-close` then reviews it, and offers to file issues.
+
+## Low
+
+### KF-10: no `.gitattributes`, so line endings change on Windows
+
+- **What happened:** Git for Windows is often set to convert line endings (`core.autocrlf=true`). The kit's repository has no `.gitattributes`, so its three scripts were installed with Windows line endings, `wait_ci.sh` included. It still ran in Git Bash, but a shell script with those endings isn't safe in general. In this project, every commit until P1 gave warnings that LF would be replaced by CRLF.
+- **Suggested change:** add `* text=auto eol=lf` as `.gitattributes` to the kit, and have `project-init` write the same file next to `.gitignore`.
+
+### KF-11: Vitest's test names start with "ts"
+
+- **What happened:** results read `caught by ts > shuffle > …`. The script keeps what follows the last dot of the report's `classname`, which suits Java classes. Vitest and Playwright put the test file's path there, so `shuffle.test.ts` becomes `ts`. Vitest's console output isn't recognised either, so a JUnit report is needed.
+- **Suggested change:** when `classname` has a slash, keep the file's name. In the skill, give the options that write a report for common runners. For Vitest: `--reporter=junit --outputFile.junit=<file>`.
+
+### KF-12: a bug that the compiler must catch can't count as caught
+
+- **What happened:** this project's core is compiled without the browser's types, so that using the browser there is an error. To prove it, the deliberate bug must fail to compile. The runner reports that as `failed with no failing test found`, and doesn't count it.
+- **Suggested change:** an option for commands without tests, such as `--by-exit-code`, where a failing command is a caught bug. It is only safe together with KF-2's first run.
+
+### KF-13: unclear version when a SPEC is agreed without changes
+
+- **What happened:** with the `phase-spec` gate off, `phase-docs` goes from `Draft v0.1` to `Ready v0.2`. With the gate on, and a user who agrees without changes, it doesn't say. P1 became `Ready v0.1`.
+- **Suggested change:** say that agreeing without changes keeps the version.
+
+### KF-14: the specification links to the plan before it exists
+
+- **What happened:** the template's introduction links to `IMPLEMENTATION_PLAN.md`, which `plan-draft` writes later. In a public repository the link is broken until then. Here it was written as plain text, and turned into a link with the plan.
+- **Suggested change:** plain text in the template, and a step in `plan-draft` that adds the link.
+
+### KF-15: the brief's "Repository" section is easy to misread
+
+- **What happened:** the template asks for "Its name, and whether it is public. Earlier projects to borrow from." This project's brief had the kit's own address there, so it wasn't clear where the new project should live. Claude asked. Pushing to that address would have put the project in the kit's repository.
+- **Suggested change:** show an example in the template: "`my-project`, public, to be created". In `project-init`, never take the kit's repository as the project's.
+- **Also:** `project-init` asks whether the repository is public in step 2, and again in step 8 when it offers to create it. One question in step 2 can cover both.
+
+### KF-16: "stop before each phase" doesn't map clearly to a gate
+
+- **What happened:** the brief asked Claude to stop and ask before each new phase. The closest gate is `phase-spec`, but the README describes it as a stop "after each phase SPEC, before implementing it". That it also waits before writing the next SPEC is only in contract §5, under "Moving on". To be safe, this project's CLAUDE.md has a line of its own, "Between phases".
+- **Suggested change:** say in the README's table that `phase-spec` also stops between phases, or add a gate for it.
+
+### KF-17: adding the marketplace looks like installing the plugin
+
+- **What happened:** the marketplace had been added on this PC, but the plugin wasn't installed, so "Start a new project with phase-kit" found no skill. Claude followed the kit from the marketplace's copy and installed it. The skills appeared only after VS Code was restarted.
+- **Suggested change:** end the README's "Install" section with a check: start a new session, type `/phase-kit`, and see the skills listed.
+
+## Ideas
+
+### KF-18: a lot of process for a small project
+
+This app has three screens and no server. Counted when P1's pull request was opened:
+
+| What | Amount |
+|---|---|
+| Commits on `main` before the first line of code | 9 |
+| Lines in the documents, CLAUDE.md and the README | 1,444 |
+| Lines of code | 241, and 297 of tests |
+
+The review rounds did improve the app: the navigation during a test came from them. These steps added little:
+
+- **Two commits for "P1 is ready, start it":** one sets `Ready`, the next `In progress`. When the user says both at once, one is enough.
+- **CI runs twice for each pull request:** it is opened before the handover is updated, so that the handover can have its number. The second run's result is then never recorded. The handover could link to the pull request's checks instead of stating their result.
+- **No lighter path:** for a small project, `plan-draft` could offer to put the phases' SPECs in the plan, or a shorter SPEC template.
+
+## What worked well
+
+- `check_docs.py` ran after every document change, with no false error.
+- `wait_ci.sh` waited for the right commit and reported its result correctly.
+- Draft assumptions made reviews quick: seven questions and 29 proposals were agreed with one sentence.
+- Deliberate bugs were worth it: one of 30 wasn't caught, and showed a real gap in the tests of the content check.
+
+## Appendix: patch for `deliberate_bugs.py`
+
+It covers KF-1 to KF-4 and KF-11. It was tried on a copy of the script, on Windows 11, from Git Bash and from PowerShell, with the cases above and with this project's tests. It wasn't tried on Linux or macOS. It applies to the file with LF line endings.
+
+```diff
+--- a/plugins/phase-kit/scripts/deliberate_bugs.py
++++ b/plugins/phase-kit/scripts/deliberate_bugs.py
+@@ -21,7 +21,6 @@
+ import signal
+ import subprocess
+ import sys
+-import time
+ import xml.etree.ElementTree as ET
+ 
+ SKIP_DIRS = {".git", "node_modules", ".gradle", ".venv", "venv", "__pycache__", ".idea", ".vs"}
+@@ -96,8 +95,19 @@
+     return text.encode("utf-8"), None
+ 
+ 
+-def reports(root, since, globs):
+-    """Test report files written since the given time."""
++def bash():
++    """Git Bash on Windows, where a bare "bash" can be WSL's launcher."""
++    if os.name != "nt":
++        return "bash"
++    core = subprocess.run(["git", "--exec-path"], capture_output=True, text=True, check=True).stdout.strip()
++    path = pathlib.Path(core).parents[2] / "bin" / "bash.exe"
++    if not path.is_file():
++        sys.exit(f"deliberate_bugs.py: no Git Bash at {path}")
++    return str(path)
++
++
++def reports(root, before, globs):
++    """Test report files that are new or changed, given the state {path: (mtime, size)} before the run."""
+     if globs:
+         candidates = [p for g in globs for p in root.glob(g)]
+     else:
+@@ -108,8 +118,10 @@
+     found = []
+     for path in candidates:
+         try:
+-            if path.is_file() and path.stat().st_mtime >= since:
+-                found.append(path)
++            if path.is_file():
++                stat = path.stat()
++                if before.get(path) != (stat.st_mtime_ns, stat.st_size):
++                    found.append(path)
+         except OSError:
+             pass
+     return found
+@@ -129,7 +141,8 @@
+                 problem = case.find("failure") if case.find("failure") is not None else case.find("error")
+                 # A test file that doesn't load (pytest's "collection failure") is a compile error, not a caught bug.
+                 if problem is not None and not (problem.get("message") or "").startswith("collection failure"):
+-                    cls = (case.get("classname") or "").split(".")[-1]
++                    cls = case.get("classname") or ""
++                    cls = re.split(r"[\/]", cls)[-1] if re.search(r"[\/]", cls) else cls.split(".")[-1]
+                     names.append(f"{cls} > {case.get('name')}" if cls else case.get("name"))
+         elif tag == "TestRun":
+             for result in root.iter():
+@@ -179,6 +192,14 @@
+     if hasattr(signal, "SIGTERM"):
+         signal.signal(signal.SIGTERM, interrupted)
+ 
++    shell = bash()
++    baseline = out / "baseline.log"
++    with open(baseline, "w", encoding="utf-8", errors="replace") as log:
++        code = subprocess.run([shell, "-c", args.command], stdin=subprocess.DEVNULL, stdout=log,
++                              stderr=subprocess.STDOUT).returncode
++    if code != 0:
++        sys.exit(f"deliberate_bugs.py: the command fails without any bug (exit {code}): see {baseline}")
++
+     caught = 0
+     for bug in bugs:
+         target = root / bug["file"]
+@@ -194,13 +215,13 @@
+         (out / f"{bug['id']}.original").write_bytes(original)
+         current["file"], current["original"] = target, original
+         target.write_bytes(mutated)
+-        started = time.time() - 1
++        before = {path: (path.stat().st_mtime_ns, path.stat().st_size) for path in reports(root, {}, args.results)}
+         with open(log_path, "w", encoding="utf-8", errors="replace") as log:
+-            code = subprocess.run(["bash", "-c", args.command], stdin=subprocess.DEVNULL, stdout=log,
++            code = subprocess.run([shell, "-c", args.command], stdin=subprocess.DEVNULL, stdout=log,
+                                   stderr=subprocess.STDOUT).returncode
+         state = restore()
+         text = log_path.read_text(encoding="utf-8", errors="replace")
+-        names = failing_tests(reports(root, started, args.results)) or console_failures(text)
++        names = failing_tests(reports(root, before, args.results)) or console_failures(text)
+         if code == 0:
+             print(f"{bug['id']}: NOT CAUGHT; {state}", flush=True)
+         elif names:
+@@ -212,6 +233,7 @@
+             sys.exit(f"deliberate_bugs.py: {bug['file']} NOT RESTORED: stopping; its original is {out / (bug['id'] + '.original')}")
+         (out / f"{bug['id']}.original").unlink()
+     print(f"caught {caught} of {len(bugs)}")
++    sys.exit(0 if caught == len(bugs) else 1)
+ 
+ 
+ def main():
+```

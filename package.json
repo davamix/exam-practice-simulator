@@ -1,0 +1,27 @@
+{
+  "name": "exam-practice-simulator",
+  "version": "0.1.0",
+  "description": "Local web app to practise a certification exam from a JSON file of questions",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc -b",
+    "test": "node scripts/vitest.ts run",
+    "build": "vite build",
+    "test:app": "npm run build && playwright test",
+    "check:content": "node scripts/check-content.ts",
+    "check": "npm run typecheck && npm test && npm run test:app && npm run check:content"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.2",
+    "@types/node": "24.19.4",
+    "typescript": "7.0.2",
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
+  }
+}
