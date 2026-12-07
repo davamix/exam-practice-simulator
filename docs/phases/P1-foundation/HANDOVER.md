@@ -84,6 +84,7 @@ Newest first.
 ### 2026-12-07 (close)
 
 - Done: pull request #1 is merged, and the phase is closed. SPEC.md's Q1 moved to §9.1. There was no pending wiring.
+- Skills review: no project skill, because nothing in P1 is a procedure that later phases repeat. CLAUDE.md has a new phase rule on who does each manual check, and a warning about backslashes in Claude's Bash tool. The patch in `docs/PHASE_KIT_FEEDBACK.md` had lost a backslash that way: it was corrected and tried again, and the document now says how to use it.
 
 ### 2026-12-07 (implementation)
 

@@ -49,6 +49,7 @@ Rules `phase-docs` applies when it writes a phase's SPEC.md, on top of the kit's
 
 - **App checks count only on the built file,** opened from `file://` in the installed Edge. Vite's server behaves differently.
 - **A screen's layout** is checked by app tests in windows 800 and 2560 CSS pixels wide, with the longest texts of NF-6.
+- **Each manual check says who does it.** The user's checks come before the pull request: ask for them, and wait.
 - **The user checks by hand** with the real question file, on their PC. Automated tests use only `tests/fixtures/` or content generated from it.
 
 ## Code structure
@@ -94,7 +95,8 @@ How a release is built and checked, for the `release` skill. Filled in by the fi
 - **GitHub CLI:** `gh`, signed in as davamix.
 - **Tools:** Node.js 24.18 and npm 12.0, both on PATH. The browser is Microsoft Edge 158.
 - **Folder names:** VS Code can start a shell in `f:\…` instead of `F:\…`. The npm commands handle it, but `npx vitest` fails there with "Cannot read properties of undefined (reading 'config')": use `npm test`.
-- **Deliberate bugs:** the kit's `deliberate_bugs.py` (0.1.0) starts a bare `bash`, which on this PC is WSL's launcher, and every bug then "fails with no failing test found". Until the kit is fixed, run a copy outside the repository with the patch in `docs/PHASE_KIT_FEEDBACK.md`'s appendix. For the tests' names, add `--reporter=junit --outputFile.junit=test-results/junit.xml` to `npm test --`.
+- **Backslashes:** Claude's Bash tool turns `\\` into `\`, in heredocs too, which damages regular expressions and Windows paths without an error. Write files that contain `\\` with the Write or Edit tool.
+- **Deliberate bugs:** the kit's `deliberate_bugs.py` (0.1.0) starts a bare `bash`, which on this PC is WSL's launcher, and every bug then "fails with no failing test found". Until the kit is fixed, run a patched copy: `docs/PHASE_KIT_FEEDBACK.md`'s appendix has the commands. For the tests' names, add `--reporter=junit --outputFile.junit=test-results/junit.xml` to `npm test --`.
 - **Question file:** `questions/AWS Cloud Practitioner Essentials.json`, git-ignored, for checks by hand only. Specification A.6 has its counts.
 
 ## Git

@@ -4,7 +4,7 @@ Problems found in [phase-kit](https://github.com/davamix/phase-kit) while buildi
 
 - **Kit version:** 0.1.0, contract 1, commit `deb130c`.
 - **Environment:** Windows 11, VS Code, Git Bash and PowerShell 7, Python 3.12, WSL without a usable distribution.
-- **Covers so far:** `project-init`, `doc-review`, `plan-draft`, `phase-docs`, `phase-start`, `deliberate-bugs` and `handover`, up to P1's pull request. **Not used yet:** `phase-close`, `release`, parallel phases, and changing a SPEC during implementation.
+- **Covers so far:** every skill except `release`, from the brief to P1's close. **Not used yet:** `release`, parallel phases, and changing a SPEC during implementation.
 - **Not tested by P1:** whether a phase's documents are enough on their own. The session that wrote them also built the phase.
 
 New problems are added as they are found, with the next `KF-n`.
@@ -23,7 +23,7 @@ New problems are added as they are found, with the next `KF-n`.
 | KF-8 | Medium | `doc-review`, `plan-draft`, `phase-close` | The README's status goes out of date |
 | KF-9 | Medium | `phase-close`, contract §9 | Feedback for the kit is collected only at a phase's close, and only as issues |
 | KF-10 | Low | The kit's repository, `project-init` | No `.gitattributes`, so line endings change on Windows |
-| KF-11 | Low | `deliberate_bugs.py` | Vitest's test names start with "ts" |
+| KF-11 | Low | `deliberate_bugs.py` | Vitest's and Playwright's test names start with "ts" |
 | KF-12 | Low | `deliberate-bugs` | A bug that the compiler must catch can't count as caught |
 | KF-13 | Low | `phase-docs` | Unclear version when a SPEC is agreed without changes |
 | KF-14 | Low | Specification template | It links to the plan before the plan exists |
@@ -95,10 +95,10 @@ KF-1 to KF-4 and KF-11 have a patch that was tried: see [the appendix](#appendix
 - **What happened:** Git for Windows is often set to convert line endings (`core.autocrlf=true`). The kit's repository has no `.gitattributes`, so its three scripts were installed with Windows line endings, `wait_ci.sh` included. It still ran in Git Bash, but a shell script with those endings isn't safe in general. In this project, every commit until P1 gave warnings that LF would be replaced by CRLF.
 - **Suggested change:** add `* text=auto eol=lf` as `.gitattributes` to the kit, and have `project-init` write the same file next to `.gitignore`.
 
-### KF-11: Vitest's test names start with "ts"
+### KF-11: Vitest's and Playwright's test names start with "ts"
 
-- **What happened:** results read `caught by ts > shuffle > …`. The script keeps what follows the last dot of the report's `classname`, which suits Java classes. Vitest and Playwright put the test file's path there, so `shuffle.test.ts` becomes `ts`. Vitest's console output isn't recognised either, so a JUnit report is needed.
-- **Suggested change:** when `classname` has a slash, keep the file's name. In the skill, give the options that write a report for common runners. For Vitest: `--reporter=junit --outputFile.junit=<file>`.
+- **What happened:** results read `caught by ts > shuffle > …`. The script keeps what follows the last dot of the report's `classname`, which suits Java classes. Vitest puts the test file's path there (`tests/core/shuffle.test.ts`) and Playwright its name (`foundation.spec.ts`), so both become `ts`. Vitest's console output isn't recognised either, so a JUnit report is needed.
+- **Suggested change:** when `classname` has a slash, or ends like a test file (`.test.ts`, `.spec.ts`), keep the file's name. In the skill, give the options that write a report for common runners. For Vitest: `--reporter=junit --outputFile.junit=<file>`.
 
 ### KF-12: a bug that the compiler must catch can't count as caught
 
@@ -160,6 +160,14 @@ The review rounds did improve the app: the navigation during a test came from th
 
 It covers KF-1 to KF-4 and KF-11. It was tried on a copy of the script, on Windows 11, from Git Bash and from PowerShell, with the cases above and with this project's tests. It wasn't tried on Linux or macOS. It applies to the file with LF line endings.
 
+To use it in this project until the kit has the fix, make a patched copy outside the repository. From the project's root, in Git Bash, with `<kit>` the installed plugin's folder and `<scratch>` the session's scratch folder:
+
+```bash
+mkdir -p <scratch>/plugins/phase-kit/scripts
+tr -d '\r' < <kit>/scripts/deliberate_bugs.py > <scratch>/plugins/phase-kit/scripts/deliberate_bugs.py
+sed -n '/^```diff$/,/^```$/p' docs/PHASE_KIT_FEEDBACK.md | sed '1d;$d' | patch -d <scratch> -p1
+```
+
 ```diff
 --- a/plugins/phase-kit/scripts/deliberate_bugs.py
 +++ b/plugins/phase-kit/scripts/deliberate_bugs.py
@@ -206,17 +214,19 @@ It covers KF-1 to KF-4 and KF-11. It was tried on a copy of the script, on Windo
          except OSError:
              pass
      return found
-@@ -129,7 +141,8 @@
+@@ -129,7 +141,10 @@
                  problem = case.find("failure") if case.find("failure") is not None else case.find("error")
                  # A test file that doesn't load (pytest's "collection failure") is a compile error, not a caught bug.
                  if problem is not None and not (problem.get("message") or "").startswith("collection failure"):
 -                    cls = (case.get("classname") or "").split(".")[-1]
 +                    cls = case.get("classname") or ""
-+                    cls = re.split(r"[\/]", cls)[-1] if re.search(r"[\/]", cls) else cls.split(".")[-1]
++                    # JavaScript runners give the test file here, others a class with its package.
++                    is_file = re.search(r"[\\/]|\.(test|spec)\.\w+$", cls)
++                    cls = re.split(r"[\\/]", cls)[-1] if is_file else cls.split(".")[-1]
                      names.append(f"{cls} > {case.get('name')}" if cls else case.get("name"))
          elif tag == "TestRun":
              for result in root.iter():
-@@ -179,6 +192,14 @@
+@@ -179,6 +194,14 @@
      if hasattr(signal, "SIGTERM"):
          signal.signal(signal.SIGTERM, interrupted)
  
@@ -231,7 +241,7 @@ It covers KF-1 to KF-4 and KF-11. It was tried on a copy of the script, on Windo
      caught = 0
      for bug in bugs:
          target = root / bug["file"]
-@@ -194,13 +215,13 @@
+@@ -194,13 +217,13 @@
          (out / f"{bug['id']}.original").write_bytes(original)
          current["file"], current["original"] = target, original
          target.write_bytes(mutated)
@@ -248,7 +258,7 @@ It covers KF-1 to KF-4 and KF-11. It was tried on a copy of the script, on Windo
          if code == 0:
              print(f"{bug['id']}: NOT CAUGHT; {state}", flush=True)
          elif names:
-@@ -212,6 +233,7 @@
+@@ -212,6 +235,7 @@
              sys.exit(f"deliberate_bugs.py: {bug['file']} NOT RESTORED: stopping; its original is {out / (bug['id'] + '.original')}")
          (out / f"{bug['id']}.original").unlink()
      print(f"caught {caught} of {len(bugs)}")
