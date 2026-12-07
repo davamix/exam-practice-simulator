@@ -2,6 +2,7 @@
 import type { StateOf } from '../core/app-state.ts';
 import { viewTest } from '../core/test-session.ts';
 import type { TestView } from '../core/test-session.ts';
+import { askToConfirm } from './confirm.ts';
 import { button, element, heading } from './elements.ts';
 import type { Screen, Send } from './screen.ts';
 import { text } from './text.ts';
@@ -14,7 +15,8 @@ interface Part {
 
 export function createTestScreen(send: Send): Screen<StateOf<'test'>> {
   const title = element('h1', '');
-  const top = element('div', 'top', title, button(text.abandonTest, () => send({ type: 'abandon' })));
+  const abandon = button(text.abandonTest, () => askToConfirm(text.askToAbandon, () => send({ type: 'abandon' })));
+  const top = element('div', 'top', title, abandon);
   const root = element('div', 'screen');
   let shown: { readonly position: number; readonly stem: HTMLElement; readonly parts: readonly Part[] } | null = null;
 
@@ -78,7 +80,7 @@ function createNavigation({ onFinalQuestion }: TestView, send: Send): Part {
     previous: button(text.previous, () => send({ type: 'previous' })),
     next: button(text.next, () => send({ type: 'next' })),
     final: button(text.final, () => send({ type: 'final' })),
-    finish: button(text.finishTest, () => send({ type: 'finish' })),
+    finish: button(text.finishTest, () => askToConfirm(text.askToFinish, () => send({ type: 'finish' }))),
   };
   buttons.next.className = 'primary';
   buttons.finish.className = 'primary';

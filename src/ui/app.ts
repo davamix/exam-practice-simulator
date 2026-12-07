@@ -15,6 +15,11 @@ const createScreen: { readonly [Name in ScreenName]: (send: Send) => Screen<Stat
   review: createReviewScreen,
 };
 
+/** Makes the browser ask before it closes, reloads or leaves the page. The browser sets the words. */
+function askBeforeLeaving(event: BeforeUnloadEvent): void {
+  event.preventDefault();
+}
+
 /** Starts the app inside `root`. */
 export function startApp(root: HTMLElement, random: RandomSource): void {
   let state = initialState;
@@ -26,6 +31,9 @@ export function startApp(root: HTMLElement, random: RandomSource): void {
       // The screen gets only the states that have its name, so it never sees another one.
       shown = { name: state.screen, screen: createScreen[state.screen](send) as Screen<AppState> };
       root.replaceChildren(shown.screen.element);
+      // Only a test would be lost (TQ-14).
+      if (state.screen === 'test') window.addEventListener('beforeunload', askBeforeLeaving);
+      else window.removeEventListener('beforeunload', askBeforeLeaving);
     }
     return shown.screen.update(state);
   }

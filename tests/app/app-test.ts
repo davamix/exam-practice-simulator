@@ -53,6 +53,7 @@ export class App {
   readonly lengthField: Locator;
   readonly startButton: Locator;
   readonly stem: Locator;
+  readonly dialog: Locator;
   /** The last file imported with `importFile`. */
   #file: QuestionFile | null = null;
   readonly #newPath: (name: string) => string;
@@ -66,6 +67,7 @@ export class App {
     this.refusal = page.getByRole('alert');
     this.lengthField = page.getByLabel(text.testLength);
     this.startButton = this.button(text.startTest);
+    this.dialog = page.getByRole('dialog');
     this.stem = page.getByRole('group').getByRole('heading');
     this.#newPath = newPath;
   }
@@ -145,6 +147,31 @@ export class App {
     const correct = options.filter((option) => option.correct);
     const other = options.find((option) => !option.correct)!;
     await this.click(...(how === 'right' ? correct : [...correct.slice(1), other]).map((option) => option.text));
+  }
+
+  /** From the first question of a test on which nothing is selected yet, answers every question up to the final one. */
+  async answerAll(how: readonly ('right' | 'wrong')[]): Promise<void> {
+    for (const [index, each] of how.entries()) {
+      if (index > 0) await this.button(text.next).click();
+      await this.answer(each);
+    }
+  }
+
+  /** Finishes the test from its answered final question, and confirms it. */
+  async finish(): Promise<void> {
+    await this.button(text.finishTest).click();
+    await this.dialog.getByRole('button', { name: text.askToFinish.confirm }).click();
+  }
+
+  /** Abandons the test, and confirms it. */
+  async abandon(): Promise<void> {
+    await this.button(text.abandonTest).click();
+    await this.dialog.getByRole('button', { name: text.askToAbandon.confirm }).click();
+  }
+
+  /** The same helpers, for another tab. `watchPage` doesn't watch it. */
+  inTab(page: Page): App {
+    return new App(page, this.#newPath);
   }
 
   /** The options of the current question, in the order shown. */

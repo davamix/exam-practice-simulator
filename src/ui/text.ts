@@ -28,6 +28,18 @@ export const text = {
   next: 'Next',
   final: 'Final',
   finishTest: 'Finish test',
+  askToFinish: {
+    title: 'Finish the test?',
+    detail: "You can't change your answers afterwards.",
+    confirm: 'Finish test',
+    cancel: 'Keep answering',
+  },
+  askToAbandon: {
+    title: 'Abandon the test?',
+    detail: 'Your answers will be lost, and there will be no score.',
+    confirm: 'Abandon test',
+    cancel: 'Keep answering',
+  },
 
   // The review screen
   score: ({ correctCount, testLength, percentage }: TestResult) =>

@@ -1,7 +1,9 @@
+import type { Page } from '@playwright/test';
 import { text } from '../../src/ui/text.ts';
 import { lighthouse } from '../fixtures/question-files.ts';
 import { expect, test } from './app-test.ts';
 import type { App } from './app-test.ts';
+import { appUrl } from './open-app.ts';
 
 /** The example's draw: the questions with N of 3, 1, 1 and 2. */
 const EXAMPLE = ['m02-q02', 'm01-q01', 'm02-q03', 'm01-q02'];
@@ -226,6 +228,116 @@ test.describe('the navigation', () => {
       expect(await app.options(), `question ${position}, changed`).toEqual(left.get(position));
     }
   });
+});
+
+test.describe('a confirmation', () => {
+  const RIGHT = ['right', 'right', 'right', 'right'] as const;
+  const asks = [
+    { name: 'finishing', button: finishTest, words: text.askToFinish, leadsTo: /^4\b.*\b4\b.*\b100%/ },
+    { name: 'abandoning', button: text.abandonTest, words: text.askToAbandon, leadsTo: text.appName },
+  ];
+
+  for (const { name, button, words, leadsTo } of asks) {
+    test(`comes before ${name} a test, and cancelling it changes nothing`, async ({ app }) => {
+      await startTest(app);
+      await app.answerAll(RIGHT);
+      const question = [await app.visibleLines(), await app.options(), await app.buttons()];
+      const cancelling = [
+        () => app.dialog.getByRole('button', { name: words.cancel }).click(),
+        () => app.page.keyboard.press('Escape'),
+        () => app.page.keyboard.press('Enter'),
+      ];
+      for (const cancel of cancelling) {
+        await app.button(button).click();
+        await expect(app.dialog).toHaveAccessibleName(words.title);
+        await expect(app.dialog).toHaveAccessibleDescription(words.detail);
+        expect((await app.dialog.innerText()).split('\n').filter((line) => line.trim() !== ''))
+          .toEqual([words.title, words.detail, words.cancel, words.confirm]);
+        await expect(app.dialog.getByRole('button', { name: words.cancel })).toBeFocused();
+        expect(await app.dialog.evaluate((dialog) => dialog.matches(':modal'))).toBe(true);
+
+        await cancel();
+        await expect(app.page.locator('dialog')).toHaveCount(0);
+        await expect(app.button(button)).toBeFocused();
+        expect([await app.visibleLines(), await app.options(), await app.buttons()]).toEqual(question);
+      }
+
+      await app.button(button).click();
+      await app.dialog.getByRole('button', { name: words.confirm }).click();
+      const title = app.page.getByRole('heading', { level: 1 });
+      await expect(title).toHaveText(leadsTo);
+      await expect(title).toBeFocused();
+      await expect(app.page.locator('dialog')).toHaveCount(0);
+    });
+  }
+
+  test('to abandon leads to the main screen, with the course and the length', async ({ app }) => {
+    await app.importFile(lighthouse());
+    await app.lengthField.fill('3');
+    const mainScreen = await app.visibleLines();
+    for (const answered of [0, 1, 3]) {
+      await app.startButton.click();
+      await app.answerAll(RIGHT.slice(0, answered));
+      await app.abandon();
+      await expect(app.title(text.appName)).toBeVisible();
+      expect(await app.visibleLines()).toEqual(mainScreen);
+      await expect(app.lengthField).toHaveValue('3');
+    }
+  });
+});
+
+test.describe('leaving the page', () => {
+  /** Opens the app with an earlier page in the tab's history, and lists what the browser asks. The answer is to stay. */
+  async function openAfterAnotherPage(app: App): Promise<string[]> {
+    await app.page.goto('about:blank');
+    await app.page.goto(appUrl);
+    const asked: string[] = [];
+    app.page.on('dialog', (dialog) => {
+      asked.push(dialog.type());
+      void dialog.dismiss();
+    });
+    return asked;
+  }
+  // Once the user stays, Playwright waits for a page that never comes.
+  const ways = {
+    reloading: (page: Page) => page.reload({ timeout: 1000 }).catch(() => null),
+    'going back': (page: Page) => page.goBack({ timeout: 1000 }).catch(() => null),
+    closing: (page: Page) => page.close({ runBeforeUnload: true }),
+  };
+
+  for (const [name, leave] of Object.entries(ways)) {
+    test(`by ${name} makes the browser ask during a test, and staying keeps the test`, async ({ app }) => {
+      const asked = await openAfterAnotherPage(app);
+      await app.importFile(lighthouse());
+      await app.startTest(4);
+      await app.answerAll(['right', 'wrong']);
+      const question = [await app.visibleLines(), await app.options()];
+      await leave(app.page);
+      await expect.poll(() => asked).toEqual(['beforeunload']);
+      expect([await app.visibleLines(), await app.options()]).toEqual(question);
+      await app.button(next).click();
+      await expect(app.title(text.position(3, 4))).toBeVisible();
+    });
+
+    test(`by ${name} in review, or after abandoning, asks nothing`, async ({ app, context }) => {
+      for (const ending of ['finish', 'abandon'] as const) {
+        const page = await context.newPage();
+        const other = app.inTab(page);
+        const asked = await openAfterAnotherPage(other);
+        await other.importFile(lighthouse());
+        await other.startTest(1);
+        await other.answer('right');
+        if (ending === 'finish') await other.finish();
+        else await other.abandon();
+        await expect(other.stem).toHaveCount(0);
+
+        const left = name === 'closing' ? page.waitForEvent('close') : page.waitForEvent('framenavigated');
+        await leave(page);
+        await left;
+        expect(asked, ending).toEqual([]);
+      }
+    });
+  }
 });
 
 test.describe('the focus', () => {

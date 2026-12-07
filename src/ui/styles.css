@@ -246,3 +246,27 @@ legend {
   display: flex;
   gap: 0.6rem;
 }
+
+/* The confirmation */
+
+dialog {
+  box-sizing: border-box;
+  width: 28rem;
+  max-width: calc(100% - 2rem);
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  color: inherit;
+}
+
+dialog::backdrop {
+  background: rgb(27 31 36 / 45%);
+}
+
+dialog p {
+  margin: 0.5rem 0 1.5rem;
+}
+
+dialog .buttons {
+  justify-content: flex-end;
+}
