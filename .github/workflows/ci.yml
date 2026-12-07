@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    # Windows, like the user's PC. The image has Microsoft Edge, which the app tests use.
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # The same checks as `npm run check`, in the same order.
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run test:app
+      - run: npm run check:content
+      - name: Keep the app tests' results
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: app-test-results
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7
