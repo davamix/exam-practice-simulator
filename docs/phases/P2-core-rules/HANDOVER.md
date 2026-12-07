@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | In progress: all tasks done; pull request [#2](https://github.com/davamix/exam-practice-simulator/pull/2) is open |
+| **Status** | Done. Merged in pull request [#2](https://github.com/davamix/exam-practice-simulator/pull/2) on 2026-12-07. |
 | **Spec** | [SPEC.md](SPEC.md), version v0.2 |
 | **Branch** | `phase/p2-core-rules` |
 | **Last session** | 2026-12-07 |
@@ -11,31 +11,17 @@ This document tracks the phase as it's built. Update it at the end of every sess
 
 ## Prompt to start or continue
 
-Paste this prompt into a new Claude Code session to start or continue the phase. When the phase is done, replace it with "Phase done: no prompt needed."
-
-```text
-Start or continue phase P2 (Core rules) of exam-practice-simulator.
-
-1. Use the phase-kit:phase-start skill for P2. Read only docs/phases/P2-core-rules/HANDOVER.md and SPEC.md; they contain everything needed.
-2. Carry on from "Next steps" in the handover. Work through the tasks in SPEC.md §7 in order, on branch phase/p2-core-rules. Commit after each task, once the checks pass.
-3. Follow SPEC.md. If something in it is wrong or unclear, follow the review gates in CLAUDE.md: with the deviation gate on, stop and ask me before changing course. Record every decision or deviation in the handover.
-4. All tasks are done, and pull request #2 is open. It may have been merged, or have review comments: check first with `gh pr view 2 --comments`. Once it is merged, use the phase-kit:phase-close skill. A change to the code needs its deliberate bugs too, run with the patched copy of the kit's script that CLAUDE.md's Environment describes.
-5. Before the session ends, use the phase-kit:handover skill. With the pr gate on, wait for me to merge the pull request. Don't start P3 or its documents without my confirmation.
-```
+Phase done: no prompt needed.
 
 ## Current state
 
-Every rule of the app is in `src/core`, with the interfaces of SPEC.md §4.2 as written there. P3 can draw the screens on `updateApp`, `viewTest` and the types of `app-state.ts`. Nothing changed on the screen.
+Merged into `main`. Every rule of the app is in `src/core`, with the interfaces of SPEC.md §4.2 as written there. P3 can draw the screens on `updateApp`, `viewTest` and the types of `app-state.ts`. Nothing changed on the screen.
 
-`npm run check` passes on the user's PC: the type check, 232 core and tool tests, 6 app tests and the content check. The example gives 3 of 4, 75%, and m02-q02 failed. All 137 deliberate bugs are caught, and the real question file is accepted with the counts of SPEC.md §6.2.
-
-Pull request [#2](https://github.com/davamix/exam-practice-simulator/pull/2) is open and waits for the user's merge. CI passed on `16103ac`, the last commit with code, in 46 seconds; the pull request shows the result for later ones.
+`npm run check` passes on the user's PC and in CI: the type check, 232 core and tool tests, 6 app tests and the content check. The example gives 3 of 4, 75%, and m02-q02 failed. All 137 deliberate bugs are caught, and the real question file is accepted with the counts of SPEC.md §6.2.
 
 ## Next steps
 
-1. Deal with any review comments on the pull request.
-2. After the merge, close the phase with `phase-close`. The kit feedback is already in `docs/PHASE_KIT_FEEDBACK.md`.
-3. Ask for the user's confirmation before any work on P3, its documents included.
+None for P2. P3 (Screens) can start, once the user confirms it. Its documents aren't written yet: `phase-docs` writes them.
 
 ## Tasks
 
@@ -48,7 +34,7 @@ The task IDs come from SPEC.md §7.
 | T3 | Done | 42 deliberate bugs, all caught |
 | T4 | Done | 17 deliberate bugs, all caught |
 | T5 | Done | 28 deliberate bugs, all caught |
-| T6 | In review | Manual check passed: every count as in SPEC.md §6.2 |
+| T6 | Done | Manual check passed: every count as in SPEC.md §6.2 |
 
 ## Decisions and deviations
 
@@ -81,6 +67,10 @@ None is known: connecting the core to the screens is P3's own scope.
 ## Session log
 
 Newest first.
+
+### 2026-12-07 (close)
+
+- Done: pull request #2 is merged, and the phase is closed. There was no pending wiring.
 
 ### 2026-12-07 (implementation)
 

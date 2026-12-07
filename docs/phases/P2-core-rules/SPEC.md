@@ -655,13 +655,13 @@ In order. Each task takes one working session or less. Each one includes its tes
 
 The checks that must all pass before the phase is merged.
 
-- [ ] All tasks done
-- [ ] `npm run check` passes locally, and CI passes on the pull request
-- [ ] The example gives its numbers through `updateApp`: 3 of 4, 75%, and m02-q02 failed
-- [ ] Every deliberate bug is caught, and the handover lists them by module with the tests that caught them
-- [ ] The manual check of §6.2 passes on the user's PC
-- [ ] CLAUDE.md's Code structure has the new files, and it is within its budget
-- [ ] HANDOVER.md is up to date, with every decision and the pending wiring left for later
+- [x] All tasks done
+- [x] `npm run check` passes locally, and CI passes on the pull request
+- [x] The example gives its numbers through `updateApp`: 3 of 4, 75%, and m02-q02 failed
+- [x] Every deliberate bug is caught, and the handover lists them by module with the tests that caught them
+- [x] The manual check of §6.2 passes on the user's PC
+- [x] CLAUDE.md's Code structure has the new files, and it is within its budget
+- [x] HANDOVER.md is up to date, with every decision and the pending wiring left for later
 
 ## 9. Open questions
 
