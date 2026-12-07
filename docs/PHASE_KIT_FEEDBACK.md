@@ -4,8 +4,8 @@ Problems found in [phase-kit](https://github.com/davamix/phase-kit) while buildi
 
 - **Kit version:** 0.1.0, contract 1, commit `deb130c`.
 - **Environment:** Windows 11, VS Code, Git Bash and PowerShell 7, Python 3.12, WSL without a usable distribution.
-- **Covers so far:** every skill except `release`, from the brief to P3's documents. **Not used yet:** `release`, parallel phases, and changing a SPEC during implementation.
-- **Are a phase's documents enough on their own?** In P2, yes: a new session built the phase from its SPEC.md and HANDOVER.md, with no change to the SPEC. P1 couldn't show it, because the session that wrote its documents also built it.
+- **Covers so far:** every skill except `release`, from the brief to building P3. **Not used yet:** `release`, and parallel phases.
+- **Are a phase's documents enough on their own?** In P2 and P3, yes: a new session built each phase from its SPEC.md and HANDOVER.md. P2's SPEC didn't change. P3's got two small corrections, with "SPEC change during implementation", which worked as written. P1 couldn't show it, because the session that wrote its documents also built it.
 
 New problems are added as they are found, with the next `KF-n`.
 
@@ -79,7 +79,7 @@ KF-1 to KF-4 and KF-11 have a patch that was tried: see [the appendix](#appendix
 
 ### KF-7: no step for a SPEC question that a measurement answers
 
-- **What happened:** following "Measure first", P1's SPEC had a question (Q1) with an assumption, and a task to measure it. The measurement confirmed the assumption. Nothing says what to do then: "SPEC change during implementation" covers only contradictions, and `phase-close` doesn't mention open questions. `check_docs.py` doesn't notice a question that is still open when its phase is `Done`.
+- **What happened:** following "Measure first", P1's SPEC had a question (Q1) with an assumption, and a task to measure it. The measurement confirmed the assumption. Nothing says what to do then: "SPEC change during implementation" covers only contradictions, and `phase-close` doesn't mention open questions. `check_docs.py` doesn't notice a question that is still open when its phase is `Done`. The same happened in P3, with Q4.
 - **Suggested change:** a step in `phase-close` that moves answered questions to §9.1, without a new version, and a check for open questions in a `Done` phase.
 
 ### KF-8: the README's status goes out of date
