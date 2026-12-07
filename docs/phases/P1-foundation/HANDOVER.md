@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Not started |
+| **Status** | In progress |
 | **Spec** | [SPEC.md](SPEC.md), version v0.1 |
 | **Branch** | `phase/p1-foundation` |
 | **Last session** | 2026-12-07 (documents only) |
