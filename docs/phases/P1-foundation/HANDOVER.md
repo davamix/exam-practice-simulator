@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | In progress: all tasks done; pull request [#1](https://github.com/davamix/exam-practice-simulator/pull/1) is open |
+| **Status** | Done. Merged in pull request [#1](https://github.com/davamix/exam-practice-simulator/pull/1) on 2026-12-07. |
 | **Spec** | [SPEC.md](SPEC.md), version v0.1 |
 | **Branch** | `phase/p1-foundation` |
 | **Last session** | 2026-12-07 |
@@ -11,29 +11,15 @@ This document tracks the phase as it's built. Update it at the end of every sess
 
 ## Prompt to start or continue
 
-Paste this prompt into a new Claude Code session to start or continue the phase. When the phase is done, replace it with "Phase done: no prompt needed."
-
-```text
-Start or continue phase P1 (Project foundation) of exam-practice-simulator.
-
-1. Use the phase-kit:phase-start skill for P1. Read only docs/phases/P1-foundation/HANDOVER.md and SPEC.md; they contain everything needed.
-2. Carry on from "Next steps" in the handover. Work through the tasks in SPEC.md §7 in order, on branch phase/p1-foundation. Commit after each task, once the checks pass.
-3. Follow SPEC.md. If something in it is wrong or unclear, follow the review gates in CLAUDE.md: with the deviation gate on, stop and ask me before changing course. Record every decision or deviation in the handover.
-4. All tasks are done, and pull request #1 is open. It may have been merged, or have review comments: check first with `gh pr view 1 --comments`. Once it is merged, use the phase-kit:phase-close skill.
-5. Before the session ends, or once all tasks are done, use the phase-kit:handover skill. When the done criteria pass, it opens the pull request; with the pr gate on, wait for me to merge it. Don't start P2 or its documents without my confirmation.
-```
+Phase done: no prompt needed.
 
 ## Current state
 
-The app builds into one HTML file, `dist/exam-practice-simulator.html`, which opens from disk in Edge and shows the app's name. Its security policy refuses every connection and every script but its own. `npm run check` passes on the user's PC and in a fresh clone: the type check, 36 core and tool tests, 6 app tests and the content check. Both manual checks pass: the user opened the file with a double-click on 2026-12-07.
-
-Pull request [#1](https://github.com/davamix/exam-practice-simulator/pull/1) is open and waits for the user's merge. CI passed on its first commit, `948e27a`, in 30 seconds; the pull request shows the result for later ones.
+Merged into `main`. The app builds into one HTML file, `dist/exam-practice-simulator.html`, which opens from disk in Edge and shows the app's name. Its security policy refuses every connection and every script but its own. `npm run check` runs the type check, 36 core and tool tests, 6 app tests and the content check, on the PC and in CI. Both manual checks passed.
 
 ## Next steps
 
-1. Deal with any review comments on the pull request.
-2. After the merge, close the phase with `phase-close`. Then also move SPEC.md's Q1 to §9.1: T4 answered it as assumed. The kit feedback is already in `docs/PHASE_KIT_FEEDBACK.md`.
-3. Ask for the user's confirmation before any work on P2, its documents included.
+None for P1. P2 (Core rules) can start, once the user confirms it. Its documents aren't written yet: `phase-docs` writes them.
 
 ## Tasks
 
@@ -47,7 +33,7 @@ The task IDs come from SPEC.md §7.
 | T4 | Done | Edge asks once the page has been used: see "Measurement for TQ-14". |
 | T5 | Done | 16 tests; 10 of 10 deliberate bugs caught, one after adding a test. The manual check passes. |
 | T6 | Done | `npm run check` passes on the PC, in a fresh clone and in CI. |
-| T7 | In review | CLAUDE.md is within its budget. |
+| T7 | Done | CLAUDE.md is within its budget. |
 
 ## Decisions and deviations
 
@@ -94,6 +80,10 @@ Connections to other phases left for later. ID `—` until `phase-close` registe
 ## Session log
 
 Newest first.
+
+### 2026-12-07 (close)
+
+- Done: pull request #1 is merged, and the phase is closed. SPEC.md's Q1 moved to §9.1. There was no pending wiring.
 
 ### 2026-12-07 (implementation)
 

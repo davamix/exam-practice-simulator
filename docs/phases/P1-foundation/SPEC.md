@@ -377,23 +377,23 @@ In order. Each task takes one working session or less.
 
 The checks that must all pass before the phase is merged.
 
-- [ ] All tasks done
-- [ ] `npm run check` passes locally, and CI passes on the pull request
-- [ ] The manual checks of §6.2 pass on the user's PC
-- [ ] The table of §4.3.4 is filled in, in the handover
-- [ ] CLAUDE.md's sections are filled in, and it is within its budget
-- [ ] HANDOVER.md is up to date, with every decision and the pending wiring left for later
+- [x] All tasks done
+- [x] `npm run check` passes locally, and CI passes on the pull request
+- [x] The manual checks of §6.2 pass on the user's PC
+- [x] The table of §4.3.4 is filled in, in the handover
+- [x] CLAUDE.md's sections are filled in, and it is within its budget
+- [x] HANDOVER.md is up to date, with every decision and the pending wiring left for later
 
 ## 9. Open questions
 
 | # | Question | Draft assumption |
 |---|---|---|
-| Q1 | Does Edge ask for confirmation when a page opened from `file://` is closed, reloaded or left with Back (TQ-14)? | Yes, once the user has clicked or pressed a key on the page, which a user in a test always has. T4 measures it. If Edge doesn't, TQ-14 goes back to the user before P3. |
 
 ### 9.1 Answered questions
 
 | # | Question | Decision |
 |---|---|---|
+| Q1 | Asking before leaving a `file://` page | Measured in T4, as assumed: Edge asks when the page is closed, reloaded or left with Back, once the user has clicked or pressed a key on it. TQ-14 stays as it is. The table is in the handover. |
 
 ## 10. Change log
 
