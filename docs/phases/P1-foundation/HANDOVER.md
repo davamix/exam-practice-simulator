@@ -39,7 +39,7 @@ The task IDs come from SPEC.md §7.
 |---|---|---|
 | T1 | Done | 6 tests; 4 of 4 deliberate bugs caught, and 2 of 2 in the type check. |
 | T2 | Done | 14 tests; 8 of 8 deliberate bugs caught. |
-| T3 | To do | |
+| T3 | Done | 6 tests in Edge 158; 8 of 8 deliberate bugs caught. |
 | T4 | To do | |
 | T5 | To do | |
 | T6 | To do | |
