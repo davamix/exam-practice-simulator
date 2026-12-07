@@ -107,6 +107,7 @@ Newest first.
 ### 2026-12-07 (close)
 
 - Done: pull request #3 is merged, and the phase is closed. Q4 moved to SPEC.md §9.1. P3-D16 and P3-D17 are agreed: they were in the pull request that the user merged.
+- Skills review: no project skill. CLAUDE.md now says how to run deliberate bugs against the app tests, and that a text built from data needs a unit test. The kit's side of the first is KF-22.
 
 ### 2026-12-07 (implementation)
 

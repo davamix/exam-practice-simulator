@@ -91,7 +91,7 @@ Kept current by each phase. The detail is in the phases' SPEC.md.
 - **Imports** name the file with its `.ts` extension, and only syntax that can be erased is used (no `enum`): Node.js runs the scripts directly.
 - **Style:** 2 spaces, single quotes, semicolons, lines up to about 120 characters. There is no formatter.
 - **Comments** say why, or what a function promises. They cite a decision or requirement ID where it explains the code.
-- **Tests** have names that state the behaviour. A new test that passes at once is shown able to fail (`phase-kit:deliberate-bugs`). State that the code under test makes is built inside the test, not while the file loads: otherwise a bug stops the whole file, and no test catches it.
+- **Tests** have names that state the behaviour. A new test that passes at once is shown able to fail (`phase-kit:deliberate-bugs`). State that the code under test makes is built inside the test, not while the file loads: otherwise a bug stops the whole file, and no test catches it. A text built from data also needs a test in `tests/ui/text.test.ts`: an app test takes the expected text from the same function, so it can't notice a bug there.
 
 ## Release
 
@@ -111,6 +111,7 @@ How a release is built and checked, for the `release` skill. Filled in by the fi
 - **Folder names:** VS Code can start a shell in `f:\…` instead of `F:\…`. The npm commands handle it, but `npx vitest` fails there with "Cannot read properties of undefined (reading 'config')": use `npm test`.
 - **Backslashes:** Claude's Bash tool turns `\\` into `\`, in heredocs too, which damages regular expressions and Windows paths without an error. It also turns a `\u` escape into its character. Write files that contain either with the Write or Edit tool.
 - **Deliberate bugs:** the kit's `deliberate_bugs.py` (0.1.0) starts a bare `bash`, which on this PC is WSL's launcher, and every bug then "fails with no failing test found". Until the kit is fixed, run a patched copy: `docs/PHASE_KIT_FEEDBACK.md`'s appendix has the commands. For the tests' names, add `--reporter=junit --outputFile.junit=test-results/junit.xml` to `npm test --`. Leave the type check out of the command: it refuses the unused names that many bugs leave. A bug "caught by" a file's path, instead of a test's name, isn't caught.
+- **Deliberate bugs in app tests:** the command is `npm run build && npx playwright test <files> --reporter=junit`, with `PLAYWRIGHT_JUNIT_OUTPUT_FILE=test-results/junit.xml`. Each bug takes 10 to 40 seconds: run only the files that can catch it, in the background. With waits under 4 seconds for an expectation or 10 for an action, tests fail without a bug, so check that each test's name fits its bug.
 - **Question file:** `questions/AWS Cloud Practitioner Essentials.json`, git-ignored, for checks by hand only. Specification A.6 has its counts.
 
 ## Git
