@@ -1,0 +1,10 @@
+{
+  // The core can't use the browser or Node.js: without their types, it doesn't compile (D-5).
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2024"],
+    "types": [],
+    "tsBuildInfoFile": "./node_modules/.cache/tsc/core.tsbuildinfo"
+  },
+  "include": ["src/core"]
+}

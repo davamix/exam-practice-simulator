@@ -1,0 +1,11 @@
+{
+  // The DOM is here for the code that app tests run inside the page.
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "types": ["node"],
+    "resolveJsonModule": true,
+    "tsBuildInfoFile": "./node_modules/.cache/tsc/node.tsbuildinfo"
+  },
+  "include": ["build", "scripts", "tests", "*.config.ts"]
+}

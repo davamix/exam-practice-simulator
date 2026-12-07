@@ -1,6 +1,12 @@
 # Question files: copyrighted content, for personal study only. Never commit them.
 /questions/
 
+# Dependencies, and what the build and the tests write
+node_modules/
+dist/
+test-results/
+playwright-report/
+
 # Claude Code's local settings
 .claude/settings.local.json
 
