@@ -71,6 +71,7 @@ Newest first.
 ### 2026-12-07 (close)
 
 - Done: pull request #2 is merged, and the phase is closed. There was no pending wiring.
+- Skills review: no project skill. CLAUDE.md now says to build a test's state inside the test, to leave the type check out of the deliberate bugs' command, and how to recognise a bug that only stopped a file from loading. The kit's side of it is KF-20.
 
 ### 2026-12-07 (implementation)
 

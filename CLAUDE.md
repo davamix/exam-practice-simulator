@@ -85,7 +85,7 @@ Kept current by each phase. The detail is in the phases' SPEC.md.
 - **Imports** name the file with its `.ts` extension, and only syntax that can be erased is used (no `enum`): Node.js runs the scripts directly.
 - **Style:** 2 spaces, single quotes, semicolons, lines up to about 120 characters. There is no formatter.
 - **Comments** say why, or what a function promises. They cite a decision or requirement ID where it explains the code.
-- **Tests** have names that state the behaviour. A new test that passes at once is shown able to fail (`phase-kit:deliberate-bugs`).
+- **Tests** have names that state the behaviour. A new test that passes at once is shown able to fail (`phase-kit:deliberate-bugs`). State that the code under test makes is built inside the test, not while the file loads: otherwise a bug stops the whole file, and no test catches it.
 
 ## Release
 
@@ -104,7 +104,7 @@ How a release is built and checked, for the `release` skill. Filled in by the fi
 - **Tools:** Node.js 24.18 and npm 12.0, both on PATH. The browser is Microsoft Edge 158.
 - **Folder names:** VS Code can start a shell in `f:\…` instead of `F:\…`. The npm commands handle it, but `npx vitest` fails there with "Cannot read properties of undefined (reading 'config')": use `npm test`.
 - **Backslashes:** Claude's Bash tool turns `\\` into `\`, in heredocs too, which damages regular expressions and Windows paths without an error. Write files that contain `\\` with the Write or Edit tool.
-- **Deliberate bugs:** the kit's `deliberate_bugs.py` (0.1.0) starts a bare `bash`, which on this PC is WSL's launcher, and every bug then "fails with no failing test found". Until the kit is fixed, run a patched copy: `docs/PHASE_KIT_FEEDBACK.md`'s appendix has the commands. For the tests' names, add `--reporter=junit --outputFile.junit=test-results/junit.xml` to `npm test --`.
+- **Deliberate bugs:** the kit's `deliberate_bugs.py` (0.1.0) starts a bare `bash`, which on this PC is WSL's launcher, and every bug then "fails with no failing test found". Until the kit is fixed, run a patched copy: `docs/PHASE_KIT_FEEDBACK.md`'s appendix has the commands. For the tests' names, add `--reporter=junit --outputFile.junit=test-results/junit.xml` to `npm test --`. Leave the type check out of the command: it refuses the unused names that many bugs leave. A bug "caught by" a file's path, instead of a test's name, isn't caught.
 - **Question file:** `questions/AWS Cloud Practitioner Essentials.json`, git-ignored, for checks by hand only. Specification A.6 has its counts.
 
 ## Git
