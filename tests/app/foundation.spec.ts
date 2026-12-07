@@ -1,6 +1,7 @@
 import { readdir } from 'node:fs/promises';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { watchPage } from './app-test.ts';
 import { appUrl, distFolder, openApp } from './open-app.ts';
 
 test('the build makes only the one file', async () => {
@@ -55,6 +56,23 @@ test("the page's policy refuses a script that isn't its own", async ({ page }) =
   });
 
   expect(result).toEqual({ directive: 'script-src-elem', title: 'Exam practice simulator' });
+});
+
+test('the checks of every app test notice what the page must never do', async ({ page }) => {
+  const problems = watchPage(page);
+  await openApp(page);
+  expect(problems).toEqual([]);
+
+  await page.evaluate(() => console.log('a message'));
+  await page.evaluate(() => void setTimeout(() => { throw new Error('a mistake'); }));
+  await page.evaluate(() => fetch('https://example.com/').catch(() => null));
+  await page.goto(`${appUrl}.missing`).catch(() => null);
+  await expect.poll(() => problems).toEqual(expect.arrayContaining([
+    'console, log: a message',
+    'error: a mistake',
+    expect.stringMatching(/^console, error: .*Content Security Policy/),
+    `request: ${appUrl}.missing`,
+  ]));
 });
 
 test('axe finds no accessibility problem', async ({ page }) => {

@@ -1,18 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import { initialState, updateApp } from '../../src/core/app-state.ts';
-import type { AppAction, AppState } from '../../src/core/app-state.ts';
+import type { AppAction, AppState, StateOf } from '../../src/core/app-state.ts';
 import type { RandomSource } from '../../src/core/shuffle.ts';
 import { viewTest } from '../../src/core/test-session.ts';
 import { generatedFile, lighthouse } from '../fixtures/question-files.ts';
 import { bankOf, deepFreeze, seeded, sequence } from './helpers.ts';
-
-type StateOf<Screen extends AppState['screen']> = Extract<AppState, { screen: Screen }>;
 
 /** For the actions that must not use any random number. */
 const noRandom = sequence();
 
 const importOf = (file: unknown): AppAction => ({ type: 'import', text: JSON.stringify(file) });
 const notJson: AppAction = { type: 'import', text: 'not a question file' };
+const unreadable: AppAction = { type: 'import', text: null };
 
 /** An action in short: `A` selects the option A, and the others are the names of the actions without data. */
 function actionOf(step: string): AppAction {
@@ -83,8 +82,19 @@ describe('importing a file', () => {
     expect(again.problem).toStrictEqual({ kind: 'unsupported-version', version: 2 });
   });
 
+  it("that the browser can't read says so, and keeps the bank and the length entry", () => {
+    const problem = { kind: 'unreadable' };
+    expect(play('setup', initialState, [unreadable])).toStrictEqual({ screen: 'setup', loaded: null, problem });
+    for (const entry of ['4', '', 'four']) {
+      const before = ready(entry);
+      expect(play('setup', before, [unreadable])).toStrictEqual({ screen: 'setup', loaded: before.loaded, problem });
+    }
+  });
+
   it('that is accepted removes the problem of the one before', () => {
-    expect(play('setup', ready(), [notJson, importOf(lighthouse())]).problem).toBeNull();
+    for (const refused of [notJson, unreadable]) {
+      expect(play('setup', ready(), [refused, importOf(lighthouse())]).problem).toBeNull();
+    }
   });
 
   it('of the same course leaves only the new questions, and the default length', () => {
@@ -160,7 +170,9 @@ describe('the end of a test', () => {
 });
 
 describe('an action of another state changes nothing', () => {
-  const inSetup: AppAction[] = [importOf(generatedFile(7)), notJson, { type: 'set-length', entry: '2' }, { type: 'start' }];
+  const inSetup: AppAction[] = [
+    importOf(generatedFile(7)), notJson, unreadable, { type: 'set-length', entry: '2' }, { type: 'start' },
+  ];
   const inTest: AppAction[] = [
     { type: 'select', key: 'A' },
     { type: 'clear', key: 'A' },

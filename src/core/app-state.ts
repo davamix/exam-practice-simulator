@@ -28,13 +28,15 @@ export type AppState =
   | { readonly screen: 'review'; readonly loaded: Loaded; readonly result: TestResult };
 
 export type AppAction =
-  | { readonly type: 'import'; readonly text: string }
+  /** `text` is null when the browser couldn't read the file. */
+  | { readonly type: 'import'; readonly text: string | null }
   | { readonly type: 'set-length'; readonly entry: string }
   /** `finish` and `abandon` mean that the user has confirmed (TQ-13, TQ-18). */
   | { readonly type: 'start' | 'finish' | 'abandon' | 'new-test' }
   | SessionAction;
 
-type StateOf<Screen extends AppState['screen']> = Extract<AppState, { screen: Screen }>;
+/** The state of one of the three screens. */
+export type StateOf<Screen extends AppState['screen']> = Extract<AppState, { screen: Screen }>;
 
 /** Setup, with no question bank. */
 export const initialState: AppState = { screen: 'setup', loaded: null, problem: null };
@@ -55,6 +57,7 @@ function updateSetup(state: StateOf<'setup'>, action: AppAction, random: RandomS
   const { loaded } = state;
   switch (action.type) {
     case 'import': {
+      if (action.text === null) return { ...state, problem: { kind: 'unreadable' } };
       const result = readQuestionFile(action.text);
       if (!result.ok) return { ...state, problem: result.problem };
       const { bank } = result;
