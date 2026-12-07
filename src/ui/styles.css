@@ -35,6 +35,7 @@ main {
 
 h1,
 h2,
+h3,
 p {
   margin: 0;
   max-width: 36em;
@@ -48,6 +49,11 @@ h1 {
 h2 {
   font-size: 1.2rem;
   line-height: 1.35;
+}
+
+h3 {
+  font-size: 1.05rem;
+  line-height: 1.4;
 }
 
 :focus-visible {
@@ -245,6 +251,79 @@ legend {
 .buttons {
   display: flex;
   gap: 0.6rem;
+}
+
+/* The review screen */
+
+ol,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+.failed {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  box-sizing: border-box;
+  width: 100%;
+  padding-left: 2rem;
+}
+
+.failed > li::marker {
+  font-weight: 600;
+}
+
+.failed > li > * + * {
+  margin-top: 0.75rem;
+}
+
+.failed ul {
+  list-style: none;
+}
+
+/* A symbol, the option with its explanation below, and the words. Without marks, the option stays in its column. */
+.answer {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr) auto;
+  column-gap: 0.5rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--line);
+  color: var(--text);
+}
+
+.answer > * {
+  grid-row: 1;
+}
+
+.answer .text {
+  grid-column: 2;
+}
+
+.answer .explanation {
+  grid-row: 2;
+  grid-column: 2 / -1;
+  color: var(--secondary);
+  font-size: 0.95rem;
+}
+
+.answer .symbol,
+.answer .mark {
+  font-weight: 600;
+}
+
+.answer .mark {
+  font-size: 0.9rem;
+}
+
+.correct .symbol,
+.correct .mark {
+  color: var(--correct);
+}
+
+.wrong .symbol,
+.wrong .mark {
+  color: var(--wrong);
 }
 
 /* The confirmation */

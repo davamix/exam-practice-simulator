@@ -54,6 +54,8 @@ export class App {
   readonly startButton: Locator;
   readonly stem: Locator;
   readonly dialog: Locator;
+  /** The failed questions, in review. */
+  readonly failed: Locator;
   /** The last file imported with `importFile`. */
   #file: QuestionFile | null = null;
   readonly #newPath: (name: string) => string;
@@ -68,6 +70,7 @@ export class App {
     this.lengthField = page.getByLabel(text.testLength);
     this.startButton = this.button(text.startTest);
     this.dialog = page.getByRole('dialog');
+    this.failed = page.locator('ol > li');
     this.stem = page.getByRole('group').getByRole('heading');
     this.#newPath = newPath;
   }
@@ -194,9 +197,9 @@ export class App {
     return Object.fromEntries(buttons);
   }
 
-  /** Every line of text that the user can see, from top to bottom. */
-  async visibleLines(): Promise<string[]> {
-    const shown = await this.main.innerText();
+  /** Every line of text that the user can see, from top to bottom, on the screen or in a part of it. */
+  async visibleLines(part: Locator = this.main): Promise<string[]> {
+    const shown = await part.innerText();
     return shown.split('\n').map((line) => line.trim()).filter((line) => line !== '');
   }
 }

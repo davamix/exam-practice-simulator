@@ -94,3 +94,10 @@ describe('a text with a number', () => {
     expect(source.get('m02-q02')).toBe('m02-q02, options A, B, D');
   });
 });
+
+describe('the marks of an option in review', () => {
+  it('are different for each case, and the symbol tells a correct option from a wrong one', () => {
+    expect(new Set([text.correctAndSelected, text.correctOnly, text.selectedOnly]).size).toBe(3);
+    expect(text.correctSymbol).not.toBe(text.wrongSymbol);
+  });
+});

@@ -251,8 +251,7 @@ test.describe('a confirmation', () => {
         await app.button(button).click();
         await expect(app.dialog).toHaveAccessibleName(words.title);
         await expect(app.dialog).toHaveAccessibleDescription(words.detail);
-        expect((await app.dialog.innerText()).split('\n').filter((line) => line.trim() !== ''))
-          .toEqual([words.title, words.detail, words.cancel, words.confirm]);
+        expect(await app.visibleLines(app.dialog)).toEqual([words.title, words.detail, words.cancel, words.confirm]);
         await expect(app.dialog.getByRole('button', { name: words.cancel })).toBeFocused();
         expect(await app.dialog.evaluate((dialog) => dialog.matches(':modal'))).toBe(true);
 
@@ -331,10 +330,11 @@ test.describe('leaving the page', () => {
         else await other.abandon();
         await expect(other.stem).toHaveCount(0);
 
-        const left = name === 'closing' ? page.waitForEvent('close') : page.waitForEvent('framenavigated');
+        let hasLeft = false;
+        page.on('close', () => (hasLeft = true));
+        page.on('framenavigated', () => (hasLeft = true));
         await leave(page);
-        await left;
-        expect(asked, ending).toEqual([]);
+        await expect.poll(() => ({ asked, hasLeft }), ending).toEqual({ asked: [], hasLeft: true });
       }
     });
   }

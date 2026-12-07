@@ -23,6 +23,7 @@ New problems are added as they are found, with the next `KF-n`.
 | KF-8 | Medium | `doc-review`, `plan-draft`, `phase-close` | The README's status goes out of date |
 | KF-9 | Medium | `phase-close`, contract §9 | Feedback for the kit is collected only at a phase's close, and only as issues |
 | KF-20 | Medium | `deliberate_bugs.py` | A test file that doesn't load counts as a caught bug |
+| KF-22 | Medium | `deliberate_bugs.py`, `deliberate-bugs` | A test that fails for another reason, such as a timeout, counts as catching the bug |
 | KF-10 | Low | The kit's repository, `project-init` | No `.gitattributes`, so line endings change on Windows |
 | KF-11 | Low | `deliberate_bugs.py` | Vitest's and Playwright's test names start with "ts" |
 | KF-12 | Low | `deliberate-bugs` | A bug that the compiler must catch can't count as caught |
@@ -96,6 +97,12 @@ KF-1 to KF-4 and KF-11 have a patch that was tried: see [the appendix](#appendix
 - **What happened:** 6 of 42 bugs were reported as `caught by test-session.test.ts > tests/core/test-session.test.ts`. No test had run: the bug made the file's own setup code throw while Vitest loaded it. It was noticed only by reading the names, because the total said `caught 42 of 42`. The setup was moved into the tests, and named tests then caught all six.
 - **Cause:** Vitest reports a file that doesn't load as one failed test, with the file's path as both `classname` and `name`. The script already leaves out pytest's version of this, the message `collection failure`, but not Vitest's.
 - **Suggested change:** leave out a failed case whose `name` equals its `classname`, so the bug is reported as `failed with no failing test found`. In the skill, say that a test's setup belongs inside the test. The appendix's patch doesn't cover this.
+
+### KF-22: a test that fails for another reason counts as catching the bug
+
+- **What happened:** P3's app tests run in a browser, and 4 of 28 bugs were credited to tests that had nothing to do with them. A click had hung for longer than the short wait set for these runs, on a busy PC. One of the four had no other failure, so nothing had shown yet that a test catches it. The total said `caught 28 of 28`. It was noticed only because the names didn't fit the bugs. With longer waits, the right tests caught all four.
+- **Cause:** the script looks only at which tests failed. The run without a bug doesn't help: it passes most of the time.
+- **Suggested change:** print the first line of each failure next to the test's name, so a timeout stands out from a failed assertion. In the skill, say to check that each name fits its bug, and what to do with slow tests: normal waits, fewer at a time.
 
 ## Low
 

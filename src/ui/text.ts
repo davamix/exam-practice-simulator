@@ -44,6 +44,15 @@ export const text = {
   // The review screen
   score: ({ correctCount, testLength, percentage }: TestResult) =>
     `${correctCount} of ${testLength} correct (${percentage}%)`,
+  newTest: 'New test',
+  noneFailed: 'No failed questions: every answer is correct.',
+  failedQuestions: (count: number) => `Failed questions (${count})`,
+  correctSymbol: '✓',
+  wrongSymbol: '✗',
+  correctAndSelected: 'Correct, your answer',
+  correctOnly: 'Correct',
+  selectedOnly: 'Your answer',
+  explanation: 'Explanation:',
   sourceLesson: ({ moduleTitle, lesson }: Question) => `${moduleTitle} · ${lesson}`,
   /** The question's ID and the source keys of its correct set, such as "m02-q02, options A, B, D" (RV-6). */
   sourceKeys: (question: Question) => {

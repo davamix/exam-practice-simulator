@@ -25,11 +25,11 @@ Start or continue phase P3 (Screens) of exam-practice-simulator.
 
 ## Current state
 
-T1 to T5 are done. The measurements confirm every assumption of SPEC.md, Q4 included. The main screen works, with the import, its messages and the test length. A test can be answered from its first question to its final one. Finishing and abandoning ask first, and so does leaving the page during a test. The review shows only the score.
+T1 to T6 are done. The measurements confirm every assumption of SPEC.md, Q4 included. The main screen works, with the import, its messages and the test length. A test can be answered from its first question to its final one. Finishing and abandoning ask first, and so does leaving the page during a test. The review shows the score and the failed questions, and the example gives its numbers on the screen: 3 of 4, 75%, and m02-q02 failed.
 
 ## Next steps
 
-1. T6: the review screen, and the whole example.
+1. T7: what goes across the screens: the keyboard, the files with markup and with long texts, the widths, the contrast, and what is left behind.
 
 ## Tasks
 
@@ -42,7 +42,7 @@ The task IDs come from SPEC.md §7.
 | T3 | Done | 35 deliberate bugs, all caught |
 | T4 | Done | 37 deliberate bugs, all caught |
 | T5 | Done | 21 deliberate bugs, all caught |
-| T6 | To do | |
+| T6 | Done | 28 deliberate bugs, all caught |
 | T7 | To do | |
 | T8 | To do | |
 
