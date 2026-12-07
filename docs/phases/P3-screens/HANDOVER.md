@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | In progress: everything is built; the user's manual check comes before the pull request |
+| **Status** | In progress: all tasks done; pull request [#3](https://github.com/davamix/exam-practice-simulator/pull/3) is open |
 | **Spec** | [SPEC.md](SPEC.md), version v0.3 |
 | **Branch** | `phase/p3-screens` |
 | **Last session** | 2026-12-07 |
@@ -19,7 +19,7 @@ Start or continue phase P3 (Screens) of exam-practice-simulator.
 1. Use the phase-kit:phase-start skill for P3. Read only docs/phases/P3-screens/HANDOVER.md and SPEC.md; they contain everything needed.
 2. Carry on from "Next steps" in the handover. Work through the tasks in SPEC.md §7 in order, on branch phase/p3-screens. Commit after each task, once the checks pass.
 3. Follow SPEC.md. If something in it is wrong or unclear, follow the review gates in CLAUDE.md. Record every decision or deviation in the handover.
-4. Everything is built, and only T8 is left. Ask me for the manual check with the real question file (SPEC.md §6.2, check 3), unless I give its result here, and wait for it before opening the pull request. Changes to wording, sizes and colours are still welcome then. If the pull request is already open, deal with its comments, or close the phase with phase-kit:phase-close once it is merged.
+4. All tasks are done, and pull request #3 is open. If it is merged, close the phase with phase-kit:phase-close. Otherwise, deal with its review comments, if there are any.
 5. Before the session ends, or once all tasks are done, use the phase-kit:handover skill. When the done criteria pass, it opens the pull request; then wait for me to merge it.
 ```
 
@@ -27,15 +27,14 @@ Start or continue phase P3 (Screens) of exam-practice-simulator.
 
 The whole app works, from the import to the review and the next test, with the mouse or with the keyboard alone. The example gives its numbers on the screen: 3 of 4, 75%, and m02-q02 failed.
 
-`npm run check` passes on the user's PC, on commit `866b5e9`: the type check, 274 core, text and tool tests, 70 app tests in Edge 158, and the content check, which compared the files with the real question file. All 185 deliberate bugs are caught. There is no pull request yet, so CI hasn't run.
+`npm run check` passes on the user's PC, on commit `866b5e9`: the type check, 274 core, text and tool tests, 70 app tests in Edge 158, and the content check, which compared the files with the real question file. All 185 deliberate bugs are caught. Pull request [#3](https://github.com/davamix/exam-practice-simulator/pull/3) is open, and CI passes on it.
 
-Manual check 1 passes: the screens look right at 800 and 2560 pixels, with the example and with long texts. Manual check 2 is an automated test. Manual check 3 is the user's, and is pending.
+Manual check 1 passes: the screens look right at 800 and 2560 pixels, with the example and with long texts. Manual check 2 is an automated test. Manual check 3 passes: the user did its 7 steps with the real question file, everything works as expected, and the text reads clearly. Nothing had to change.
 
 ## Next steps
 
-1. The user does manual check 3 of SPEC.md §6.2 with `dist\exam-practice-simulator.html`. If `dist` is missing or old, run `npm run build` first.
-2. Make the changes that come out of it, with their tests, and run the checks again.
-3. Mark T8 as done, and use the `handover` skill, which opens the pull request.
+1. Deal with the review comments of the pull request, if there are any. The decisions marked `To review` are P3-D16 and P3-D17.
+2. Once the user has merged it, close the phase with `phase-close`. Q4 then moves to SPEC.md §9.1: it is as assumed.
 
 ## Tasks
 
@@ -50,7 +49,7 @@ The task IDs come from SPEC.md §7.
 | T5 | Done | 21 deliberate bugs, all caught |
 | T6 | Done | 28 deliberate bugs, all caught |
 | T7 | Done | 40 deliberate bugs, all caught. Manual check 1 passes, and manual check 2 is an automated test. |
-| T8 | In progress | CLAUDE.md and the README are up to date. The user's manual check is pending. |
+| T8 | In review | CLAUDE.md and the README are up to date. The user's manual check passes. |
 
 ## Decisions and deviations
 
@@ -118,7 +117,7 @@ Newest first.
 
 ### 2026-12-07 (implementation)
 
-- Done: T1 to T7, and T8 except the user's check. SPEC.md v0.3 corrects two details (P3-D16, P3-D17). No requirement changed.
+- Done: T1 to T8, the user's check and the pull request. SPEC.md v0.3 corrects two details (P3-D16, P3-D17). No requirement changed.
 - The real question file was also tried with a throwaway script that printed only numbers: 248 questions, default length 65, and a test of all of them with 198 failed on purpose, which is what the review lists. No text is cut off or outside an 800-pixel window, and the longest line has 82 characters.
 - Three mistakes in the app were found by its own tests: unreadable text on a blue button under the mouse (P3-D19), an outline cut off at the window's edge (P3-D18), and the file control's state written to disk (P3-D17).
 - Documents: SPEC.md and this handover were enough to build the phase. P2's handover was opened only to record the deliberate bugs in the same form, and the end of P1's SPEC.md to see what happens with a question that a measurement answers (KF-7 in `docs/PHASE_KIT_FEEDBACK.md`).
