@@ -25,11 +25,11 @@ Start or continue phase P3 (Screens) of exam-practice-simulator.
 
 ## Current state
 
-Only the documents exist. SPEC.md is agreed. Its one open question, Q4, is for T1 to measure. No code is written, and the branch doesn't exist yet.
+T1 is done, and its measurements confirm every assumption of SPEC.md, Q4 included. No code is written yet.
 
 ## Next steps
 
-1. T1: the measurements of SPEC.md §4.3.10, starting with what Edge writes to its profile folder.
+1. T2: the core's addition, and the messages of SPEC.md §4.3.3 with their unit tests.
 
 ## Tasks
 
@@ -37,7 +37,7 @@ The task IDs come from SPEC.md §7.
 
 | Task | Status | Notes |
 |---|---|---|
-| T1 | To do | |
+| T1 | Done | Every assumption of SPEC.md §4.3.10 holds. The results are below. |
 | T2 | To do | |
 | T3 | To do | |
 | T4 | To do | |
@@ -52,6 +52,34 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 
 | ID | Date | Decision | Reason | Review |
 |---|---|---|---|---|
+
+## Measurements of T1
+
+In Edge 158.0.4370.61, from `file://`, on 2026-12-07, with throwaway pages outside the repository.
+
+**What Edge writes to its profile folder (Q4).** A page with a text field, three radio buttons and three checkboxes, all made by a script. Every file of the folder was then searched for their names, the typed text and the page's own texts, as UTF-8 and as UTF-16.
+
+| | `autocomplete="off"` on the form | A form without it, or no form |
+|---|---|---|
+| Typed text, and the state of each radio button and checkbox | Not in any file | In `Default\Sessions\Session_*`, and in `Tabs_*` after closing |
+| The page's address and title | Written | Written |
+| The texts of the page | Not in any file | Not in any file |
+
+- It is the same in the five cases tried: without a window, closing Edge or killing it; and with a window, closing Edge, killing it, or closing only the tab. With a window, Edge was also started without Playwright's options.
+- So Q4 is as assumed, and NF-3 can be met with the attribute. A control outside a form isn't protected: every control with the user's data must be inside one of the two forms.
+- It shows without a window too, so it can be an automated test, instead of manual check 2.
+
+**Storage on a `file://` page.** `localStorage`, `sessionStorage`, `indexedDB.databases()` and `caches.keys()` can be asked, and are empty. `document.cookie` can be asked, and stays empty even after setting one. `navigator.serviceWorker.getRegistrations()` throws a `SecurityError`.
+
+**The longest line,** in characters, the space at its end included, with 16px text. 36em also holds at 14px, and at 20px in semibold: 88 at most.
+
+| Width | Example's texts, joined | Real file | Real file, lines over 90 |
+|---|---|---|---|
+| 45em | 108 | 109 | 1,732 of 3,787 |
+| 38em | 92 | 93 | 15 of 4,281 |
+| 36em | 86 | 88 | 0 of 4,462 |
+
+**`Math.random`,** replaced with `addInitScript`, reaches the page's script under its policy.
 
 ## Known issues
 
