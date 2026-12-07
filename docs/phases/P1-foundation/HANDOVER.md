@@ -43,7 +43,7 @@ The task IDs come from SPEC.md §7.
 | T4 | Done | Edge asks once the page has been used: see "Measurement for TQ-14". |
 | T5 | Done | 16 tests; 10 of 10 deliberate bugs caught, one after adding a test. The manual check passes. |
 | T6 | In progress | `npm run check` passes on the PC and in a fresh clone. CI runs once the pull request is open. |
-| T7 | To do | |
+| T7 | Done | CLAUDE.md is within its budget. |
 
 ## Decisions and deviations
 
