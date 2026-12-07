@@ -4,7 +4,7 @@ Problems found in [phase-kit](https://github.com/davamix/phase-kit) while buildi
 
 - **Kit version:** 0.1.0, contract 1, commit `deb130c`.
 - **Environment:** Windows 11, VS Code, Git Bash and PowerShell 7, Python 3.12, WSL without a usable distribution.
-- **Covers so far:** every skill except `release`, from the brief to P2's pull request. **Not used yet:** `release`, parallel phases, and changing a SPEC during implementation.
+- **Covers so far:** every skill except `release`, from the brief to P3's documents. **Not used yet:** `release`, parallel phases, and changing a SPEC during implementation.
 - **Are a phase's documents enough on their own?** In P2, yes: a new session built the phase from its SPEC.md and HANDOVER.md, with no change to the SPEC. P1 couldn't show it, because the session that wrote its documents also built it.
 
 New problems are added as they are found, with the next `KF-n`.
@@ -31,7 +31,7 @@ New problems are added as they are found, with the next `KF-n`.
 | KF-15 | Low | Brief template, `project-init` | The "Repository" section is easy to misread, and is asked about twice |
 | KF-16 | Low | README, `project-init` | "Stop before each phase" doesn't map clearly to a gate |
 | KF-17 | Low | README | Adding the marketplace looks like installing the plugin |
-| KF-19 | Low | `phase-docs` | It doesn't read the decisions in an earlier phase's SPEC |
+| KF-19 | Low | `phase-docs` | It doesn't read an earlier phase's SPEC, which has decisions and notes for later phases |
 | KF-21 | Low | HANDOVER template | The prompt talks about the `deviation` gate as if it were on |
 | KF-18 | Idea | The whole process | A lot of process for a small project |
 
@@ -140,10 +140,11 @@ KF-1 to KF-4 and KF-11 have a patch that was tried: see [the appendix](#appendix
 - **What happened:** the marketplace had been added on this PC, but the plugin wasn't installed, so "Start a new project with phase-kit" found no skill. Claude followed the kit from the marketplace's copy and installed it. The skills appeared only after VS Code was restarted.
 - **Suggested change:** end the README's "Install" section with a check: start a new session, type `/phase-kit`, and see the skills listed.
 
-### KF-19: `phase-docs` doesn't read the decisions in an earlier phase's SPEC
+### KF-19: `phase-docs` doesn't read an earlier phase's SPEC
 
 - **What happened:** step 4 collects lessons from three sections of the earlier phases' HANDOVER.md. P1's decisions P1-D1 to P1-D5 are in its SPEC.md §4.5 instead, as contract §3 says for decisions taken while writing it. Two of them matter to P2: `shuffle` already exists for its draw (P1-D2), and how files import each other (P1-D3). They were found only because Claude also read P1's SPEC.
-- **Suggested change:** add "SPEC.md §4.5" to the sections that step 4 reads.
+- **Again in P3:** four things it needs from P2 were in none of those sections, and not in §4.5 either. A file that the browser can't read was left to P3 in SPEC §3, "Out of scope". The BOM at the start of a file and the random numbers of the example's draw were in SPEC §4.3. That Playwright can load the test data was in the handover's session log.
+- **Suggested change:** add SPEC.md §3 "Out of scope" and §4.5 to the sections that step 4 reads, and have it search both documents for the new phase's ID. Or have `phase-close` collect what a phase leaves for a later one in a single place, such as a "For later phases" section in the handover.
 
 ### KF-21: the handover's prompt talks about the `deviation` gate as if it were on
 
