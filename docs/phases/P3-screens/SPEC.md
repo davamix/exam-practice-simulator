@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Draft v0.1 |
+| **Status** | Ready v0.2 |
 | **Phase** | P3, see [implementation plan §5](../../IMPLEMENTATION_PLAN.md#5-phases) |
 | **Depends on** | P2 |
 | **Branch** | `phase/p3-screens` |
@@ -16,13 +16,13 @@ The whole app, usable from the import to the review. The user opens the built fi
 
 ## 2. Requirements covered
 
-The text of each requirement is quoted from [SPECIFICATION.md](../../SPECIFICATION.md) (version v0.5), so this document stands on its own.
+The text of each requirement is quoted from [SPECIFICATION.md](../../SPECIFICATION.md) (version v0.6), so this document stands on its own.
 
 | ID | Requirement (quoted) | What this phase does for it |
 |---|---|---|
 | QB-1 | On the main screen, the user imports a question file by choosing a JSON file from their computer. | A button opens the browser's file dialog. |
 | QB-3 | The app refuses a file whose `version` it doesn't support, and the message says which version the file has and which the app supports. Version 1 is the only supported one. | The message. The core gives the version found. |
-| QB-4 | The app refuses a file that isn't valid JSON, or that breaks a rule marked "checked" in Appendix A. The message says what is wrong with the first problem found, and names the question's ID when the problem is in a question. | The messages of §4.3.3. The core finds the problem. |
+| QB-4 | The app refuses a file that the browser can't read, that isn't valid JSON, or that breaks a rule marked "checked" in Appendix A. The message says what is wrong with the first problem found, and names the question's ID when the problem is in a question. | The messages of §4.3.3. The core finds the problem. |
 | QB-5 | A refused file changes nothing: the question bank and the test length stay as they were. | The screen keeps showing them, next to the message. |
 | QB-6 | Importing a course's file again replaces that course's questions. No question is ever in the bank twice. | Choosing the same file again imports it again. |
 | QB-7 | The question bank holds one course at a time: importing another course's file replaces the current one. | The same button, once a course is loaded. |
@@ -339,7 +339,7 @@ export const SUPPORTED_VERSION = 1;
 
 The types of the views, the result and the problems are in those files, with comments.
 
-**The addition** (P3-D2, waiting for Q1):
+**The addition** (P3-D2, for QB-4):
 
 - `ImportProblem` gets `{ readonly kind: 'unreadable' }`: the browser couldn't read the file.
 - The `import` action's `text` becomes `string | null`, with null for such a file. In setup, `updateApp` then sets that problem, and keeps the bank and the length entry. In the other states it changes nothing, like any import.
@@ -645,7 +645,7 @@ App tests ("UI") run on the built file, from `file://`, in the installed Edge. "
 
 | Test | Type | Covers |
 |---|---|---|
-| An import whose text is null sets `unreadable` and keeps the bank and the length entry. It changes nothing in a test or in review. | unit | QB-5, P3-D2 |
+| An import whose text is null sets `unreadable` and keeps the bank and the length entry. It changes nothing in a test or in review. | unit | QB-4, QB-5, P3-D2 |
 | Each kind of problem and each rule has its own text. It has both versions, the field's name, the question's ID or position, and the option's key or position, when the problem has them. | unit | QB-3, QB-4 |
 | The texts with a number are right for 1 and for more: questions, and the options of the source. | unit | QB-8, RV-6 |
 | Before an import, the main screen says that a file is needed, and has no way to start. | UI | TS-5 |
@@ -733,18 +733,19 @@ The checks that must all pass before the phase is merged.
 
 | # | Question | Draft assumption |
 |---|---|---|
-| Q1 | What happens with a file that the browser can't read, for example because another program has it locked? The specification covers only files that can be read and are wrong. | The app says so, and nothing else changes, as with a refused file (QB-5). If you agree, QB-4 gets this case in the specification. |
-| Q2 | In the review, is the number before each failed question its place in the list of failed questions, or its position in the test? In the specification's example both are 1. | Its place in the list: 1, 2, 3, …. The test can't be reopened, so its positions lead nowhere. |
-| Q3 | Should there be a quicker way to answer with the keyboard, such as Enter on an option to go to the next question? With the browser's own keys, going on takes one to three Tabs after the last option, then Enter. | No: only the browser's own keys, which is what NF-10 asks for. Enter on an option does nothing. |
 | Q4 | Does Edge save the selected options to disk, with the state of its open tabs? T1 measures it, so this needs no answer now. | It can, and `autocomplete="off"` on the forms prevents it. If it doesn't, Claude stops and asks. |
 
 ### 9.1 Answered questions
 
 | # | Question | Decision |
 |---|---|---|
+| Q1 | A file that the browser can't read | The app says so, and nothing else changes, as with a refused file (QB-5). QB-4 says so since specification v0.6. |
+| Q2 | The number before each failed question in the review | Its place in the list of failed questions: 1, 2, 3, …. The test can't be reopened, so its positions lead nowhere. |
+| Q3 | A quicker way to answer with the keyboard | None: only the browser's own keys, which is what NF-10 asks for. Enter on an option does nothing. |
 
 ## 10. Change log
 
 | Version | Date | Changes |
 |---|---|---|
 | 0.1 | 2026-12-07 | First draft |
+| 0.2 | 2026-12-07 | First review: Q1 to Q3 answered as drafted. It quotes specification v0.6, whose QB-4 now has Q1. Q4 stays open for T1 to measure. Ready to implement. |

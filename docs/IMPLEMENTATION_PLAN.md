@@ -173,7 +173,7 @@ Every phase of every release, in one table. A release adds its phases at the end
 |---|---|---|---|---|---|
 | P1 | Project foundation | `docs/phases/P1-foundation/` | 1.0 | — | Done |
 | P2 | Core rules | `docs/phases/P2-core-rules/` | 1.0 | P1 | Done |
-| P3 | Screens | `docs/phases/P3-screens/` | 1.0 | P2 | Spec draft |
+| P3 | Screens | `docs/phases/P3-screens/` | 1.0 | P2 | Ready |
 | P4 | Acceptance and release 1.0 | `docs/phases/P4-release/` | 1.0 | P3 | Planned |
 
 ```mermaid
