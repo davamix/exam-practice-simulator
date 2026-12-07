@@ -1,17 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { correctKeys, readQuestionFile } from '../../src/core/question-file.ts';
-import type { FieldName, FileRule, ImportProblem, Place, QuestionBank } from '../../src/core/question-file.ts';
+import type { FieldName, FileRule, ImportProblem, Place } from '../../src/core/question-file.ts';
 import { generatedFile, lighthouse } from '../fixtures/question-files.ts';
+import { bankOf } from './helpers.ts';
 
 type Fields = Record<string, unknown>;
 type ListName = 'file' | 'question' | 'option';
-
-/** The bank of a file that must be accepted. */
-function bankOf(file: unknown): QuestionBank {
-  const result = readQuestionFile(JSON.stringify(file));
-  if (!result.ok) throw new Error(`refused: ${JSON.stringify(result.problem)}`);
-  return result.bank;
-}
 
 /** The problem of a file that must be refused. */
 function problemOf(file: unknown): ImportProblem {

@@ -1,4 +1,13 @@
+import { readQuestionFile } from '../../src/core/question-file.ts';
+import type { QuestionBank } from '../../src/core/question-file.ts';
 import type { RandomSource } from '../../src/core/shuffle.ts';
+
+/** The question bank of a file that the import check must accept. */
+export function bankOf(file: unknown): QuestionBank {
+  const result = readQuestionFile(JSON.stringify(file));
+  if (!result.ok) throw new Error(`refused: ${JSON.stringify(result.problem)}`);
+  return result.bank;
+}
 
 /** A random source that returns these numbers, in order, and fails when it runs out. */
 export function sequence(...numbers: number[]): RandomSource {

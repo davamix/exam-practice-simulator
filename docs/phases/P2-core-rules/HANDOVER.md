@@ -29,7 +29,7 @@ Only the documents exist. SPEC.md is agreed, with no open question. No code is w
 
 ## Next steps
 
-1. T2: the test length and the draw, with their tests and deliberate bugs.
+1. T3: the test session, with the table of SPEC.md §4.3.4, the random walks and the deliberate bugs.
 
 ## Tasks
 
@@ -38,7 +38,7 @@ The task IDs come from SPEC.md §7.
 | Task | Status | Notes |
 |---|---|---|
 | T1 | Done | 31 deliberate bugs, all caught |
-| T2 | To do | |
+| T2 | Done | 19 deliberate bugs, all caught |
 | T3 | To do | |
 | T4 | To do | |
 | T5 | To do | |
@@ -84,6 +84,8 @@ Newest first.
     - A repeated ID or key without its name, or positions from 0: the tests of the exact problem.
     - Refusing a question with every option correct, refusing the same key in two questions, trimming or normalising a text, keeping a blank explanation or an unlisted field: the "accepted" tests.
     - N from the stem's wording: "uses the options marked correct, whatever the stem says".
+  - Test length (10), in `test-length.test.ts`: 64 instead of 65, or 65 for a smaller bank, by the tests of the default; accepting 0 or 251, refusing 1 or 250, and not trimming, by the tests of those entries; three looser ways to read a number, by "refuses an entry that isn't only digits".
+  - Draw (9), in `draw.test.ts`: taking the questions before shuffling, not shuffling them, repeating one, or leaving one out, by the test of equal chances and the example's draw; options not shuffled, in the same order for every question, shuffled before the questions, or with another random source, by the example's draw; options shuffled inside the bank, also by the test with the frozen bank.
 
 ### 2026-12-07 (review)
 
