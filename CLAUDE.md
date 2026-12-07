@@ -40,7 +40,7 @@ This project's own skills, in `.claude/skills/` (plan §7):
 
 What the `handover` skill runs at the end of a session, in this order, and when.
 
-1. `npm run check`, always: it takes less than a minute. It runs the type check, the core and tool tests, the app tests and the content check, and stops at the first failure.
+1. `npm run check`, always: it takes about a minute. It runs the type check, the core and tool tests, the app tests and the content check, and stops at the first failure.
 2. The content check must say that it compared the files with the texts of a question file. If it says there is none, `questions/` is missing, and real content wouldn't be noticed.
 
 ## Phase rules
@@ -66,12 +66,18 @@ Kept current by each phase. The detail is in the phases' SPEC.md.
   - `test-session.ts`: selections and navigation. `viewTest` decides what is available, and is all the test screen shows.
   - `marking.ts`: the score and the failed questions.
   - `app-state.ts`: `AppState`, `AppAction` and `updateApp`, which the screens use. An action that isn't available returns the same object.
-- `src/ui/`: what the user sees. `text.ts` has every text, `styles.css` every style.
+- `src/ui/`: what the user sees. It draws the core's state and sends actions, and has no rules.
+  - `app.ts`: the current state, the screen it needs, the focus after a change, and the warning when leaving a test.
+  - `screen.ts`: what each screen gives (`Screen`) and gets (`Send`).
+  - `main-screen.ts`, `test-screen.ts`, `review-screen.ts`: one for each state. They change in place what is different.
+  - `confirm.ts`: the confirmation dialog. `elements.ts`: creates elements, with text nodes only.
+  - `text.ts`: every text. `styles.css`: every style.
 - `build/single-file.ts`: the Vite plugin that puts the script and the styles into the page, with its security policy.
 - `scripts/`: `check-content.ts`, and `vitest.ts`, which starts Vitest from the folder's real path.
-- `tests/core/`, `tests/tools/`: Vitest, for `src/core` and for `build` and `scripts`. `tests/app/`: Playwright; `open-app.ts` opens the built file.
+- `tests/core/`, `tests/ui/`, `tests/tools/`: Vitest, for `src/core`, for `text.ts`, and for `build`, `scripts` and the test data.
+- `tests/app/`: Playwright. `app-test.ts` has the `test` that opens the app and makes the checks of every app test, and `App`, with what a user does: import, start, answer, finish. `App.fixDraw` sets the questions of the next test. `layout.spec.ts` goes through every screen, for the widths, long texts and contrast.
 - `tests/core/helpers.ts`: fixed and seeded random sources, `deepFreeze`, and the bank of a file.
-- `tests/fixtures/`: `lighthouse.json` is the example of specification §4.4, as a question file. `question-files.ts` gives a copy of it to change, and generated files of any size.
+- `tests/fixtures/`: `lighthouse.json` is the example of specification §4.4, as a question file. `question-files.ts` gives a copy of it to change, generated files of any size, and files with long texts and with markup.
 - `tsconfig.*.json`: one project each for the core, the app, and the tools with the tests.
 
 ## Conventions
@@ -79,8 +85,8 @@ Kept current by each phase. The detail is in the phases' SPEC.md.
 - **No dependency at run time,** and only the development ones of plan §3. Versions are pinned exactly.
 - **Text from a question file** reaches the page only through `textContent` or text nodes, never `innerHTML`.
 - **The security policy** refuses `style` attributes in HTML, images, fonts and every connection: styles go in `styles.css`.
-- **The app stores and logs nothing.** An app test fails on any message in the console.
-- **Every text the user sees** is in `src/ui/text.ts`, in English.
+- **The app stores and logs nothing.** An app test fails on any message in the console. Every control is in a `privateForm`: otherwise, Edge writes its state to disk.
+- **Every text the user sees** is in `src/ui/text.ts`, in English. App tests take it from there, so the wording can change. Only "Choose N" is fixed.
 - **Randomness** is a `RandomSource` parameter, so tests can fix it.
 - **Imports** name the file with its `.ts` extension, and only syntax that can be erased is used (no `enum`): Node.js runs the scripts directly.
 - **Style:** 2 spaces, single quotes, semicolons, lines up to about 120 characters. There is no formatter.
@@ -103,7 +109,7 @@ How a release is built and checked, for the `release` skill. Filled in by the fi
 - **GitHub CLI:** `gh`, signed in as davamix.
 - **Tools:** Node.js 24.18 and npm 12.0, both on PATH. The browser is Microsoft Edge 158.
 - **Folder names:** VS Code can start a shell in `f:\…` instead of `F:\…`. The npm commands handle it, but `npx vitest` fails there with "Cannot read properties of undefined (reading 'config')": use `npm test`.
-- **Backslashes:** Claude's Bash tool turns `\\` into `\`, in heredocs too, which damages regular expressions and Windows paths without an error. Write files that contain `\\` with the Write or Edit tool.
+- **Backslashes:** Claude's Bash tool turns `\\` into `\`, in heredocs too, which damages regular expressions and Windows paths without an error. It also turns a `\u` escape into its character. Write files that contain either with the Write or Edit tool.
 - **Deliberate bugs:** the kit's `deliberate_bugs.py` (0.1.0) starts a bare `bash`, which on this PC is WSL's launcher, and every bug then "fails with no failing test found". Until the kit is fixed, run a patched copy: `docs/PHASE_KIT_FEEDBACK.md`'s appendix has the commands. For the tests' names, add `--reporter=junit --outputFile.junit=test-results/junit.xml` to `npm test --`. Leave the type check out of the command: it refuses the unused names that many bugs leave. A bug "caught by" a file's path, instead of a test's name, isn't caught.
 - **Question file:** `questions/AWS Cloud Practitioner Essentials.json`, git-ignored, for checks by hand only. Specification A.6 has its counts.
 
