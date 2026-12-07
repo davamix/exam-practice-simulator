@@ -1,15 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { shuffle } from '../../src/core/shuffle.ts';
-
-/** A random source that returns these numbers, in order, and fails when it runs out. */
-function sequence(...numbers: number[]) {
-  let next = 0;
-  return () => {
-    const number = numbers[next++];
-    if (number === undefined) throw new Error(`more than ${numbers.length} random numbers used`);
-    return number;
-  };
-}
+import { sequence } from './helpers.ts';
 
 describe('shuffle', () => {
   it('gives every order of 3 items the same chance', () => {

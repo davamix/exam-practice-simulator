@@ -29,7 +29,7 @@ Only the documents exist. SPEC.md is agreed, with no open question. No code is w
 
 ## Next steps
 
-1. T1: the test helpers of SPEC.md §4.2.6, the types of a question bank, and the import check with its tests and deliberate bugs.
+1. T2: the test length and the draw, with their tests and deliberate bugs.
 
 ## Tasks
 
@@ -37,7 +37,7 @@ The task IDs come from SPEC.md §7.
 
 | Task | Status | Notes |
 |---|---|---|
-| T1 | To do | |
+| T1 | Done | 31 deliberate bugs, all caught |
 | T2 | To do | |
 | T3 | To do | |
 | T4 | To do | |
@@ -71,6 +71,19 @@ Nothing to verify yet. Once there is code: `npm run check`.
 ## Session log
 
 Newest first.
+
+### 2026-12-07 (implementation)
+
+- Deliberate bugs, by module:
+  - Import check (31), in `question-file.test.ts`. "Refused", "accepted" and "first problem" are its groups of tests:
+    - Accepting version 2, 1 option, no question, no correct option, a repeated ID or a repeated key: the "refused" test with that name.
+    - Accepting module 0, a version that isn't whole, blank texts, a missing explanation, `"1"` or `"true"`, or counting only spaces as blank: the "refused" test of each field.
+    - Accepting a list as an object: the three tests "isn't an object".
+    - An error thrown for an empty text: "isn't JSON".
+    - Checking `version` after `course`, an explanation before the options or before "no correct option", the stem before the lesson, or every ID first: the "first problem" tests.
+    - A repeated ID or key without its name, or positions from 0: the tests of the exact problem.
+    - Refusing a question with every option correct, refusing the same key in two questions, trimming or normalising a text, keeping a blank explanation or an unlisted field: the "accepted" tests.
+    - N from the stem's wording: "uses the options marked correct, whatever the stem says".
 
 ### 2026-12-07 (review)
 
