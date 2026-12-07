@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Ready v0.2 |
+| **Status** | Ready v0.3 |
 | **Phase** | P3, see [implementation plan §5](../../IMPLEMENTATION_PLAN.md#5-phases) |
 | **Depends on** | P2 |
 | **Branch** | `phase/p3-screens` |
@@ -506,7 +506,7 @@ It draws `viewTest(state.session)`, and nothing else from the state.
 - **The controls** are radio buttons when `choose` is 1, and checkboxes otherwise. A control is disabled when the view says that the option isn't enabled. The source key stays in the script: no attribute has it (P3-D11).
 - **Navigation:** First and Previous on the left. On the right, Next and Final, or only Finish test on the final question. Each is disabled when `available` says so.
 - **When the position changes,** the question and the navigation are drawn again. Otherwise only `checked` and `disabled` change, so the focus stays on the option.
-- **The options are in a `<form>`** (P3-D5) that never submits. Enter on an option makes the browser submit it, even without a button. The handler stops that and does nothing else (Q3). Without it, the policy would refuse the submission and write to the console.
+- **The options are in a `<form>`** (P3-D5) that never submits. Its handler stops a submission, and does nothing else (Q3). The HTML standard says that Enter on an option submits such a form. Edge 158 does it only if the form has a submit button, and this one has none (Q5).
 
 #### 4.3.5 Confirmations and leaving the page
 
@@ -590,7 +590,7 @@ Disabled controls keep 4.5:1 too, because NF-11 makes no exception for them (P3-
 
 - **The app uses no storage** and writes no file (plan §3).
 - **The page's title and address never change** (P3-D4). Edge's history keeps both on disk, so they can't hold a question or a score.
-- **Both forms have `autocomplete="off"`** (P3-D5). Edge saves the state of open tabs to disk, to restore them after a restart, and that state can include what is selected in a page's controls. T1 measures whether this happens here, and whether the attribute prevents it (Q4).
+- **Every control is in a form with `autocomplete="off"`** (P3-D5): the length field, the options, and the hidden file control. Edge saves the state of open tabs to disk, to restore them after a restart, and that state can include what is selected in a page's controls. T1 measures whether this happens here, and whether the attribute prevents it (Q4).
 
 #### 4.3.10 What T1 measures
 
@@ -617,7 +617,7 @@ No new package. The app tests use `@playwright/test` and `@axe-core/playwright`,
 | P3-D2 | A file that the browser can't read is a problem in the core's state, like a refused one. | D-6: there is one state. A message kept by the screen would need its own rules for when it goes away. |
 | P3-D3 | Before the first import, the length field and Start test aren't on the screen. | There is no range to show yet, and only one thing to do. |
 | P3-D4 | The page's title and address never change. | The browser's history keeps them on disk (NF-3). |
-| P3-D5 | The length field and the options are in forms with `autocomplete="off"`. | So that the browser doesn't keep what was typed or selected (NF-3). |
+| P3-D5 | Every control is in a form with `autocomplete="off"`: the length field, the options and the hidden file control. | So that the browser doesn't keep what was typed or selected (NF-3). It keeps the state of a control outside a form too. |
 | P3-D6 | The length is a text field, not `type="number"`. | For an entry that isn't a number, such a field gives an empty text, and the state must keep it as typed (P2-D5). |
 | P3-D7 | Texts are at most 36em wide, instead of a width in `ch`. | `ch` is the width of "0", which is wider than most letters: 90ch would hold more than 90 characters. The numbers are in §4.3.8. |
 | P3-D8 | Disabled controls meet 4.5:1 too, and a test of our own measures it. | NF-11 has no exception, and axe skips disabled controls. |
@@ -742,6 +742,7 @@ The checks that must all pass before the phase is merged.
 | Q1 | A file that the browser can't read | The app says so, and nothing else changes, as with a refused file (QB-5). QB-4 says so since specification v0.6. |
 | Q2 | The number before each failed question in the review | Its place in the list of failed questions: 1, 2, 3, …. The test can't be reopened, so its positions lead nowhere. |
 | Q3 | A quicker way to answer with the keyboard | None: only the browser's own keys, which is what NF-10 asks for. Enter on an option does nothing. |
+| Q5 | Enter on an option, found in T4: Edge doesn't submit the form, as §4.3.4 said | Nothing changes for the user. The handler stays, because the HTML standard allows the submission, and its test submits the form directly. |
 
 ## 10. Change log
 
@@ -749,3 +750,4 @@ The checks that must all pass before the phase is merged.
 |---|---|---|
 | 0.1 | 2026-12-07 | First draft |
 | 0.2 | 2026-12-07 | First review: Q1 to Q3 answered as drafted. It quotes specification v0.6, whose QB-4 now has Q1. Q4 stays open for T1 to measure. Ready to implement. |
+| 0.3 | 2026-12-07 | Found while building: Edge doesn't submit a form with Enter on an option (§4.3.4, Q5), and the file control needs a form with `autocomplete="off"` too (§4.3.9, P3-D5). No requirement changes. |
