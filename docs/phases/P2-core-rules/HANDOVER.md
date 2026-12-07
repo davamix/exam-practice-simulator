@@ -29,7 +29,7 @@ Only the documents exist. SPEC.md is agreed, with no open question. No code is w
 
 ## Next steps
 
-1. T5: the app state, the whole example through it, and the deliberate bugs.
+1. T6: the manual check with the real file, CLAUDE.md's Code structure and the README's status line.
 
 ## Tasks
 
@@ -41,7 +41,7 @@ The task IDs come from SPEC.md §7.
 | T2 | Done | 19 deliberate bugs, all caught |
 | T3 | Done | 42 deliberate bugs, all caught |
 | T4 | Done | 17 deliberate bugs, all caught |
-| T5 | To do | |
+| T5 | Done | 28 deliberate bugs, all caught |
 | T6 | To do | |
 
 ## Decisions and deviations
@@ -98,6 +98,11 @@ Newest first.
     - Accepting a part of the correct set, one option more, any answer of the right size or with one correct option: "fails a question with …". Needing the order of the file: "accepts exactly the correct set, in any order of selection".
     - Dividing first, rounding down, up, halves down or halves to even: the percentages of the examples, and the test of every score up to 250 questions.
     - Counting or listing the wrong questions, another order of the list or of the options, the correct set as the answer, or more data than the interface has: the tests of the example and of the order.
+  - App state (28), in `app-state.test.ts`:
+    - A refused file that resets the length, removes the bank, isn't reported, or keeps the first problem; an accepted one that keeps the old length, in general or only for the same course, adds to the bank, for the same course or another one, or keeps the problem: "importing a file".
+    - An entry that isn't kept as typed, or removes the problem; a test started with an entry that isn't allowed, or with the default length: "the length entry".
+    - Finishing without asking what is available; abandoning or a new test that removes the bank, resets the length, gives a score or brings back a problem; always the same draw: "the end of a test".
+    - An import, a length or a new test accepted during a test, an import or abandoning accepted in review, a new test accepted in setup, and a new object when nothing changes: "an action of another state changes nothing".
   - Six of the session's bugs first stopped the test file from loading, so no test had caught them (KF-20). The setup was moved into the tests, and all 42 were run again.
 
 ### 2026-12-07 (review)
