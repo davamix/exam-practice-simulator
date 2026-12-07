@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | v0.3, draft for review |
+| **Status** | v0.4, agreed |
 | **Last updated** | 2026-12-07 |
 | **Releases** | None yet |
 
@@ -83,7 +83,7 @@ A desktop web browser on the user's own Windows PC. These facts were read from t
 | Default browser | Microsoft Edge 158 (Chromium), the only major browser found |
 | Screen | 3840 × 2160 at 150% scaling, so 2560 × 1440 CSS pixels |
 
-Phones and tablets are not a target. How the app is opened is [Q7](#8-open-questions).
+Phones and tablets are not a target. The user opens the app by double-clicking an HTML file (NF-13).
 
 ## 4. Concepts
 
@@ -131,9 +131,9 @@ Test (none, in progress or finished)
 ### 4.3 Rules
 
 1. **N comes from the data.** N is the number of options marked correct. The stem's wording, such as "(Select TWO.)", is never used for it.
-2. **Draw.** A test of length L has L different questions, drawn at random from the whole question bank. Every question has the same chance, whatever its module or lesson. Each test is a new draw ([Q4](#8-open-questions)).
-3. **Order.** The questions of a test are shown in random order. The options of each question are put in random order once, when the test starts, and keep that order until its review ends ([Q5](#8-open-questions)).
-4. **Test length.** A whole number from 1 to the number of questions in the bank. After an import it is set to 65, or to the size of the bank if that is smaller ([Q6](#8-open-questions)).
+2. **Draw.** A test of length L has L different questions, drawn at random from the whole question bank. Every question has the same chance, whatever its module or lesson. Each test is a new draw.
+3. **Order.** The questions of a test are shown in random order. The options of each question are put in random order once, when the test starts, and keep that order until its review ends.
+4. **Test length.** A whole number from 1 to the number of questions in the bank. After an import it is set to 65, or to the size of the bank if that is smaller.
 5. **Marking.** A question is correct only if its answer is exactly its correct set. There is no partial credit: a missing or a wrong option fails the question.
 6. **Score.** The count is the number of correct questions. The percentage is count ÷ test length × 100, rounded to the nearest whole number, with halves rounded up.
 7. **States.** The app is in one of three states, each with its own screen: setup, test in progress, review. Setup → test when the user starts a test. Test → review when the user finishes the test, which they can do only from its final question. A finished test can't be reopened. Test → setup when the user abandons the test. Review → setup when the user asks for a new test.
@@ -181,11 +181,11 @@ Requirements are grouped by area. Each area has its own ID prefix:
 | QB-1 | On the main screen, the user imports a question file by choosing a JSON file from their computer. | Requested |
 | QB-2 | The app accepts every file that follows [Appendix A](#appendix-a-question-file-format), whatever its course. | Requested |
 | QB-3 | The app refuses a file whose `version` it doesn't support, and the message says which version the file has and which the app supports. Version 1 is the only supported one. | Requested |
-| QB-4 | The app refuses a file that isn't valid JSON, or that breaks a rule marked "checked" in Appendix A. The message says what is wrong with the first problem found, and names the question's ID when the problem is in a question. | Proposed |
-| QB-5 | A refused file changes nothing: the question bank and the test length stay as they were. | Proposed |
+| QB-4 | The app refuses a file that isn't valid JSON, or that breaks a rule marked "checked" in Appendix A. The message says what is wrong with the first problem found, and names the question's ID when the problem is in a question. | Agreed |
+| QB-5 | A refused file changes nothing: the question bank and the test length stay as they were. | Agreed |
 | QB-6 | Importing a course's file again replaces that course's questions. No question is ever in the bank twice. | Requested |
-| QB-7 | The question bank holds one course at a time: importing another course's file replaces the current one. | Proposed |
-| QB-8 | After an import, the main screen shows the course's name, its number of questions and the date the file was generated. | Proposed |
+| QB-7 | The question bank holds one course at a time: importing another course's file replaces the current one. | Agreed |
+| QB-8 | After an import, the main screen shows the course's name, its number of questions and the date the file was generated. | Agreed |
 | QB-9 | The main screen shows the file's copyright notice while its course is loaded. | Requested |
 | QB-10 | The question bank lasts until the page is closed or reloaded. The user imports the file again each time they open the app. | Requested |
 
@@ -194,10 +194,10 @@ Requirements are grouped by area. Each area has its own ID prefix:
 | ID | Requirement | Source |
 |---|---|---|
 | TS-1 | On the main screen, the user sets the test length. | Requested |
-| TS-2 | The app accepts only a test length allowed by rule 4. For any other value it shows the allowed range, and the test can't be started. | Proposed |
-| TS-3 | After an import, the test length is set to its default (rule 4). | Proposed |
+| TS-2 | The app accepts only a test length allowed by rule 4. For any other value it shows the allowed range, and the test can't be started. | Agreed |
+| TS-3 | After an import, the test length is set to its default (rule 4). | Agreed |
 | TS-4 | The user starts the test from the main screen. The app draws its questions from the question bank (rules 2 and 3). | Requested |
-| TS-5 | Until a file is imported, the test can't be started, and the main screen says that a question file is needed. | Proposed |
+| TS-5 | Until a file is imported, the test can't be started, and the main screen says that a question file is needed. | Agreed |
 
 ### 5.3 Test questions
 
@@ -207,23 +207,23 @@ Requirements are grouped by area. Each area has its own ID prefix:
 | TQ-2 | The app moves to the next question only when the user asks it to. Selecting an option never does. | Requested |
 | TQ-3 | A single-choice question uses radio buttons, and a multi-select question uses checkboxes. | Requested |
 | TQ-4 | Every question shows how many options to select, as "Choose N" with N from rule 1. | Requested |
-| TQ-5 | In a multi-select question, once N options are selected, the others can't be selected until one is cleared. | Proposed |
+| TQ-5 | In a multi-select question, once N options are selected, the others can't be selected until one is cleared. | Agreed |
 | TQ-6 | The user can change the selection of any question they have reached until they finish the test. | Agreed |
 | TQ-7 | The user can go to the next question, or finish the test, only when the current question is answered: exactly N options are selected. | Agreed |
-| TQ-9 | The app shows the question's position in the test and the test length, such as 3 of 20. | Proposed |
+| TQ-9 | The app shows the question's position in the test and the test length, such as 3 of 20. | Agreed |
 | TQ-10 | During the test, nothing shows whether an answer is right: no correct options, no explanations and no running score. | Requested |
-| TQ-11 | During the test, the app doesn't show a question's module, lesson, ID or source keys, because they can hint at the answer. | Proposed |
-| TQ-12 | On the final question, the actions to go to the next and to the final question are replaced by one that finishes the test and leads to the review screen. | Proposed |
-| TQ-13 | The user can abandon a test. The app asks for confirmation, then returns to the main screen without a score. The question bank and the test length stay. | Proposed |
-| TQ-14 | Closing, reloading or leaving the page during a test, with the browser's Back button too, makes the browser ask for confirmation first, because the test would be lost. | Proposed |
+| TQ-11 | During the test, the app doesn't show a question's module, lesson, ID or source keys, because they can hint at the answer. | Agreed |
+| TQ-12 | On the final question, the actions to go to the next and to the final question are replaced by one that finishes the test and leads to the review screen. | Agreed |
+| TQ-13 | The user can abandon a test. The app asks for confirmation, then returns to the main screen without a score. The question bank and the test length stay. | Agreed |
+| TQ-14 | Closing, reloading or leaving the page during a test, with the browser's Back button too, makes the browser ask for confirmation first, because the test would be lost. | Agreed |
 | TQ-15 | During a test, the user can go back to the previous question, one at a time, up to the first. | Requested |
-| TQ-16 | When the user returns to a question, earlier or later, it shows the options in the same order and with the selection they left. | Proposed |
-| TQ-17 | Going back, to the previous or to the first question, is possible even when the current question isn't answered. | Proposed |
-| TQ-18 | Finishing the test asks for confirmation first, because the answers can't be changed afterwards. | Proposed |
+| TQ-16 | When the user returns to a question, earlier or later, it shows the options in the same order and with the selection they left. | Agreed |
+| TQ-17 | Going back, to the previous or to the first question, is possible even when the current question isn't answered. | Agreed |
+| TQ-18 | Finishing the test asks for confirmation first, because the answers can't be changed afterwards. | Agreed |
 | TQ-19 | During a test, the user can go straight back to the first question. | Requested |
 | TQ-20 | During a test, the user can go straight to the final question, only if they have already reached it in this test. | Requested |
-| TQ-21 | Going straight to the final question also needs every question before it to be answered, so that a test is never finished with an incomplete answer ([Q10](#8-open-questions)). | Proposed |
-| TQ-22 | A navigation action that isn't available stays visible but disabled, except where TQ-12 replaces it. On the first question, going to the previous and to the first question aren't available. | Proposed |
+| TQ-21 | Going straight to the final question also needs every question before it to be answered, so that a test is never finished with an incomplete answer. | Agreed |
+| TQ-22 | A navigation action that isn't available stays visible but disabled, except where TQ-12 replaces it. On the first question, going to the previous and to the first question aren't available. | Agreed |
 
 ### 5.4 Score and review
 
@@ -232,11 +232,11 @@ Requirements are grouped by area. Each area has its own ID prefix:
 | RV-1 | When the user finishes the test, the review screen shows the score as a count and a percentage (rules 5 and 6). | Requested |
 | RV-2 | The review screen lists every failed question, and only those, in the order of the test. | Requested |
 | RV-3 | Each failed question shows its stem and all its options, with every correct option marked. | Requested |
-| RV-4 | Each failed question also marks the options the user selected. | Proposed |
-| RV-5 | Each failed question shows its explanations: next to each option that has one, or once under the question when the explanation is for the whole question ([Q3](#8-open-questions)). An option without an explanation shows no empty space or label for it. | Requested |
-| RV-6 | Each failed question shows where it comes from: its module title, its lesson, its ID and the source keys of its correct options, such as "m02-q02, options A, B, D". | Proposed |
-| RV-7 | When no question failed, the review screen says so instead of showing an empty list. | Proposed |
-| RV-8 | From the review screen, the user returns to the main screen for a new test. The question bank and the last test length are still there, so no import is needed. | Proposed |
+| RV-4 | Each failed question also marks the options the user selected. | Agreed |
+| RV-5 | Each failed question shows its explanations: next to each option that has one, or once under the question when the explanation is for the whole question. An option without an explanation shows no empty space or label for it. | Requested |
+| RV-6 | Each failed question shows where it comes from: its module title, its lesson, its ID and the source keys of its correct options, such as "m02-q02, options A, B, D". | Agreed |
+| RV-7 | When no question failed, the review screen says so instead of showing an empty list. | Agreed |
+| RV-8 | From the review screen, the user returns to the main screen for a new test. The question bank and the last test length are still there, so no import is needed. | Agreed |
 
 ## 6. User interface
 
@@ -328,17 +328,18 @@ Review screen:
 | ID | Requirement | Source |
 |---|---|---|
 | NF-1 | The app runs locally on the user's PC and needs no hosted service. | Requested |
-| NF-2 | The app makes no request to the internet, and works without a connection. Question content never leaves the browser. | Proposed |
+| NF-2 | The app makes no request to the internet, and works without a connection. Question content never leaves the browser. | Agreed |
 | NF-3 | The app stores nothing: no question, answer or score is left in the browser's storage or on disk. | Requested |
 | NF-4 | The `questions` folder is git-ignored. No real question content is in the repository, in its history or in a release; tests and documents use only the example of §4.4. | Requested |
 | NF-5 | Text from a question file is shown as plain text that wraps: never interpreted as HTML or Markdown, and with its typographic characters and symbols intact. | Requested |
 | NF-6 | A stem of 700 characters, an option of 250 and an explanation of 800 are shown in full, without being cut off. | Requested |
-| NF-7 | The app works in the current version of Microsoft Edge on Windows 11. | Proposed |
-| NF-8 | In a window from 800 to 2560 CSS pixels wide, no screen scrolls horizontally, and lines of text are at most 90 characters long. | Proposed |
-| NF-9 | Importing a file of 250 questions takes at most 1 second, and showing the next question at most 100 ms, on the PC of §3. | Proposed |
-| NF-10 | Every action can be done with the keyboard alone, and the focused control is always visible. | Proposed |
-| NF-11 | Text has a contrast of at least 4.5:1 with its background. Correct and selected options are marked with text or a symbol, not with colour alone. | Proposed |
-| NF-12 | The app's own text is in English. | Proposed |
+| NF-7 | The app works in the current version of Microsoft Edge on Windows 11. | Agreed |
+| NF-8 | In a window from 800 to 2560 CSS pixels wide, no screen scrolls horizontally, and lines of text are at most 90 characters long. | Agreed |
+| NF-9 | Importing a file of 250 questions takes at most 1 second, and showing the next question at most 100 ms, on the PC of §3. | Agreed |
+| NF-10 | Every action can be done with the keyboard alone, and the focused control is always visible. | Agreed |
+| NF-11 | Text has a contrast of at least 4.5:1 with its background. Correct and selected options are marked with text or a symbol, not with colour alone. | Agreed |
+| NF-12 | The app's own text is in English. | Agreed |
+| NF-13 | The user opens the app by double-clicking an HTML file, which opens it in the browser. Using the app needs no installation, server or command. | Agreed |
 
 ## 8. Open questions
 
@@ -346,13 +347,6 @@ Each question lists the assumption this version uses until it is answered. Quest
 
 | # | Question | Draft assumption |
 |---|---|---|
-| Q3 | The brief asks for explanations "after the user answers", and also for results only at the end of the test. When are explanations shown? | Only on the review screen, and only for the failed questions (TQ-10, RV-5). |
-| Q4 | Is a test drawn from the whole question bank, or does the user choose modules, or only the end-of-module "Assessment" questions? | From the whole bank, with the same chance for every question and no filter in 1.0 (rule 2). |
-| Q5 | Are the options of each question shown in random order too? | Yes, so that the user doesn't learn the answer's position (rule 3). |
-| Q6 | What is the default test length? | 65, the number of questions in the real AWS Certified Cloud Practitioner exam, or the whole bank if it is smaller (rule 4). |
-| Q7 | How does the user open the app? | By double-clicking an HTML file, which opens it in the browser. Using the app needs no installation, server or command. |
-| Q8 | Does 1.0 need a time limit, or a pass mark that says whether the test was passed? | Neither. The review shows only the count and the percentage (RV-1). |
-| Q10 | The user goes back to a multi-select question, clears one of its options, and leaves it by going back further. Can they then go straight to the final question, with that question incomplete? | No. Going straight to the final question waits until every question before it is answered again. Going to the next question leads to the incomplete one and stops there (TQ-7, TQ-21). |
 
 ## 9. Decisions
 
@@ -363,6 +357,13 @@ Each question lists the assumption this version uses until it is answered. Quest
 | Q1 | Going back during a test | Yes: the user can go back to earlier questions and change their answers until they finish the test (TQ-6, TQ-15). TQ-8 is discarded. |
 | Q2 | Going on without a complete answer | No: going to the next question needs the current one answered, with exactly N options selected (TQ-7). |
 | Q9 | Navigation during a test | Four actions: the first, the previous, the next and the final question. The final question is available only once it has been reached (TQ-7, TQ-15, TQ-19, TQ-20). There is no list to jump to any question. |
+| Q3 | When explanations are shown | Only on the review screen, and only for the failed questions (TQ-10, RV-5). |
+| Q4 | What a test is drawn from | The whole question bank, with the same chance for every question and no filter in 1.0 (rule 2). |
+| Q5 | Order of the options | Random, so that the user doesn't learn the answer's position (rule 3). |
+| Q6 | Default test length | 65, the number of questions in the real AWS Certified Cloud Practitioner exam, or the whole bank if it is smaller (rule 4, TS-3). |
+| Q7 | How the app is opened | By double-clicking an HTML file, with no installation, server or command (NF-13). |
+| Q8 | Time limit and pass mark | Neither in 1.0. The review shows only the count and the percentage (RV-1). |
+| Q10 | Going to the final question past an incomplete one | Not possible: it waits until every question before the final one is answered again (TQ-21). |
 
 ### 9.2 Discarded proposals
 
@@ -387,6 +388,7 @@ The backlog: ideas no release plans yet, listed so they are not lost. An idea pi
 | 0.1 | 2026-12-07 | First draft, from the brief. |
 | 0.2 | 2026-12-07 | First review: Q1 answered, the user can go back during a test. TQ-8 discarded, TQ-6 agreed with changes. Added TQ-15 to TQ-18. TQ-7, TQ-12, TQ-14, RV-1, rule 7 and the example reworded to match. New question Q9. |
 | 0.3 | 2026-12-07 | Second review: Q2 and Q9 answered, with four navigation actions during a test. TQ-7 agreed. Added TQ-19 to TQ-22. TQ-12, TQ-15, TQ-17, the glossary, the example and the test screen changed to match. New question Q10. |
+| 0.4 | 2026-12-07 | Third review: Q3 to Q8 and Q10 answered as drafted, and every remaining proposal agreed as written. Added NF-13, from Q7. The specification is agreed. |
 
 ---
 
