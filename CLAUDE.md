@@ -58,12 +58,20 @@ Kept current by each phase. The detail is in the phases' SPEC.md.
 
 - `index.html`, `src/main.ts`: the page, and the code that starts the app.
 - `src/core/`: the rules, as pure code. It compiles without the DOM or Node.js, and imports nothing from outside the folder.
+  Each file imports only from the ones above it here.
   - `shuffle.ts`: random order, and the `RandomSource` type.
+  - `question-file.ts`: the types of a question bank, and the import check, which gives the bank or the first problem as data.
+  - `test-length.ts`: the default length, and reading the one the user typed.
+  - `draw.ts`: the questions of a test, and the order of their options.
+  - `test-session.ts`: selections and navigation. `viewTest` decides what is available, and is all the test screen shows.
+  - `marking.ts`: the score and the failed questions.
+  - `app-state.ts`: `AppState`, `AppAction` and `updateApp`, which the screens use. An action that isn't available returns the same object.
 - `src/ui/`: what the user sees. `text.ts` has every text, `styles.css` every style.
 - `build/single-file.ts`: the Vite plugin that puts the script and the styles into the page, with its security policy.
 - `scripts/`: `check-content.ts`, and `vitest.ts`, which starts Vitest from the folder's real path.
 - `tests/core/`, `tests/tools/`: Vitest, for `src/core` and for `build` and `scripts`. `tests/app/`: Playwright; `open-app.ts` opens the built file.
-- `tests/fixtures/lighthouse.json`: the example of specification §4.4, as a question file.
+- `tests/core/helpers.ts`: fixed and seeded random sources, `deepFreeze`, and the bank of a file.
+- `tests/fixtures/`: `lighthouse.json` is the example of specification §4.4, as a question file. `question-files.ts` gives a copy of it to change, and generated files of any size.
 - `tsconfig.*.json`: one project each for the core, the app, and the tools with the tests.
 
 ## Conventions
