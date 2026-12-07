@@ -12,7 +12,8 @@
     "typecheck": "tsc -b",
     "test": "node scripts/vitest.ts run",
     "build": "vite build",
-    "test:app": "npm run build && playwright test"
+    "test:app": "npm run build && playwright test",
+    "check:content": "node scripts/check-content.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

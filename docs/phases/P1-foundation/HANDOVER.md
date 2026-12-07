@@ -41,7 +41,7 @@ The task IDs come from SPEC.md §7.
 | T2 | Done | 14 tests; 8 of 8 deliberate bugs caught. |
 | T3 | Done | 6 tests in Edge 158; 8 of 8 deliberate bugs caught. |
 | T4 | Done | Edge asks once the page has been used: see "Measurement for TQ-14". |
-| T5 | To do | |
+| T5 | Done | 16 tests; 10 of 10 deliberate bugs caught, one after adding a test. The manual check passes. |
 | T6 | To do | |
 | T7 | To do | |
 
