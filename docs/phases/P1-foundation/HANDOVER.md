@@ -40,7 +40,7 @@ The task IDs come from SPEC.md §7.
 | T1 | Done | 6 tests; 4 of 4 deliberate bugs caught, and 2 of 2 in the type check. |
 | T2 | Done | 14 tests; 8 of 8 deliberate bugs caught. |
 | T3 | Done | 6 tests in Edge 158; 8 of 8 deliberate bugs caught. |
-| T4 | To do | |
+| T4 | Done | Edge asks once the page has been used: see "Measurement for TQ-14". |
 | T5 | To do | |
 | T6 | To do | |
 | T7 | To do | |
@@ -53,6 +53,23 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 |---|---|---|---|---|
 | P1-D6 | 2026-12-07 | `npm test` starts Vitest through `scripts/vitest.ts`, from the folder's real path. | VS Code can start a terminal in `f:\…` instead of `F:\…`. Vitest is then loaded twice and every test file fails. The options `root` and `preserveSymlinks`, and changing the folder in the configuration, were tried and don't help. | — |
 | P1-D7 | 2026-12-07 | The compiler options that the three TypeScript projects share are in a fourth file, `tsconfig.base.json`. | The same strict rules everywhere, written once. | — |
+
+### Measurement for TQ-14
+
+SPEC.md §4.3.4, measured on 2026-12-07 with Playwright 1.65.2 in Edge 158.0.4370.61, on a page opened from `file://` whose `beforeunload` handler calls `preventDefault()`. The results were the same with and without a window. This answers SPEC.md's Q1 as assumed: TQ-14 works once the user has used the page.
+
+| | Page not touched | After a click or a key |
+|---|---|---|
+| Close the tab | Doesn't ask | Asks |
+| Reload | Doesn't ask | Asks |
+| Back, to an earlier page | Doesn't ask | Asks |
+
+For P3's tests:
+
+- The confirmation arrives as `page.on('dialog')` with the type `beforeunload`. `dismiss()` stays on the page, and `accept()` leaves it.
+- To close a tab with the question, use `page.close({ runBeforeUnload: true })`. A plain `page.close()` doesn't ask.
+- After `dismiss()`, `page.reload()` and `page.goBack()` never finish: give them a short timeout and catch its error.
+- The measurement made no call to `page.evaluate` before leaving, in case it counts as using the page. A test of the "not touched" case should do the same.
 
 ## Known issues
 

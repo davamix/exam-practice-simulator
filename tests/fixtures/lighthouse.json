@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "course": "Lighthouse Keeping Basics",
+  "generated": "2026-12-01",
+  "notice": "Invented content for tests and documentation.",
+  "questions": [
+    {
+      "id": "m01-q01",
+      "module": 1,
+      "moduleTitle": "Module 1: The Lamp",
+      "number": 1,
+      "lesson": "Lighting the Lamp",
+      "question": "When does the keeper light the lamp?",
+      "options": [
+        { "key": "A", "text": "At noon", "correct": false, "explanation": "At noon the sun is brighter than the lamp." },
+        { "key": "B", "text": "At sunset", "correct": true, "explanation": "Ships need the light from the moment the sun goes down." },
+        { "key": "C", "text": "At midnight", "correct": false, "explanation": "By midnight, ships have sailed for hours without a light." },
+        { "key": "D", "text": "Only when a ship calls", "correct": false, "explanation": "The light is for ships that can’t call." }
+      ],
+      "explanation": null
+    },
+    {
+      "id": "m01-q02",
+      "module": 1,
+      "moduleTitle": "Module 1: The Lamp",
+      "number": 2,
+      "lesson": "Assessment",
+      "question": "Which tasks keep the lamp bright? (Select TWO.)",
+      "options": [
+        { "key": "A", "text": "Cleaning the lens", "correct": true, "explanation": null },
+        { "key": "B", "text": "Painting the door", "correct": false, "explanation": null },
+        { "key": "C", "text": "Trimming the wick", "correct": true, "explanation": null },
+        { "key": "D", "text": "Winding the clock", "correct": false, "explanation": null },
+        { "key": "E", "text": "Sweeping the stairs", "correct": false, "explanation": null }
+      ],
+      "explanation": "A clean lens and a trimmed wick both make the light stronger. The other tasks matter — but not to the lamp."
+    },
+    {
+      "id": "m02-q01",
+      "module": 2,
+      "moduleTitle": "Module 2: The Fog Horn",
+      "number": 1,
+      "lesson": "Sounding the Horn",
+      "question": "Fog hides the harbour. What does the keeper do first?",
+      "options": [
+        { "key": "A", "text": "Sound the horn", "correct": true, "explanation": "Ships that can’t see the light can still hear the horn." },
+        { "key": "B", "text": "Go to bed", "correct": false, "explanation": "Fog is when the keeper is needed most." },
+        { "key": "C", "text": "Put out the lamp", "correct": false, "explanation": "Even in fog, the lamp helps the ships that are close." },
+        { "key": "D", "text": "Paint the railing", "correct": false, "explanation": null }
+      ],
+      "explanation": null
+    },
+    {
+      "id": "m02-q02",
+      "module": 2,
+      "moduleTitle": "Module 2: The Fog Horn",
+      "number": 2,
+      "lesson": "Assessment",
+      "question": "Which entries belong in the fog log?",
+      "options": [
+        { "key": "A", "text": "When the fog came in", "correct": true, "explanation": null },
+        { "key": "B", "text": "When the fog lifted", "correct": true, "explanation": null },
+        { "key": "C", "text": "What the keeper had for lunch", "correct": false, "explanation": null },
+        { "key": "D", "text": "How often the horn sounded", "correct": true, "explanation": null },
+        { "key": "E", "text": "The colour of the door", "correct": false, "explanation": null },
+        { "key": "F", "text": "The number of stairs", "correct": false, "explanation": null }
+      ],
+      "explanation": "The fog log says when the fog came and went, and how the horn was used in between. Nothing else goes in it."
+    },
+    {
+      "id": "m02-q03",
+      "module": 2,
+      "moduleTitle": "Module 2: The Fog Horn",
+      "number": 3,
+      "lesson": "Assessment",
+      "question": "The horn fails during fog. What is the best backup?",
+      "options": [
+        { "key": "A", "text": "Ringing the bell", "correct": true, "explanation": null },
+        { "key": "B", "text": "Waving a flag", "correct": false, "explanation": null },
+        { "key": "C", "text": "Writing a letter", "correct": false, "explanation": null },
+        { "key": "D", "text": "Waiting for the sun", "correct": false, "explanation": null }
+      ],
+      "explanation": "A $20 bell needs no power, and ships hear it through the fog. Nobody sees a flag in fog, and the other two take too long."
+    }
+  ]
+}
