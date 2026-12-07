@@ -42,7 +42,7 @@ The task IDs come from SPEC.md §7.
 | T3 | Done | 42 deliberate bugs, all caught |
 | T4 | Done | 17 deliberate bugs, all caught |
 | T5 | Done | 28 deliberate bugs, all caught |
-| T6 | To do | |
+| T6 | Done | Manual check passed: every count as in SPEC.md §6.2 |
 
 ## Decisions and deviations
 
