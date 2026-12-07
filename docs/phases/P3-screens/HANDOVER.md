@@ -25,11 +25,11 @@ Start or continue phase P3 (Screens) of exam-practice-simulator.
 
 ## Current state
 
-T1 to T3 are done. The measurements confirm every assumption of SPEC.md, Q4 included. The main screen works, with the import, its messages and the test length. Starting a test shows only its heading.
+T1 to T4 are done. The measurements confirm every assumption of SPEC.md, Q4 included. The main screen works, with the import, its messages and the test length. A test can be answered from its first question to its final one. Finishing and abandoning don't ask yet, and the review shows only the score.
 
 ## Next steps
 
-1. T4: the test screen.
+1. T5: the dialogs, and the warning when leaving the page.
 
 ## Tasks
 
@@ -40,7 +40,7 @@ The task IDs come from SPEC.md §7.
 | T1 | Done | Every assumption of SPEC.md §4.3.10 holds. The results are below. |
 | T2 | Done | 24 deliberate bugs, all caught |
 | T3 | Done | 35 deliberate bugs, all caught |
-| T4 | To do | |
+| T4 | Done | 37 deliberate bugs, all caught |
 | T5 | To do | |
 | T6 | To do | |
 | T7 | To do | |
@@ -55,6 +55,7 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 | P3-D13 | 2026-12-07 | The unit tests of `text.ts` write the few words they are about: which version comes first, singular and plural, and how a question or an option is named. | P3-D12 lets the wording change freely, but a test can't notice swapped versions, or "1 questions", without any words. | — |
 | P3-D14 | 2026-12-07 | `Send` and `Screen` are in `src/ui/screen.ts`, and the core exports its type `StateOf`. | SPEC.md §4.2.2 allows the first. The screens need the type of their own state. | — |
 | P3-D15 | 2026-12-07 | The test of choosing the same file again checks that the file control is empty after each choice. | Playwright reports every choice as a change, so it can't show that the browser wouldn't. | — |
+| P3-D16 | 2026-12-07 | The options' form keeps the handler that stops a submission, for another reason than SPEC.md §4.3.4 gives. | Measured: in Edge 158, Enter on a radio button or a checkbox submits a form only if it has a submit button, and this one has none. The HTML standard says that a browser submits it, so the line stays. Its test submits the form directly. | To review |
 
 ## Measurements of T1
 

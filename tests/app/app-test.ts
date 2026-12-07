@@ -3,7 +3,10 @@
 import { writeFile } from 'node:fs/promises';
 import { expect, test as base } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
+import { drawTest } from '../../src/core/draw.ts';
+import type { TestQuestion } from '../../src/core/draw.ts';
 import { text } from '../../src/ui/text.ts';
+import { bankOf, seeded, sequence } from '../core/helpers.ts';
 import type { QuestionFile } from '../fixtures/question-files.ts';
 import { appUrl, openApp } from './open-app.ts';
 
@@ -23,6 +26,22 @@ export function watchPage(page: Page): readonly string[] {
   return problems;
 }
 
+/** A question, as it is in the question file. */
+export type FileQuestion = QuestionFile['questions'][number];
+
+/** The random numbers with which the core's shuffle puts these items first, in this order. */
+function numbersForOrder(items: readonly string[], first: readonly string[]): number[] {
+  const wanted = [...first, ...items.filter((item) => !first.includes(item))];
+  const current = [...items];
+  const numbers: number[] = [];
+  for (let last = items.length - 1; last > 0; last--) {
+    const chosen = current.indexOf(wanted[last]!);
+    numbers.push((chosen + 0.5) / (last + 1));
+    [current[last], current[chosen]] = [current[chosen]!, current[last]!];
+  }
+  return numbers;
+}
+
 /** The open app, with its controls and what a user does with them. */
 export class App {
   readonly page: Page;
@@ -33,6 +52,9 @@ export class App {
   readonly refusal: Locator;
   readonly lengthField: Locator;
   readonly startButton: Locator;
+  readonly stem: Locator;
+  /** The last file imported with `importFile`. */
+  #file: QuestionFile | null = null;
   readonly #newPath: (name: string) => string;
 
   /** `newPath` gives the path of a temporary file with this name. */
@@ -44,6 +66,7 @@ export class App {
     this.refusal = page.getByRole('alert');
     this.lengthField = page.getByLabel(text.testLength);
     this.startButton = this.button(text.startTest);
+    this.stem = page.getByRole('group').getByRole('heading');
     this.#newPath = newPath;
   }
 
@@ -69,6 +92,24 @@ export class App {
   async importFile(file: QuestionFile): Promise<void> {
     await this.chooseFile(JSON.stringify(file));
     await expect(this.page.getByRole('heading', { level: 2 })).toHaveText(file.course);
+    this.#file = file;
+  }
+
+  /**
+   * Opens the app again, so that its next test has the questions with these IDs, in this order (P3-D9). Returns the
+   * test as the app will draw it, with the options in the order shown.
+   */
+  async fixDraw(file: QuestionFile, ids: readonly string[]): Promise<readonly TestQuestion[]> {
+    const bank = bankOf(file);
+    const inFile = bank.questions.map((question) => question.id);
+    const numbers = [...numbersForOrder(inFile, ids), ...Array.from({ length: 10 * ids.length }, seeded(7))];
+    await this.page.addInitScript((numbers) => {
+      const random = Math.random;
+      let next = 0;
+      Math.random = () => numbers[next++] ?? random();
+    }, numbers);
+    await this.page.reload();
+    return drawTest(bank, ids.length, sequence(...numbers));
   }
 
   /** From the main screen with a course loaded, starts a test of this length. */
@@ -76,6 +117,54 @@ export class App {
     await this.lengthField.fill(String(length));
     await this.startButton.click();
     await expect(this.title(text.position(1, length))).toBeVisible();
+  }
+
+  /** The current question, found in the file by its stem. */
+  async question(): Promise<FileQuestion> {
+    const stem = await this.stem.innerText();
+    const question = this.#file?.questions.find((question) => question.question === stem);
+    if (question === undefined) throw new Error(`The file has no question "${stem}".`);
+    return question;
+  }
+
+  /** The control of the option with this text. */
+  option(optionText: string): Locator {
+    return this.page.getByRole('group').getByLabel(optionText, { exact: true });
+  }
+
+  /** Clicks on the options with these texts, which selects or clears them. */
+  async click(...optionTexts: string[]): Promise<void> {
+    for (const optionText of optionTexts) {
+      await this.page.getByRole('group').getByText(optionText, { exact: true }).click();
+    }
+  }
+
+  /** Answers the current question, on which nothing is selected yet. A wrong answer has N options too. */
+  async answer(how: 'right' | 'wrong'): Promise<void> {
+    const { options } = await this.question();
+    const correct = options.filter((option) => option.correct);
+    const other = options.find((option) => !option.correct)!;
+    await this.click(...(how === 'right' ? correct : [...correct.slice(1), other]).map((option) => option.text));
+  }
+
+  /** The options of the current question, in the order shown. */
+  async options(): Promise<{ text: string; type: string; selected: boolean; enabled: boolean }[]> {
+    return this.page.getByRole('group').locator('label').evaluateAll((labels) => labels.map((label) => {
+      const { type, checked, disabled } = (label as HTMLLabelElement).control as HTMLInputElement;
+      return { text: (label as HTMLLabelElement).innerText.trim(), type, selected: checked, enabled: !disabled };
+    }));
+  }
+
+  /** The texts of the selected options of the current question. */
+  async selected(): Promise<string[]> {
+    return (await this.options()).filter((option) => option.selected).map((option) => option.text);
+  }
+
+  /** The screen's buttons, and whether each is enabled. */
+  async buttons(): Promise<Record<string, boolean>> {
+    const buttons = await this.main.getByRole('button').evaluateAll((all) =>
+      all.map((button) => [button.textContent, !(button as HTMLButtonElement).disabled] as const));
+    return Object.fromEntries(buttons);
   }
 
   /** Every line of text that the user can see, from top to bottom. */

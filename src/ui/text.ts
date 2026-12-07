@@ -20,6 +20,14 @@ export const text = {
 
   // The test screen
   position: (position: number, testLength: number) => `Question ${position} of ${testLength}`,
+  /** The one wording that the specification fixes (TQ-4). */
+  choose: (count: number) => `Choose ${count}`,
+  abandonTest: 'Abandon test',
+  first: 'First',
+  previous: 'Previous',
+  next: 'Next',
+  final: 'Final',
+  finishTest: 'Finish test',
 
   // The review screen
   score: ({ correctCount, testLength, percentage }: TestResult) =>
