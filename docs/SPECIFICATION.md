@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | v0.4, agreed |
+| **Status** | v0.5, agreed |
 | **Last updated** | 2026-12-07 |
 | **Releases** | None yet |
 
@@ -389,6 +389,7 @@ The backlog: ideas no release plans yet, listed so they are not lost. An idea pi
 | 0.2 | 2026-12-07 | First review: Q1 answered, the user can go back during a test. TQ-8 discarded, TQ-6 agreed with changes. Added TQ-15 to TQ-18. TQ-7, TQ-12, TQ-14, RV-1, rule 7 and the example reworded to match. New question Q9. |
 | 0.3 | 2026-12-07 | Second review: Q2 and Q9 answered, with four navigation actions during a test. TQ-7 agreed. Added TQ-19 to TQ-22. TQ-12, TQ-15, TQ-17, the glossary, the example and the test screen changed to match. New question Q10. |
 | 0.4 | 2026-12-07 | Third review: Q3 to Q8 and Q10 answered as drafted, and every remaining proposal agreed as written. Added NF-13, from Q7. The specification is agreed. |
+| 0.5 | 2026-12-07 | From the P2 spec review (P2 Q1 and Q2): in Appendix A, a text with only spaces counts as empty, and the `explanation` fields must be present, even when they are null. |
 
 ---
 
@@ -396,7 +397,7 @@ The backlog: ideas no release plans yet, listed so they are not lost. An idea pi
 
 A question file is made by a separate tool, aws-skillbuilder-printable, from a course. There is one file per course, named `<Course name>.json`, and the tool rewrites the whole file on every build. This appendix is the format the app relies on.
 
-A rule marked **checked** is one the import verifies (QB-4). The others describe the data, and the app doesn't refuse a file that breaks them. Fields that aren't listed here are ignored.
+A rule marked **checked** is one the import verifies (QB-4). The others describe the data, and the app doesn't refuse a file that breaks them. "Not empty" means that the text has more than spaces. Fields that aren't listed here are ignored.
 
 ### A.1 Top level
 
@@ -421,7 +422,7 @@ A single JSON object, in UTF-8.
 | `lesson` | string | Exactly `Assessment` for a question of the end-of-module assessment. Any other value is the title of the lesson whose knowledge check the question belongs to. | Present, not empty |
 | `question` | string | The stem. | Present, not empty |
 | `options` | array | The options, in their original order. | At least 2 options, at least 1 of them correct |
-| `explanation` | string or null | One explanation for the whole question. | String or null |
+| `explanation` | string or null | One explanation for the whole question. | Present, string or null |
 
 ### A.3 Option
 
@@ -430,7 +431,7 @@ A single JSON object, in UTF-8.
 | `key` | string | `A`, `B`, `C`, … in array order: the source key. | Present, not empty, unique in the question |
 | `text` | string | The option's text. | Present, not empty |
 | `correct` | boolean | `true` for each correct option. | Boolean |
-| `explanation` | string or null | Why this option is right or wrong. | String or null |
+| `explanation` | string or null | Why this option is right or wrong. | Present, string or null |
 
 ### A.4 What the data looks like
 
