@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | v0.2, draft for review |
+| **Status** | v0.3, draft for review |
 | **Last updated** | 2026-12-07 |
 | **Releases** | None yet |
 
@@ -102,6 +102,8 @@ Phones and tablets are not a target. How the app is opened is [Q7](#8-open-quest
 | **Source key** | The letter an option has in the source course (`A`, `B`, …). |
 | **Test** | A set of questions drawn from the question bank, which the user answers once, in order. |
 | **Test length** | The number of questions in a test. |
+| **Final question** | The last question in the test's order. |
+| **Answered** | A question is answered while exactly N of its options are selected. |
 | **Answer** | The options selected for a question when the user finishes the test. |
 | **Failed question** | A question whose answer is not exactly its correct set. |
 | **Score** | How many of a test's questions were answered correctly, as a count and a percentage. |
@@ -120,6 +122,7 @@ Question bank (none until a file is imported)
 
 Test (none, in progress or finished)
 ├── test length
+├── current question, and whether the final question has been reached
 └── test questions, in the order drawn
     ├── the question, with its options in the order shown
     └── answer (the options selected)
@@ -133,7 +136,7 @@ Test (none, in progress or finished)
 4. **Test length.** A whole number from 1 to the number of questions in the bank. After an import it is set to 65, or to the size of the bank if that is smaller ([Q6](#8-open-questions)).
 5. **Marking.** A question is correct only if its answer is exactly its correct set. There is no partial credit: a missing or a wrong option fails the question.
 6. **Score.** The count is the number of correct questions. The percentage is count ÷ test length × 100, rounded to the nearest whole number, with halves rounded up.
-7. **States.** The app is in one of three states, each with its own screen: setup, test in progress, review. Setup → test when the user starts a test. Test → review when the user finishes the test, which they can do only from its last question. A finished test can't be reopened. Test → setup when the user abandons the test. Review → setup when the user asks for a new test.
+7. **States.** The app is in one of three states, each with its own screen: setup, test in progress, review. Setup → test when the user starts a test. Test → review when the user finishes the test, which they can do only from its final question. A finished test can't be reopened. Test → setup when the user abandons the test. Review → setup when the user asks for a new test.
 
 ### 4.4 Example
 
@@ -149,7 +152,7 @@ The course is "Lighthouse Keeping Basics", generated on 2026-12-01, with the not
 | m02-q02 | Assessment | Which entries belong in the fog log? | **A: When the fog came in.** **B: When the fog lifted.** C: What the keeper had for lunch. **D: How often the horn sounded.** E: The colour of the door. F: The number of stairs. | Whole question |
 | m02-q03 | Assessment | The horn fails during fog. What is the best backup? | **A: Ringing the bell.** B: Waving a flag. C: Writing a letter. D: Waiting for the sun. | Whole question |
 
-After the import, the test length is 5: the bank is smaller than 65 (rule 4). The user changes it to 4 and starts. The draw is m02-q02, m01-q01, m02-q03, m01-q02, in that order. The user first selects A in question 2. From question 4, where they have already selected C and A, they go back to question 2, select B instead, and return to question 4, which still has C and A selected. Then they finish the test. Only the selections at that moment count:
+After the import, the test length is 5: the bank is smaller than 65 (rule 4). The user changes it to 4 and starts. The draw is m02-q02, m01-q01, m02-q03, m01-q02, in that order. The user first selects A in question 2. From question 4, where they have already selected C and A, they go to the first question, then to the next one, question 2, and select B instead. They have reached the final question before, so they go straight to it: question 4 still has C and A selected. Then they finish the test. Only the selections at that moment count:
 
 | Question | N | Answer | Correct set | Result |
 |---|---|---|---|---|
@@ -206,17 +209,21 @@ Requirements are grouped by area. Each area has its own ID prefix:
 | TQ-4 | Every question shows how many options to select, as "Choose N" with N from rule 1. | Requested |
 | TQ-5 | In a multi-select question, once N options are selected, the others can't be selected until one is cleared. | Proposed |
 | TQ-6 | The user can change the selection of any question they have reached until they finish the test. | Agreed |
-| TQ-7 | The user can go to the next question, or finish the test, only when exactly N options are selected, so every question has an answer in the end ([Q2](#8-open-questions)). | Proposed |
+| TQ-7 | The user can go to the next question, or finish the test, only when the current question is answered: exactly N options are selected. | Agreed |
 | TQ-9 | The app shows the question's position in the test and the test length, such as 3 of 20. | Proposed |
 | TQ-10 | During the test, nothing shows whether an answer is right: no correct options, no explanations and no running score. | Requested |
 | TQ-11 | During the test, the app doesn't show a question's module, lesson, ID or source keys, because they can hint at the answer. | Proposed |
-| TQ-12 | On the last question, the action to go to the next question is replaced by one that finishes the test and leads to the review screen. | Proposed |
+| TQ-12 | On the final question, the actions to go to the next and to the final question are replaced by one that finishes the test and leads to the review screen. | Proposed |
 | TQ-13 | The user can abandon a test. The app asks for confirmation, then returns to the main screen without a score. The question bank and the test length stay. | Proposed |
 | TQ-14 | Closing, reloading or leaving the page during a test, with the browser's Back button too, makes the browser ask for confirmation first, because the test would be lost. | Proposed |
-| TQ-15 | During a test, the user can go back to the previous question, and so to any earlier one, up to the first ([Q9](#8-open-questions)). | Requested |
+| TQ-15 | During a test, the user can go back to the previous question, one at a time, up to the first. | Requested |
 | TQ-16 | When the user returns to a question, earlier or later, it shows the options in the same order and with the selection they left. | Proposed |
-| TQ-17 | Going back is possible whatever is selected, even with fewer than N options. | Proposed |
+| TQ-17 | Going back, to the previous or to the first question, is possible even when the current question isn't answered. | Proposed |
 | TQ-18 | Finishing the test asks for confirmation first, because the answers can't be changed afterwards. | Proposed |
+| TQ-19 | During a test, the user can go straight back to the first question. | Requested |
+| TQ-20 | During a test, the user can go straight to the final question, only if they have already reached it in this test. | Requested |
+| TQ-21 | Going straight to the final question also needs every question before it to be answered, so that a test is never finished with an incomplete answer ([Q10](#8-open-questions)). | Proposed |
+| TQ-22 | A navigation action that isn't available stays visible but disabled, except where TQ-12 replaces it. On the first question, going to the previous and to the first question aren't available. | Proposed |
 
 ### 5.4 Score and review
 
@@ -238,7 +245,7 @@ Three screens, one for each state of rule 7. "Choose N" is fixed wording; all ot
 | Screen | Purpose | Main actions |
 |---|---|---|
 | Main | Import a question file and set up the test. | Import a file, set the test length, start the test |
-| Test | Answer one question. | Select options, go to the previous or the next question, finish the test, abandon the test |
+| Test | Answer one question. | Select options, go to the first, previous, next or final question, finish the test, abandon the test |
 | Review | See the score and the failed questions. | Read, start again with a new test |
 
 Main screen, after an import:
@@ -258,7 +265,25 @@ Main screen, after an import:
 └──────────────────────────────────────────────────────┘
 ```
 
-Test screen, with a multi-select question:
+Test screen, on a question before the final one, which the user has already reached:
+
+```
+┌──────────────────────────────────────────────────────┐
+│ Question 2 of 4                     [ Abandon test ] │
+│                                                      │
+│ When does the keeper light the lamp?                 │
+│ Choose 1                                             │
+│                                                      │
+│ ( ) At midnight                                      │
+│ (•) At sunset                                        │
+│ ( ) Only when a ship calls                           │
+│ ( ) At noon                                          │
+│                                                      │
+│ [ First ] [ Previous ]            [ Next ] [ Final ] │
+└──────────────────────────────────────────────────────┘
+```
+
+Test screen, on the final question, which is multi-select:
 
 ```
 ┌──────────────────────────────────────────────────────┐
@@ -273,7 +298,7 @@ Test screen, with a multi-select question:
 │ [x] Cleaning the lens                                │
 │ [ ] Winding the clock                                │
 │                                                      │
-│ [ Previous ]                       [ Finish test ]   │
+│ [ First ] [ Previous ]               [ Finish test ] │
 └──────────────────────────────────────────────────────┘
 ```
 
@@ -321,14 +346,13 @@ Each question lists the assumption this version uses until it is answered. Quest
 
 | # | Question | Draft assumption |
 |---|---|---|
-| Q2 | Can the user go to the next question without answering, or with fewer than N options selected? | No. It needs exactly N options. A user who doesn't know guesses, which costs nothing, and can come back to the question later (TQ-7). |
 | Q3 | The brief asks for explanations "after the user answers", and also for results only at the end of the test. When are explanations shown? | Only on the review screen, and only for the failed questions (TQ-10, RV-5). |
 | Q4 | Is a test drawn from the whole question bank, or does the user choose modules, or only the end-of-module "Assessment" questions? | From the whole bank, with the same chance for every question and no filter in 1.0 (rule 2). |
 | Q5 | Are the options of each question shown in random order too? | Yes, so that the user doesn't learn the answer's position (rule 3). |
 | Q6 | What is the default test length? | 65, the number of questions in the real AWS Certified Cloud Practitioner exam, or the whole bank if it is smaller (rule 4). |
 | Q7 | How does the user open the app? | By double-clicking an HTML file, which opens it in the browser. Using the app needs no installation, server or command. |
 | Q8 | Does 1.0 need a time limit, or a pass mark that says whether the test was passed? | Neither. The review shows only the count and the percentage (RV-1). |
-| Q9 | Does the user go back one question at a time, or can they also jump straight to any question? | One at a time, with a "previous" and a "next" action (TQ-15). In a test of 65, going from the last question back to the first takes 64 steps. |
+| Q10 | The user goes back to a multi-select question, clears one of its options, and leaves it by going back further. Can they then go straight to the final question, with that question incomplete? | No. Going straight to the final question waits until every question before it is answered again. Going to the next question leads to the incomplete one and stops there (TQ-7, TQ-21). |
 
 ## 9. Decisions
 
@@ -337,6 +361,8 @@ Each question lists the assumption this version uses until it is answered. Quest
 | # | Question | Decision |
 |---|---|---|
 | Q1 | Going back during a test | Yes: the user can go back to earlier questions and change their answers until they finish the test (TQ-6, TQ-15). TQ-8 is discarded. |
+| Q2 | Going on without a complete answer | No: going to the next question needs the current one answered, with exactly N options selected (TQ-7). |
+| Q9 | Navigation during a test | Four actions: the first, the previous, the next and the final question. The final question is available only once it has been reached (TQ-7, TQ-15, TQ-19, TQ-20). There is no list to jump to any question. |
 
 ### 9.2 Discarded proposals
 
@@ -351,7 +377,7 @@ The backlog: ideas no release plans yet, listed so they are not lost. An idea pi
 - Filter the draw by module, which the brief calls useful, or by kind of question: assessment or knowledge check.
 - A time limit and a pass mark, as in the real exam.
 - Flagging a question during the test, to revisit it before finishing.
-- A list of the test's questions, to jump straight to any of them (Q9).
+- A list of the test's questions, to jump straight to any of them.
 - A new test with only the questions failed in the last one.
 
 ## 11. Change log
@@ -360,6 +386,7 @@ The backlog: ideas no release plans yet, listed so they are not lost. An idea pi
 |---|---|---|
 | 0.1 | 2026-12-07 | First draft, from the brief. |
 | 0.2 | 2026-12-07 | First review: Q1 answered, the user can go back during a test. TQ-8 discarded, TQ-6 agreed with changes. Added TQ-15 to TQ-18. TQ-7, TQ-12, TQ-14, RV-1, rule 7 and the example reworded to match. New question Q9. |
+| 0.3 | 2026-12-07 | Second review: Q2 and Q9 answered, with four navigation actions during a test. TQ-7 agreed. Added TQ-19 to TQ-22. TQ-12, TQ-15, TQ-17, the glossary, the example and the test screen changed to match. New question Q10. |
 
 ---
 
