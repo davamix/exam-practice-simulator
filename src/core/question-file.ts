@@ -72,6 +72,8 @@ export interface Place {
 }
 
 export type ImportProblem =
+  /** The browser couldn't read the file. The check never finds it: there is no text to check (P3-D2). */
+  | { readonly kind: 'unreadable' }
   | { readonly kind: 'not-json' }
   | { readonly kind: 'unsupported-version'; readonly version: number }
   | {

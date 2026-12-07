@@ -25,11 +25,11 @@ Start or continue phase P3 (Screens) of exam-practice-simulator.
 
 ## Current state
 
-T1 is done, and its measurements confirm every assumption of SPEC.md, Q4 included. No code is written yet.
+T1 and T2 are done. The measurements confirm every assumption of SPEC.md, Q4 included. The messages for a refused file exist, and no screen shows them yet.
 
 ## Next steps
 
-1. T2: the core's addition, and the messages of SPEC.md §4.3.3 with their unit tests.
+1. T3: `app.ts`, `elements.ts`, the main screen and `app-test.ts`.
 
 ## Tasks
 
@@ -38,7 +38,7 @@ The task IDs come from SPEC.md §7.
 | Task | Status | Notes |
 |---|---|---|
 | T1 | Done | Every assumption of SPEC.md §4.3.10 holds. The results are below. |
-| T2 | To do | |
+| T2 | Done | 24 deliberate bugs, all caught |
 | T3 | To do | |
 | T4 | To do | |
 | T5 | To do | |
@@ -52,6 +52,7 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 
 | ID | Date | Decision | Reason | Review |
 |---|---|---|---|---|
+| P3-D13 | 2026-12-07 | The unit tests of `text.ts` write the few words they are about: which version comes first, singular and plural, and how a question or an option is named. | P3-D12 lets the wording change freely, but a test can't notice swapped versions, or "1 questions", without any words. | — |
 
 ## Measurements of T1
 

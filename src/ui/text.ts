@@ -1,5 +1,69 @@
-/** Every text the app shows, in one place. */
+// Every text the app shows, in one place (D-11). Text from the question file goes into some of them as it is.
+import { correctKeys, SUPPORTED_VERSION } from '../core/question-file.ts';
+import type { FieldName, FileRule, ImportProblem, Place, Question, QuestionBank } from '../core/question-file.ts';
+
 export const text = {
   appName: 'Exam practice simulator',
   nothingYet: 'There is nothing to practise yet: the app is still being built.',
+
+  courseSummary: ({ questions, generated }: QuestionBank) =>
+    `${counted(questions.length, 'question')} · generated ${generated}`,
+
+  sourceLesson: ({ moduleTitle, lesson }: Question) => `${moduleTitle} · ${lesson}`,
+  /** The question's ID and the source keys of its correct set, such as "m02-q02, options A, B, D" (RV-6). */
+  sourceKeys: (question: Question) => {
+    const keys = correctKeys(question);
+    return `${question.id}, ${keys.length === 1 ? 'option' : 'options'} ${keys.join(', ')}`;
+  },
 } as const;
+
+function counted(count: number, noun: string): string {
+  return `${count} ${noun}${count === 1 ? '' : 's'}`;
+}
+
+/** Why a file was refused, as two sentences. */
+export function problemText(problem: ImportProblem): string {
+  return `This file can't be used. ${reasonText(problem)}`;
+}
+
+function reasonText(problem: ImportProblem): string {
+  switch (problem.kind) {
+    case 'unreadable':
+      return "The browser couldn't read it.";
+    case 'not-json':
+      return "It isn't valid JSON.";
+    case 'unsupported-version':
+      return `It has version ${problem.version}, and this app supports only version ${SUPPORTED_VERSION}.`;
+    case 'broken-rule': {
+      const { rule, field, question, option } = problem;
+      const place = placeText(question, option);
+      const broken = brokenRuleTexts[rule](field);
+      // Here the place is the sentence's subject.
+      if (rule === 'object') return `${place ?? 'The file'} ${broken}`;
+      return place === null ? broken : `${place}: ${broken}`;
+    }
+  }
+}
+
+/** What is wrong, after the place where it is. */
+const brokenRuleTexts: Readonly<Record<FileRule, (field: FieldName | null) => string>> = {
+  object: () => "isn't a JSON object.",
+  array: (field) => `“${field}” must be a list.`,
+  text: (field) => `“${field}” must be a text that isn't empty.`,
+  'text-or-null': (field) => `“${field}” must be there, as a text or null.`,
+  integer: (field) => `“${field}” must be a whole number.`,
+  'positive-integer': (field) => `“${field}” must be a whole number, 1 or more.`,
+  boolean: (field) => `“${field}” must be true or false.`,
+  unique: (field) =>
+    field === 'id' ? 'an earlier question has the same ID.' : 'an earlier option has the same key.',
+  'enough-questions': () => 'The file has no questions.',
+  'enough-options': () => 'it needs at least 2 options.',
+  'has-correct': () => 'none of its options is correct.',
+};
+
+/** The question, and the option if the problem is in one. Null when the problem isn't in a question. */
+function placeText(question: Place | null, option: Place | null): string | null {
+  if (question === null) return null;
+  const name = (place: Place) => place.name ?? place.position;
+  return `Question ${name(question)}${option === null ? '' : `, option ${name(option)}`}`;
+}
