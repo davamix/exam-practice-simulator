@@ -73,6 +73,9 @@ export class App {
     this.failed = page.locator('ol > li');
     this.stem = page.getByRole('group').getByRole('heading');
     this.#newPath = newPath;
+    // Playwright takes over the file dialog while something listens to it. If that began with `chooseFile`, a key
+    // pressed at once could open the browser's own dialog.
+    page.on('filechooser', () => undefined);
   }
 
   button(name: string): Locator {
@@ -84,12 +87,15 @@ export class App {
     return this.page.getByRole('heading', { level: 1, name: title, exact: true });
   }
 
-  /** Chooses a file with this content in the browser's file dialog. The app may refuse it. */
-  async chooseFile(content: string, name = 'questions.json'): Promise<void> {
+  /**
+   * Chooses a file with this content in the browser's file dialog. The app may refuse it. `open` opens the dialog: by
+   * itself, with a click.
+   */
+  async chooseFile(content: string, name = 'questions.json', open = () => this.importButton.click()): Promise<void> {
     const path = this.#newPath(name);
     await writeFile(path, content);
     const dialog = this.page.waitForEvent('filechooser');
-    await this.importButton.click();
+    await open();
     await (await dialog).setFiles(path);
   }
 
@@ -112,6 +118,8 @@ export class App {
       const random = Math.random;
       let next = 0;
       Math.random = () => numbers[next++] ?? random();
+      // The app has taken the function by then. What else runs in the page, such as axe, would use up the numbers.
+      document.addEventListener('DOMContentLoaded', () => (Math.random = random));
     }, numbers);
     await this.page.reload();
     return drawTest(bank, ids.length, sequence(...numbers));

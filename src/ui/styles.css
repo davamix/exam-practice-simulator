@@ -65,6 +65,8 @@ button,
 input {
   font: inherit;
   color: inherit;
+  /* When the focus arrives from outside the window, its outline has room too. */
+  scroll-margin: 1.5rem;
 }
 
 button {
@@ -89,6 +91,7 @@ button.primary {
 button.primary:enabled:hover {
   border-color: #084a8c;
   background: #084a8c;
+  color: #ffffff;
 }
 
 /* Edge's own colours for a disabled button have too little contrast (P3-D8). */

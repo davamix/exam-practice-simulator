@@ -2,13 +2,16 @@
 import type { Loaded, StateOf } from '../core/app-state.ts';
 import type { ImportProblem, QuestionBank } from '../core/question-file.ts';
 import { parseTestLength } from '../core/test-length.ts';
-import { button, element, heading } from './elements.ts';
+import { button, element, heading, privateForm } from './elements.ts';
 import type { Screen, Send } from './screen.ts';
 import { problemText, text } from './text.ts';
 
 export function createMainScreen(send: Send): Screen<StateOf<'setup'>> {
   const title = heading(1, '', text.appName);
   const file = createFileInput(send);
+  // Hidden, because the button opens its dialog.
+  const hidden = privateForm(file);
+  hidden.hidden = true;
   const importButton = button(text.importFirst, () => file.click());
   importButton.className = 'primary';
   // The import button keeps the focus after an import, so what changes is around it, in these three.
@@ -22,7 +25,7 @@ export function createMainScreen(send: Send): Screen<StateOf<'setup'>> {
   let shownProblem: ImportProblem | null = null;
 
   return {
-    element: element('div', 'screen', title, course, importButton, file, refusal, test),
+    element: element('div', 'screen', title, course, importButton, hidden, refusal, test),
     update({ loaded, problem }) {
       if (loaded !== null && loaded.bank !== shownBank) {
         const { bank } = loaded;
@@ -45,12 +48,11 @@ export function createMainScreen(send: Send): Screen<StateOf<'setup'>> {
   };
 }
 
-/** The hidden control that opens the browser's file dialog. It sends the text of the file that the user chooses. */
+/** The control that opens the browser's file dialog. It sends the text of the file that the user chooses. */
 function createFileInput(send: Send): HTMLInputElement {
   const input = element('input', '');
   input.type = 'file';
   input.accept = '.json';
-  input.hidden = true;
   input.addEventListener('change', async () => {
     const file = input.files?.[0];
     // Otherwise, choosing the same file again wouldn't be a change.
@@ -81,12 +83,7 @@ function createLengthForm(send: Send): { readonly element: HTMLElement; update(l
   field.setAttribute('aria-describedby', range.id);
   const start = element('button', 'primary', text.startTest);
 
-  const form = element('form', '',
-    element('div', 'length', element('label', '', text.testLength, field), range),
-    start,
-  );
-  // So that the browser doesn't write to disk what was typed (P3-D5).
-  form.autocomplete = 'off';
+  const form = privateForm(element('div', 'length', element('label', '', text.testLength, field), range), start);
   // Enter in the field also submits the form, except while the button is disabled.
   form.addEventListener('submit', (event) => {
     event.preventDefault();

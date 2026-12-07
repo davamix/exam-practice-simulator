@@ -25,11 +25,12 @@ Start or continue phase P3 (Screens) of exam-practice-simulator.
 
 ## Current state
 
-T1 to T6 are done. The measurements confirm every assumption of SPEC.md, Q4 included. The main screen works, with the import, its messages and the test length. A test can be answered from its first question to its final one. Finishing and abandoning ask first, and so does leaving the page during a test. The review shows the score and the failed questions, and the example gives its numbers on the screen: 3 of 4, 75%, and m02-q02 failed.
+T1 to T7 are done. The measurements confirm every assumption of SPEC.md, Q4 included. The main screen works, with the import, its messages and the test length. A test can be answered from its first question to its final one. Finishing and abandoning ask first, and so does leaving the page during a test. The review shows the score and the failed questions, and the example gives its numbers on the screen: 3 of 4, 75%, and m02-q02 failed.
 
 ## Next steps
 
-1. T7: what goes across the screens: the keyboard, the files with markup and with long texts, the widths, the contrast, and what is left behind.
+1. T8: the user's manual check with the real question file (SPEC.md §6.2, check 3), and what comes out of it. CLAUDE.md and the README are up to date.
+2. Then the pull request, with the `handover` skill.
 
 ## Tasks
 
@@ -43,7 +44,7 @@ The task IDs come from SPEC.md §7.
 | T4 | Done | 37 deliberate bugs, all caught |
 | T5 | Done | 21 deliberate bugs, all caught |
 | T6 | Done | 28 deliberate bugs, all caught |
-| T7 | To do | |
+| T7 | Done | 40 deliberate bugs, all caught. Manual check 1 passes, and manual check 2 is an automated test. |
 | T8 | To do | |
 
 ## Decisions and deviations
@@ -56,6 +57,9 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 | P3-D14 | 2026-12-07 | `Send` and `Screen` are in `src/ui/screen.ts`, and the core exports its type `StateOf`. | SPEC.md §4.2.2 allows the first. The screens need the type of their own state. | — |
 | P3-D15 | 2026-12-07 | The test of choosing the same file again checks that the file control is empty after each choice. | Playwright reports every choice as a change, so it can't show that the browser wouldn't. | — |
 | P3-D16 | 2026-12-07 | The options' form keeps the handler that stops a submission, for another reason than SPEC.md §4.3.4 gives. | Measured: in Edge 158, Enter on a radio button or a checkbox submits a form only if it has a submit button, and this one has none. The HTML standard says that a browser submits it, so the line stays. Its test submits the form directly. | To review |
+| P3-D17 | 2026-12-07 | The hidden file control is also in a form with `autocomplete="off"`. `privateForm` in `elements.ts` makes the three forms. | Found by the test of the profile folder: for a control outside a form, Edge writes its state too. It was only "a file control with 0 files", but now the test can require no form state at all. | — |
+| P3-D18 | 2026-12-07 | Controls have a `scroll-margin`. | Found by the keyboard test: when Tab leads to a control outside the window, Edge scrolls just enough for the control, and cuts off its outline (NF-10). | — |
+| P3-D19 | 2026-12-07 | The contrast is also measured with the mouse over each button. | The first style sheet had blue text on a blue button in that case: 1.3:1 (NF-11). | — |
 
 ## Measurements of T1
 
@@ -70,8 +74,8 @@ In Edge 158.0.4370.61, from `file://`, on 2026-12-07, with throwaway pages outsi
 | The texts of the page | Not in any file | Not in any file |
 
 - It is the same in the five cases tried: without a window, closing Edge or killing it; and with a window, closing Edge, killing it, or closing only the tab. With a window, Edge was also started without Playwright's options.
-- So Q4 is as assumed, and NF-3 can be met with the attribute. A control outside a form isn't protected: every control with the user's data must be inside one of the two forms.
-- It shows without a window too, so it can be an automated test, instead of manual check 2.
+- So Q4 is as assumed, and NF-3 can be met with the attribute. A control outside a form isn't protected, so every control is in one (P3-D17).
+- It shows without a window too, so it is an automated test, instead of manual check 2. Edge writes the state about a second after it changes. A state that is replaced soon may never be written, so the test closes Edge on each screen.
 
 **Storage on a `file://` page.** `localStorage`, `sessionStorage`, `indexedDB.databases()` and `caches.keys()` can be asked, and are empty. `document.cookie` can be asked, and stays empty even after setting one. `navigator.serviceWorker.getRegistrations()` throws a `SecurityError`.
 

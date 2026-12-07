@@ -3,7 +3,7 @@ import type { StateOf } from '../core/app-state.ts';
 import { viewTest } from '../core/test-session.ts';
 import type { TestView } from '../core/test-session.ts';
 import { askToConfirm } from './confirm.ts';
-import { button, element, heading } from './elements.ts';
+import { button, element, heading, privateForm } from './elements.ts';
 import type { Screen, Send } from './screen.ts';
 import { text } from './text.ts';
 
@@ -56,9 +56,7 @@ function createQuestion(view: TestView, stem: HTMLElement, send: Send): Part {
 
   const question = element('fieldset', '', element('legend', '', stem), choose, ...options);
   question.setAttribute('aria-describedby', choose.id);
-  const form = element('form', '', question);
-  // So that the browser doesn't write to disk what is selected (P3-D5).
-  form.autocomplete = 'off';
+  const form = privateForm(question);
   // Edge doesn't submit this form with Enter on an option, but the HTML standard says that a browser does (P3-D16).
   form.addEventListener('submit', (event) => event.preventDefault());
 

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import type { FieldName, FileRule, ImportProblem, Place } from '../../src/core/question-file.ts';
 import { problemText, text } from '../../src/ui/text.ts';
 import { bankOf } from '../core/helpers.ts';
-import { generatedFile, lighthouse } from '../fixtures/question-files.ts';
+import { generatedFile, lighthouse, markupFile } from '../fixtures/question-files.ts';
 
 /** Every rule, with a field that can break it. The type check fails when one is missing. */
 const fields: Record<FileRule, FieldName | null> = {
@@ -92,6 +92,24 @@ describe('a text with a number', () => {
     const source = new Map(bankOf(lighthouse()).questions.map((question) => [question.id, text.sourceKeys(question)]));
     expect(source.get('m01-q01')).toBe('m01-q01, option B');
     expect(source.get('m02-q02')).toBe('m02-q02, options A, B, D');
+  });
+});
+
+describe('a text from the file', () => {
+  it('goes into the others as it is, with its symbols', () => {
+    const bank = bankOf(markupFile());
+    expect(bank.course).toContain('$&');
+    expect(text.courseSummary(bank)).toContain(bank.generated);
+    expect(text.stillLoaded(bank.course)).toContain(bank.course);
+    const [question] = bank.questions;
+    const [option] = question!.options;
+    expect(text.sourceLesson(question!)).toContain(question!.moduleTitle);
+    expect(text.sourceLesson(question!)).toContain(question!.lesson);
+    expect(text.sourceKeys(question!)).toContain(question!.id);
+    expect(text.sourceKeys(question!)).toContain(question!.options[1]!.key);
+    const place = { question: { position: 1, name: question!.id }, option: { position: 1, name: option!.key } };
+    expect(problemText(broken('text', place))).toContain(question!.id);
+    expect(problemText(broken('text', place))).toContain(option!.key);
   });
 });
 

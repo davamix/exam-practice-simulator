@@ -24,3 +24,13 @@ export function heading(level: 1 | 2, className: string, ...children: (Node | st
   created.tabIndex = -1;
   return created;
 }
+
+/**
+ * A form whose controls the browser doesn't write to disk. Edge does it with every other control of a page, to restore
+ * its tabs, so each control that the user types in or selects must be in one of these (P3-D5).
+ */
+export function privateForm(...children: (Node | string)[]): HTMLFormElement {
+  const created = element('form', '', ...children);
+  created.autocomplete = 'off';
+  return created;
+}
