@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | v0.1, draft for review |
+| **Status** | v0.2, agreed |
 | **Last updated** | 2026-12-07 |
 | **Based on** | [SPECIFICATION.md](SPECIFICATION.md) v0.4 |
 | **Kit** | phase-kit, contract 1 |
@@ -289,17 +289,18 @@ None is planned from the start: npm scripts build and test the app, and Playwrig
 
 | # | Question | Draft assumption |
 |---|---|---|
-| PQ-1 | Is plain TypeScript without a UI framework right, or do you prefer one you want to work with, such as Angular or React? | No framework (D-4). |
-| PQ-2 | Are the three screens one phase, or two: main and test first, then review? One phase means one confirmation and one larger pull request, and the app is usable as soon as it is merged. | One phase, P3. |
-| PQ-3 | How is 1.0 published? | As a GitHub release in the public repository, with the single HTML file to download. It contains no questions (NF-4). |
 
 ### 8.1 Answered questions
 
 | # | Question | Decision |
 |---|---|---|
+| PQ-1 | UI framework | None: plain TypeScript and the browser's DOM (D-4). |
+| PQ-2 | Phases for the screens | One: P3 builds the three screens. |
+| PQ-3 | Publishing 1.0 | As a GitHub release in the public repository, with the single HTML file to download and no questions in it (P4). |
 
 ## 9. Change log
 
 | Version | Date | Changes |
 |---|---|---|
 | 0.1 | 2026-12-07 | First draft, based on specification v0.4. |
+| 0.2 | 2026-12-07 | First review: PQ-1 to PQ-3 answered as drafted. The plan is agreed. |
