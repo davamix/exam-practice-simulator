@@ -6,7 +6,7 @@
 | **Last updated** | 2026-12-07 |
 | **Releases** | None yet |
 
-This document describes *what* exam-practice-simulator does. Once it is agreed, it is the base for the implementation plan (`docs/IMPLEMENTATION_PLAN.md`, not written yet).
+This document describes *what* exam-practice-simulator does. Once it is agreed, it is the base for the [implementation plan](IMPLEMENTATION_PLAN.md).
 
 It is a living document: one specification for every release, not a copy per release. [§2](#2-scope) says what each release holds, and [§10](#10-future-ideas) holds the ideas no release has taken yet. Its version numbers are its own, not the project's; a release's tag keeps it as it was then.
 

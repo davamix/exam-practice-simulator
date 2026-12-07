@@ -1,8 +1,8 @@
 # exam-practice-simulator: guide for Claude Code
 
-A web application for practising a certification exam: the user imports a JSON file with a course's questions, chooses how many questions the test has, answers them one by one, and sees the score and the failed questions' correct answers only at the end. It is for one person's own use, and runs locally in the browser on their Windows PC. It stores nothing between visits.
+A web application for practising a certification exam: the user imports a JSON file with a course's questions, chooses how many questions the test has, answers them one by one, and sees the score and the failed questions' correct answers only at the end. It is for one person's own use, and runs locally in the browser on their Windows PC. It stores nothing between visits. Stack: TypeScript without a UI framework, built with Vite into one HTML file that opens from disk; Vitest and Playwright (on Edge) for tests.
 
-**Status:** specification draft. The phases' status is in plan §5.1, once the plan exists.
+**Status:** plan draft. The phases' status is in plan §5.1.
 
 ## Process
 
