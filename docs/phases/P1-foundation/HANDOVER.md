@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | In progress: all tasks built; waiting for the user's double-click check, then the pull request |
+| **Status** | In progress: all tasks done; pull request [#1](https://github.com/davamix/exam-practice-simulator/pull/1) is open |
 | **Spec** | [SPEC.md](SPEC.md), version v0.1 |
 | **Branch** | `phase/p1-foundation` |
 | **Last session** | 2026-12-07 |
@@ -19,19 +19,21 @@ Start or continue phase P1 (Project foundation) of exam-practice-simulator.
 1. Use the phase-kit:phase-start skill for P1. Read only docs/phases/P1-foundation/HANDOVER.md and SPEC.md; they contain everything needed.
 2. Carry on from "Next steps" in the handover. Work through the tasks in SPEC.md §7 in order, on branch phase/p1-foundation. Commit after each task, once the checks pass.
 3. Follow SPEC.md. If something in it is wrong or unclear, follow the review gates in CLAUDE.md: with the deviation gate on, stop and ask me before changing course. Record every decision or deviation in the handover.
-4. All tasks are built. The double-click check in SPEC.md §6.2 is mine: ask me for it, if the handover doesn't record its result, before opening the pull request. The pull request may already be open or merged: check first.
+4. All tasks are done, and pull request #1 is open. It may have been merged, or have review comments: check first with `gh pr view 1 --comments`. Once it is merged, use the phase-kit:phase-close skill.
 5. Before the session ends, or once all tasks are done, use the phase-kit:handover skill. When the done criteria pass, it opens the pull request; with the pr gate on, wait for me to merge it. Don't start P2 or its documents without my confirmation.
 ```
 
 ## Current state
 
-The app builds into one HTML file, `dist/exam-practice-simulator.html`, which opens from disk in Edge and shows the app's name. Its security policy refuses every connection and every script but its own. `npm run check` passes on the user's PC and in a fresh clone: the type check, 36 core and tool tests, 6 app tests and the content check. The CI workflow is written, but hasn't run yet: it needs the pull request.
+The app builds into one HTML file, `dist/exam-practice-simulator.html`, which opens from disk in Edge and shows the app's name. Its security policy refuses every connection and every script but its own. `npm run check` passes on the user's PC and in a fresh clone: the type check, 36 core and tool tests, 6 app tests and the content check. Both manual checks pass: the user opened the file with a double-click on 2026-12-07.
+
+Pull request [#1](https://github.com/davamix/exam-practice-simulator/pull/1) is open and waits for the user's merge. CI passed on its first commit, `948e27a`, in 30 seconds; the pull request shows the result for later ones.
 
 ## Next steps
 
-1. The user double-clicks `dist\exam-practice-simulator.html` in File Explorer (SPEC.md §6.2, check 1). Run `npm run build` first if `dist` is missing.
-2. Open the pull request with the `handover` skill, and wait for CI. T6 is done when it passes.
-3. After the merge, close the phase with `phase-close`. Then also move SPEC.md's Q1 to §9.1: T4 answered it as assumed.
+1. Deal with any review comments on the pull request.
+2. After the merge, close the phase with `phase-close`. Then also move SPEC.md's Q1 to §9.1: T4 answered it as assumed. The kit feedback is already in `docs/PHASE_KIT_FEEDBACK.md`.
+3. Ask for the user's confirmation before any work on P2, its documents included.
 
 ## Tasks
 
@@ -44,8 +46,8 @@ The task IDs come from SPEC.md §7.
 | T3 | Done | 6 tests in Edge 158; 8 of 8 deliberate bugs caught. |
 | T4 | Done | Edge asks once the page has been used: see "Measurement for TQ-14". |
 | T5 | Done | 16 tests; 10 of 10 deliberate bugs caught, one after adding a test. The manual check passes. |
-| T6 | In progress | `npm run check` passes on the PC and in a fresh clone. CI runs once the pull request is open. |
-| T7 | Done | CLAUDE.md is within its budget. |
+| T6 | Done | `npm run check` passes on the PC, in a fresh clone and in CI. |
+| T7 | In review | CLAUDE.md is within its budget. |
 
 ## Decisions and deviations
 
@@ -75,7 +77,7 @@ For P3's tests:
 
 ## Known issues
 
-- The kit's `deliberate_bugs.py` 0.1.0 starts a bare `bash`, which on Windows can be WSL's launcher: every bug is then reported as "failed with no failing test found", though no test ran. CLAUDE.md's Environment has the workaround. It is feedback for the kit, to propose at `phase-close`.
+- On Windows, the kit's `deliberate_bugs.py` 0.1.0 can start WSL instead of Git Bash, and then no test runs. CLAUDE.md's Environment has the workaround, and `docs/PHASE_KIT_FEEDBACK.md` the details (KF-1).
 
 ## Pending wiring
 
@@ -95,8 +97,9 @@ Newest first.
 
 ### 2026-12-07 (implementation)
 
-- Done: T1 to T5 and T7; T6 except for CI's first run.
-- Manual check 2 of SPEC.md §6.2 passes: with a real stem in a new file, the content check failed, naming the file and the question's ID; so it did with a file forced into git from `questions/`. Both temporary files were deleted, and neither was committed.
+- Done: T1 to T7, and the pull request. At the user's request, also `docs/PHASE_KIT_FEEDBACK.md`, with the problems found in the kit so far.
+- Manual check 1 of SPEC.md §6.2 passes: the user double-clicked the built file, and it opened.
+- Manual check 2 passes: with a real stem in a new file, the content check failed, naming the file and the question's ID; so it did with a file forced into git from `questions/`. Both temporary files were deleted, and neither was committed.
 - Deliberate bugs, all caught in the end:
   - `shuffle` (4): a biased range, an item that never stays in place and rounding up, by the test of equal chances; changing the input, by its own test. Using `document` or `process` in the core fails the type check.
   - Build step (8): accepting a second script or an image, leaving other files, dropping the styles, leaving the style sheet's link, requiring styles, a policy that allows connections, and a check that depends on capitals.

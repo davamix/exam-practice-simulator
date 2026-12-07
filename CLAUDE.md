@@ -9,6 +9,7 @@ A web application for practising a certification exam: the user imports a JSON f
 - **Kit:** phase-kit, contract 1. Its CONTRACT.md defines the documents, IDs, statuses, git rules and review gates.
 - **Review gates:** spec, plan, phase-spec, pr
 - **Between phases:** stop and ask for the user's confirmation before starting any work on the next phase, its documents included.
+- **Kit feedback:** this is the first project to test phase-kit, and the user is developing the kit. When a kit skill, script, template or the contract is wrong, unclear or missing something, add it to `docs/PHASE_KIT_FEEDBACK.md` when it is found, with the next `KF-n`: what happened, the cause, a suggested change. The user takes it from there, so don't file issues, and don't change the installed plugin.
 - **This file's budget:** 12 KB. It is loaded in every session, so it holds only what every session needs; a lesson for one layer or a few phases goes into a project skill in `.claude/skills/`.
 - **Documents:** `docs/SPECIFICATION.md` (what; requirements `XX-n`, questions `Qn`), `docs/IMPLEMENTATION_PLAN.md` (how; decisions `D-n`, phases `PN` and their status in §5.1, pending wiring `W-n`), and one folder per phase, `docs/phases/PN-<name>/`, with its `SPEC.md` and `HANDOVER.md`.
 - **Working on a phase:** read only its HANDOVER.md and SPEC.md (skill `phase-kit:phase-start`). Each HANDOVER.md starts with a prompt that starts or continues the phase.
@@ -93,7 +94,7 @@ How a release is built and checked, for the `release` skill. Filled in by the fi
 - **GitHub CLI:** `gh`, signed in as davamix.
 - **Tools:** Node.js 24.18 and npm 12.0, both on PATH. The browser is Microsoft Edge 158.
 - **Folder names:** VS Code can start a shell in `f:\…` instead of `F:\…`. The npm commands handle it, but `npx vitest` fails there with "Cannot read properties of undefined (reading 'config')": use `npm test`.
-- **Deliberate bugs:** the kit's `deliberate_bugs.py` (0.1.0) starts a bare `bash`, which on this PC is WSL's launcher, and every bug then "fails with no failing test found". Run it through a small Python wrapper that replaces `bash` with `C:/Program Files/Git/bin/bash.exe` in `subprocess.run`. For the tests' names, add `--reporter=junit --outputFile.junit=test-results/junit.xml` to `npm test --`.
+- **Deliberate bugs:** the kit's `deliberate_bugs.py` (0.1.0) starts a bare `bash`, which on this PC is WSL's launcher, and every bug then "fails with no failing test found". Until the kit is fixed, run a copy outside the repository with the patch in `docs/PHASE_KIT_FEEDBACK.md`'s appendix. For the tests' names, add `--reporter=junit --outputFile.junit=test-results/junit.xml` to `npm test --`.
 - **Question file:** `questions/AWS Cloud Practitioner Essentials.json`, git-ignored, for checks by hand only. Specification A.6 has its counts.
 
 ## Git
