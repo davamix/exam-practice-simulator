@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Draft v0.1 |
+| **Status** | Ready v0.2 |
 | **Phase** | P2, see [implementation plan §5](../../IMPLEMENTATION_PLAN.md#5-phases) |
 | **Depends on** | P1 |
 | **Branch** | `phase/p2-core-rules` |
@@ -16,7 +16,7 @@ Every rule of the app as pure, tested code in `src/core`: checking a question fi
 
 ## 2. Requirements covered
 
-The text of each requirement is quoted from [SPECIFICATION.md](../../SPECIFICATION.md) (version v0.4), so this document stands on its own. This phase covers the rule behind each one, without a screen; P3 adds the messages and the controls.
+The text of each requirement is quoted from [SPECIFICATION.md](../../SPECIFICATION.md) (version v0.5), so this document stands on its own. This phase covers the rule behind each one, without a screen; P3 adds the messages and the controls.
 
 | ID | Requirement (quoted) | What this phase does for it |
 |---|---|---|
@@ -73,7 +73,7 @@ The text of each requirement is quoted from [SPECIFICATION.md](../../SPECIFICATI
 
 #### The question file (specification, Appendix A)
 
-A single JSON object, in UTF-8. The import verifies the column "Checked". Fields that aren't listed are ignored.
+A single JSON object, in UTF-8. The import verifies the column "Checked". "Not empty" means that the text has more than spaces. Fields that aren't listed are ignored.
 
 | Field | Type | Checked |
 |---|---|---|
@@ -94,7 +94,7 @@ Each question:
 | `lesson` | string | Present, not empty |
 | `question` | string: the stem | Present, not empty |
 | `options` | array, in their original order | At least 2 options, at least 1 of them correct |
-| `explanation` | string or null | String or null |
+| `explanation` | string or null | Present, string or null |
 
 Each option:
 
@@ -103,7 +103,7 @@ Each option:
 | `key` | string: the source key | Present, not empty, unique in the question |
 | `text` | string | Present, not empty |
 | `correct` | boolean | Boolean |
-| `explanation` | string or null | String or null |
+| `explanation` | string or null | Present, string or null |
 
 What isn't checked, such as the date's format, the letters of the keys, gaps in the numbers, or a question that has both forms of explanation, never refuses a file.
 
@@ -451,8 +451,8 @@ The rules, as `FileRule`:
 |---|---|---|
 | `object` | It is a JSON object, not a list, a text, a number or null | The file, each question, each option |
 | `array` | It is a list | `questions`, `options` |
-| `text` | It is a string, and not empty (Q1) | `course`, `generated`, `notice`, `id`, `moduleTitle`, `lesson`, `question`, `key`, `text` |
-| `text-or-null` | It is a string or null, and present (Q2) | Both `explanation` fields |
+| `text` | It is a string, and not empty: `trim()` leaves something, so tabs and line breaks count as spaces | `course`, `generated`, `notice`, `id`, `moduleTitle`, `lesson`, `question`, `key`, `text` |
+| `text-or-null` | It is present, and a string or null | Both `explanation` fields |
 | `integer` | It is a whole number | `version` |
 | `positive-integer` | It is a whole number, 1 or more | `module`, `number` |
 | `boolean` | It is `true` or `false` | `correct` |
@@ -591,7 +591,7 @@ All in `tests/core/`, with Vitest. "Frozen" means that the input went through `d
 | For each field of §2.1: missing, null where it isn't allowed, and of a wrong type. For each text: empty, and only spaces. For each number: 0, −1 and 1.5. Each gives the exact problem: rule, field, question and option. | unit | QB-4 |
 | A repeated ID, a repeated key, no questions, 1 option and no correct option, each with its exact problem. The same key in two questions is accepted. | unit | QB-4, QB-6 |
 | With two problems, the first in the order of §4.3.1 is given: for neighbouring fields, between two questions, and between an option and its question's explanation. | unit | QB-4, P2-D2 |
-| An empty explanation becomes null. | unit | P2-D4 |
+| An explanation that is empty, or has only spaces, becomes null. | unit | P2-D4 |
 | The default length is 65 for banks of 65 and 250, 64 for 64, and 5 for the example. | unit | TS-3, rule 4 |
 | The allowed entries are 1 and the bank's size, with or without spaces around. The entries of §4.3.2 and the bank's size plus 1 aren't. The bank has 250 questions, so that `1e1` and `4.0` are refused for their form, not for their value. | unit | TS-2, rule 4 |
 | For a bank of 3 and a length of 2, evenly spread random values give each of the 6 ordered pairs the same number of times. | unit | TS-4, rules 2 and 3 |
@@ -626,7 +626,7 @@ All in `tests/core/`, with Vitest. "Frozen" means that the input went through `d
 
 On the user's PC:
 
-1. **By Claude (Q3):** run the import check on the real question file, with a throwaway script outside the repository that prints only counts. The file is accepted, and the bank has the counts of specification A.6:
+1. **By Claude:** run the import check on the real question file, with a throwaway script outside the repository that prints only counts. The file is accepted, and the bank has the counts of specification A.6:
 
    | What | Count |
    |---|---|
@@ -667,17 +667,18 @@ The checks that must all pass before the phase is merged.
 
 | # | Question | Draft assumption |
 |---|---|---|
-| Q1 | Appendix A says "not empty". Is a text with only spaces empty? | Yes, the file is refused: a blank stem or option can't be answered. The real file has none. If agreed, Appendix A says so too. |
-| Q2 | Appendix A says that an explanation is "string or null". Can the field be missing? | No, the file is refused. Otherwise a misspelt field name would silently lose the explanations. The real file always has the field. If agreed, Appendix A says "present" too. |
-| Q3 | Who checks the import with the real file in this phase? CLAUDE.md's phase rules give the checks with the real file to the user. | Claude, because there is no screen yet: a throwaway script outside the repository that prints only counts. The user checks it on the screen in P3. |
 
 ### 9.1 Answered questions
 
 | # | Question | Decision |
 |---|---|---|
+| Q1 | A text with only spaces | It counts as empty, and the file is refused: a blank stem or option can't be answered. Appendix A says so since specification v0.5. |
+| Q2 | A missing `explanation` field | The file is refused. Otherwise a misspelt field name would silently lose the explanations. Appendix A says so since specification v0.5. |
+| Q3 | Who checks the import with the real file | In this phase Claude, because there is no screen yet: a throwaway script outside the repository that prints only counts. The user checks it on the screen in P3. |
 
 ## 10. Change log
 
 | Version | Date | Changes |
 |---|---|---|
 | 0.1 | 2026-12-07 | First draft |
+| 0.2 | 2026-12-07 | First review: Q1 to Q3 answered as drafted. It quotes specification v0.5, whose Appendix A now has Q1 and Q2. Ready to implement. |

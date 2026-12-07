@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Status** | Not started. SPEC.md is waiting for the user's review. |
-| **Spec** | [SPEC.md](SPEC.md), version v0.1 |
+| **Status** | Not started. SPEC.md is agreed. |
+| **Spec** | [SPEC.md](SPEC.md), version v0.2 |
 | **Branch** | `phase/p2-core-rules` |
 | **Last session** | 2026-12-07 |
 
@@ -25,12 +25,11 @@ Start or continue phase P2 (Core rules) of exam-practice-simulator.
 
 ## Current state
 
-Only the documents exist. SPEC.md is a draft with three open questions (its §9). No code is written.
+Only the documents exist. SPEC.md is agreed, with no open question. No code is written, and the branch doesn't exist yet.
 
 ## Next steps
 
-1. The user reviews SPEC.md and answers Q1 to Q3. Then `phase-docs` applies the review, and the phase becomes `Ready`.
-2. T1: the test helpers of SPEC.md §4.2.6, the types of a question bank, and the import check with its tests and deliberate bugs.
+1. T1: the test helpers of SPEC.md §4.2.6, the types of a question bank, and the import check with its tests and deliberate bugs.
 
 ## Tasks
 
@@ -72,6 +71,10 @@ Nothing to verify yet. Once there is code: `npm run check`.
 ## Session log
 
 Newest first.
+
+### 2026-12-07 (review)
+
+- Done: the user agreed with Q1 to Q3 as drafted. Specification v0.5, SPEC.md v0.2, and the phase is `Ready`.
 
 ### 2026-12-07 (documents)
 
