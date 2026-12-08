@@ -33,7 +33,8 @@ This project's own skills, in `.claude/skills/` (plan §7):
 | Core and tool tests (Vitest) | `npm test`, or `npm test -- <file> -t "<name>"` for some of them |
 | Build `dist/exam-practice-simulator.html` | `npm run build` |
 | App tests on the built file, in Edge (Playwright) | `npm run test:app` builds first; `npx playwright test <file>` doesn't |
-| Look for real question content | `npm run check:content` |
+| Only the speed tests | `npx playwright test --project=speed --no-deps` |
+| Look for real question content | `npm run check:content`; with `-- --history <file> …`, also in the history and in those files |
 | Quick look while working | `npm run dev`; no check counts there |
 
 ## Checks
@@ -72,10 +73,10 @@ Kept current by each phase. The detail is in the phases' SPEC.md.
   - `main-screen.ts`, `test-screen.ts`, `review-screen.ts`: one for each state. They change in place what is different.
   - `confirm.ts`: the confirmation dialog. `elements.ts`: creates elements, with text nodes only.
   - `text.ts`: every text. `styles.css`: every style.
-- `build/single-file.ts`: the Vite plugin that puts the script and the styles into the page, with its security policy.
+- `build/single-file.ts`: the Vite plugin that puts the script, the styles and the version into the page, with its security policy.
 - `scripts/`: `check-content.ts`, and `vitest.ts`, which starts Vitest from the folder's real path.
 - `tests/core/`, `tests/ui/`, `tests/tools/`: Vitest, for `src/core`, for `text.ts`, and for `build`, `scripts` and the test data.
-- `tests/app/`: Playwright. `app-test.ts` has the `test` that opens the app and makes the checks of every app test, and `App`, with what a user does: import, start, answer, finish. `App.fixDraw` sets the questions of the next test. `layout.spec.ts` goes through every screen, for the widths, long texts and contrast.
+- `tests/app/`: Playwright. `app-test.ts` has the `test` that opens the app and makes the checks of every app test, and `App`, with what a user does: import, start, answer, finish. `App.fixDraw` sets the questions of the next test. `layout.spec.ts` goes through every screen, for the widths, long texts and contrast. `speed.spec.ts` measures NF-9, after all the others.
 - `tests/core/helpers.ts`: fixed and seeded random sources, `deepFreeze`, and the bank of a file.
 - `tests/fixtures/`: `lighthouse.json` is the example of specification §4.4, as a question file. `question-files.ts` gives a copy of it to change, generated files of any size, and files with long texts and with markup.
 - `tsconfig.*.json`: one project each for the core, the app, and the tools with the tests.
@@ -95,12 +96,12 @@ Kept current by each phase. The detail is in the phases' SPEC.md.
 
 ## Release
 
-How a release is built and checked, for the `release` skill. Filled in by the first release's last phase.
+How a release is built and checked, for the `release` skill. The phase is closed after the release, not after the merge.
 
-- **Version:** where it is set, and how it is raised.
-- **Build:** the command, and the artifact it makes.
-- **Checks:** what proves the artifact is right (signature, contents, size).
-- **Install or upgrade check:** how the release is tried over the previous one.
+- **Version:** `npm version X.Y.Z --no-git-tag-version`, on the branch of the release's last phase, before its acceptance.
+- **Build:** `npm run check` on `main`. It leaves `dist/exam-practice-simulator.html`, published as `exam-practice-simulator-X.Y.Z.html`.
+- **Checks:** its SHA-256 is the one in the phase's `ACCEPTANCE.md`. `npm run check:content -- --history <file> <notes>`, with the file and the release notes, finds nothing.
+- **Install or upgrade check:** the user downloads the file with Edge, double-clicks it and does a short test. There is no data to keep: the new file replaces the old one.
 
 ## Environment
 

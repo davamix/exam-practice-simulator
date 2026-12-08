@@ -26,8 +26,10 @@ function checkInline(name: string, content: string, forbidden: readonly string[]
   if (content.includes('\r')) throw new Error(`${name} can't be put into the page: it contains a carriage return.`);
 }
 
-/** The page with the script, the styles and the policy inside it. Throws when they can't be put in safely. */
-export function inlinePage({ html, script, styles }: { html: string; script: string; styles: string }): string {
+/** The page with the policy, the version, the styles and the script inside it. Throws when they can't be put in safely. */
+export function inlinePage(page: { html: string; script: string; styles: string; version: string }): string {
+  const { html, script, styles, version } = page;
+  if (!/^\d+\.\d+\.\d+$/.test(version)) throw new Error(`The version must be three numbers with dots, not "${version}".`);
   checkInline('The script', script, ['</script', '<!--']);
   checkInline('The style sheet', styles, ['</style']);
   const start = html.indexOf('<head>') + '<head>'.length;
@@ -37,6 +39,7 @@ export function inlinePage({ html, script, styles }: { html: string; script: str
   return [
     html.slice(0, start),
     `<meta http-equiv="Content-Security-Policy" content="${contentSecurityPolicy(script, styles)}">`,
+    `<meta name="version" content="${version}">`,
     html.slice(start, end),
     `<style>${styles}</style>`,
     `<script type="module">${script}</script>`,
@@ -53,7 +56,7 @@ function removeReference(html: string, element: RegExp, fileName: string): strin
 }
 
 /** The Vite plugin that replaces the build's output with the one file. */
-export function singleFile(fileName: string): Plugin {
+export function singleFile(fileName: string, version: string): Plugin {
   return {
     name: 'single-file',
     apply: 'build',
@@ -75,7 +78,7 @@ export function singleFile(fileName: string): Plugin {
       const asText = (source: string | Uint8Array) => (typeof source === 'string' ? source : new TextDecoder().decode(source));
       let html = removeReference(asText(page.source), /\s*<script\b[^>]*><\/script>/g, script.fileName);
       if (sheet) html = removeReference(html, /\s*<link\b[^>]*>/g, sheet.fileName);
-      const source = inlinePage({ html, script: script.code, styles: sheet ? asText(sheet.source) : '' });
+      const source = inlinePage({ html, script: script.code, styles: sheet ? asText(sheet.source) : '', version });
 
       for (const name of Object.keys(bundle)) delete bundle[name];
       this.emitFile({ type: 'asset', fileName, source });

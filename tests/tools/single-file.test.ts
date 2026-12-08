@@ -8,6 +8,7 @@ import { contentSecurityPolicy, inlinePage, singleFile } from '../../build/singl
 const html = '<!doctype html><html><head><meta charset="utf-8"><title>T</title></head><body><main></main></body></html>';
 const script = 'document.title = "x";';
 const styles = 'p { color: red }';
+const version = '12.0.34';
 
 describe('contentSecurityPolicy', () => {
   it('allows only the given script and styles, by hash', () => {
@@ -19,20 +20,22 @@ describe('contentSecurityPolicy', () => {
 });
 
 describe('inlinePage', () => {
-  it('puts the policy first, then the styles, then the script', () => {
-    const page = inlinePage({ html, script, styles });
+  it('puts the policy first, then the version, then the styles, then the script', () => {
+    const page = inlinePage({ html, script, styles, version });
     const policy = page.indexOf(`<meta http-equiv="Content-Security-Policy" content="${contentSecurityPolicy(script, styles)}">`);
+    const element = page.indexOf('<meta name="version" content="12.0.34">');
     const style = page.indexOf(`<style>${styles}</style>`);
     const code = page.indexOf(`<script type="module">${script}</script>`);
     expect(policy).toBeGreaterThan(page.indexOf('<head>'));
-    expect(style).toBeGreaterThan(policy);
+    expect(element).toBeGreaterThan(policy);
+    expect(style).toBeGreaterThan(element);
     expect(code).toBeGreaterThan(style);
     expect(page).toContain('<main></main>');
   });
 
   it("keeps patterns that JavaScript's replace treats specially", () => {
     const special = "const a = '$& $1 $$ $` $\'';";
-    expect(inlinePage({ html, script: special, styles })).toContain(`<script type="module">${special}</script>`);
+    expect(inlinePage({ html, script: special, styles, version })).toContain(`<script type="module">${special}</script>`);
   });
 
   it.each([
@@ -43,8 +46,13 @@ describe('inlinePage', () => {
     ['a script with a carriage return', { script: 'let a;\r\nlet b;' }, /carriage return/],
     ['styles with a carriage return', { styles: 'p {}\r\n' }, /carriage return/],
     ['a page without a head', { html: '<p>no head</p>' }, /<head>/],
+    ['a version of two numbers', { version: '1.0' }, /not "1\.0"/],
+    ['a version of four numbers', { version: '1.0.0.0' }, /not "1\.0\.0\.0"/],
+    ['a version with a letter', { version: 'v1.0.0' }, /not "v1\.0\.0"/],
+    ['a version with a quotation mark', { version: '1.0.0"' }, /not "1\.0\.0""/],
+    ['an empty version', { version: '' }, /not ""/],
   ])('refuses %s', (_, change, message) => {
-    expect(() => inlinePage({ html, script, styles, ...change })).toThrow(message);
+    expect(() => inlinePage({ html, script, styles, version, ...change })).toThrow(message);
   });
 });
 
@@ -64,7 +72,7 @@ describe('singleFile', () => {
       configFile: false,
       logLevel: 'silent',
       build: { write: false, modulePreload: false },
-      plugins: [singleFile('app.html')],
+      plugins: [singleFile('app.html', version)],
     });
     if (!('output' in result)) throw new Error('not a single build');
     return result.output.map((file) => ({ name: file.fileName, content: 'source' in file ? String(file.source) : file.code }));
@@ -82,6 +90,7 @@ describe('singleFile', () => {
     expect(files.map((file) => file.name)).toEqual(['app.html']);
     expect(files[0]?.content).toContain('from the script');
     expect(files[0]?.content).toContain('color:red');
+    expect(files[0]?.content).toContain('<meta name="version" content="12.0.34">');
     expect(files[0]?.content).not.toMatch(/src=|href=/);
   });
 
