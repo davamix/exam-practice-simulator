@@ -121,5 +121,6 @@ How a release is built and checked, for the `release` skill. The phase is closed
 - **Never commit real question content.** It is © AWS and only for personal study: `questions/` stays git-ignored, and no stem, option or explanation from it goes into code, tests, documents, screenshots, commits or pull requests.
 - Never commit personal data or secrets: names, addresses, device serial numbers, keys, passwords, local configuration. Examples and test data use specification §4.4.
 - `main` always builds. Each phase is built on `phase/pN-<name>` and merged through a pull request with green CI.
+- Links in a pull request's description need full addresses, `https://github.com/…/blob/<branch>/…`. The `handover` template's relative ones lead to the wrong page (KF-5).
 - Specification, plan and phase SPEC versions, phase status changes and the pending-wiring register go straight to `main`. HANDOVER.md updates go on the phase branch.
 - Tag and release only with the user's go-ahead.

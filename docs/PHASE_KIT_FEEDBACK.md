@@ -4,8 +4,8 @@ Problems found in [phase-kit](https://github.com/davamix/phase-kit) while buildi
 
 - **Kit version:** 0.1.0, contract 1, commit `deb130c`.
 - **Environment:** Windows 11, VS Code, Git Bash and PowerShell 7, Python 3.12, WSL without a usable distribution.
-- **Covers so far:** every skill except `release`, from the brief to building P3. **Not used yet:** `release`, and parallel phases.
-- **Are a phase's documents enough on their own?** In P2 and P3, yes: a new session built each phase from its SPEC.md and HANDOVER.md. P2's SPEC didn't change. P3's got two small corrections, with "SPEC change during implementation", which worked as written. P1 couldn't show it, because the session that wrote its documents also built it.
+- **Covers:** every skill, from the brief to the release of 1.0.0. **Not used:** parallel phases, and a second release.
+- **Are a phase's documents enough on their own?** In P2, P3 and P4, yes: a new session built each phase from its SPEC.md and HANDOVER.md. P2's and P4's SPEC didn't change. P3's got two small corrections, with "SPEC change during implementation", which worked as written. P1 couldn't show it, because the session that wrote its documents also built it.
 
 New problems are added as they are found, with the next `KF-n`.
 
@@ -72,6 +72,7 @@ KF-1 to KF-4 and KF-11 have a patch that was tried: see [the appendix](#appendix
 ### KF-5: the pull request's links lead to the wrong page
 
 - **What happened:** the template in `handover` links to `docs/IMPLEMENTATION_PLAN.md`, `SPEC.md` and `HANDOVER.md` with relative paths. GitHub doesn't resolve those against the repository in a pull request. From this project's pull request, the plan's link would lead to GitHub's page for opening a new pull request. The pull requests of workout-timer have the same links, for example its #8.
+- **It happened again in P4:** the session followed the template, and the links were corrected only after the merge. A workaround written only in this document isn't enough, so CLAUDE.md now has it too.
 - **Suggested change:** use full addresses, `https://github.com/<owner>/<repo>/blob/<branch>/docs/…`. With the phase's branch, they show the handover as it is in the pull request, but stop working if the branch is deleted.
 
 ### KF-6: do the user's manual checks come before or after the pull request?
@@ -81,7 +82,7 @@ KF-1 to KF-4 and KF-11 have a patch that was tried: see [the appendix](#appendix
 
 ### KF-7: no step for a SPEC question that a measurement answers
 
-- **What happened:** following "Measure first", P1's SPEC had a question (Q1) with an assumption, and a task to measure it. The measurement confirmed the assumption. Nothing says what to do then: "SPEC change during implementation" covers only contradictions, and `phase-close` doesn't mention open questions. `check_docs.py` doesn't notice a question that is still open when its phase is `Done`. The same happened in P3, with Q4.
+- **What happened:** following "Measure first", P1's SPEC had a question (Q1) with an assumption, and a task to measure it. The measurement confirmed the assumption. Nothing says what to do then: "SPEC change during implementation" covers only contradictions, and `phase-close` doesn't mention open questions. `check_docs.py` doesn't notice a question that is still open when its phase is `Done`. The same happened in P3, with Q4, and in P4, with Q3 and Q4.
 - **Suggested change:** a step in `phase-close` that moves answered questions to §9.1, without a new version, and a check for open questions in a `Done` phase.
 
 ### KF-8: the README's status goes out of date
@@ -112,7 +113,7 @@ KF-1 to KF-4 and KF-11 have a patch that was tried: see [the appendix](#appendix
   - `handover` opens the pull request when every done criterion passes, "apart from those that need the pull request itself". A criterion about the release needs the merge.
   - `phase-close` runs once the pull request is merged, and ticks every criterion. Followed as written, it marks the phase `Done` before anything is released.
   - `phase-start`, in a new session after the merge, switches back to the phase's branch.
-- **What was done here:** P4's SPEC has the release as its own task after the merge, its done criteria in two groups, and `phase-close` after the release. The handover's prompt says to stay on `main`.
+- **What was done here:** P4's SPEC has the release as its own task after the merge, its done criteria in two groups, and `phase-close` after the release. The handover's prompt says to stay on `main`. That order worked: pull request, merge, `release`, the user's check of the download, `phase-close`.
 - **Suggested change:** say the order in contract §7: pull request, merge, `release`, `phase-close`. In `phase-close`, for a release's last phase, check that the release is published before marking it `Done`. In the SPEC template, a second group of done criteria for what comes after the merge.
 - **Also:** no skill says where the template of `ACCEPTANCE.md` is. A session that builds the phase reads only its two documents, so `phase-docs` should name the template in the SPEC of a release's last phase.
 
@@ -120,7 +121,7 @@ KF-1 to KF-4 and KF-11 have a patch that was tried: see [the appendix](#appendix
 
 - **What happened:** in P4's release, `release` showed the notes, and the user agreed, but first wanted a link added to the README. The notes link to the README at the tag, so the change had to be in the tagged commit.
 - **Cause:** step 4 expects either "publish" or other notes. The build, its hash and the commit to tag are already fixed by then, and the skill doesn't say how to change the repository at that moment, or which steps to repeat.
-- **What was done here:** a second pull request from the phase's branch, for the user to merge, because contract §6 sends a README change through one. After it, the skill starts again at step 1, on the new commit.
+- **What was done here:** a second pull request from the phase's branch, for the user to merge, because contract §6 sends a README change through one. After it, the skill started again at step 1, on the new commit. The notes weren't shown a second time: the user had agreed to them, they hadn't changed, and the artifact had the same hash.
 - **Suggested change:** in step 4, a third answer, "change something in the repository first". It goes through a pull request, and then the skill starts again at step 1, with the new commit. Say when the user's agreement still counts: the same notes, and the same artifact hash.
 
 ## Low

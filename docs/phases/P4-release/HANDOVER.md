@@ -96,6 +96,7 @@ Newest first.
 ### 2026-12-08 (close)
 
 - Done: the user's check of the download passes, pull requests [#4](https://github.com/davamix/exam-practice-simulator/pull/4) and [#5](https://github.com/davamix/exam-practice-simulator/pull/5) are merged, and the phase is closed. Q3 and Q4 moved to SPEC.md §9.1.
+- Skills review: no project skill. CLAUDE.md now says that links in a pull request's description need full addresses. The kit's side is in KF-5, KF-23 and KF-24.
 
 ### 2026-12-08 (release)
 
