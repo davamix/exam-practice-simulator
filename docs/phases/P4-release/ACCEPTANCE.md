@@ -15,7 +15,7 @@ This record says how each requirement of release 1.0.0 was checked before it was
 | Device | Details |
 |---|---|
 | The user's PC | Windows 11 Pro 26H2, build 26300.9974. Microsoft Edge 158.0.4370.61, the default browser. A screen of 3840 × 2160 at 150%, so 2560 × 1440 CSS pixels. Node.js 24.18.0 and npm 12.0.1 |
-| CI | GitHub's `windows-latest`, with the Edge and the Node.js 24 that it has |
+| CI | GitHub's `windows-latest`, image `windows-2025-vs2026` 20261129.326.1: Microsoft Edge 158.0.4370.45, Node.js 24.22.3 |
 
 ## 2. The build
 
@@ -40,7 +40,7 @@ A1 to A4 were done on the build of `710f364`. The only commit after it, `c0a32e8
 | App tests on the built file, from `file://` in Edge (Playwright) | 73 of 73 pass. 2 of them are the speed tests: an import took at most 19 ms, and the next question at most 7 ms |
 | Content check | Finds nothing in 72 files, compared with the 2,169 texts of the real question file |
 
-CI runs the same checks on the pull request.
+CI runs the same checks on [pull request #4](https://github.com/davamix/exam-practice-simulator/pull/4/checks). On 2026-12-08 they passed, with the same numbers of tests. There, the content check has no question file to compare with, and the speed tests only print their times: at most 23 ms and 16 ms.
 
 ## 4. Requirements
 

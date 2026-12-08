@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | In progress: waiting for the user's check A5 |
+| **Status** | In progress: T1 to T6 are done, and pull request [#4](https://github.com/davamix/exam-practice-simulator/pull/4) is open. T7, the release, comes after the merge |
 | **Spec** | [SPEC.md](SPEC.md), version v0.2 |
 | **Branch** | `phase/p4-release` |
 | **Last session** | 2026-12-08 |
@@ -19,22 +19,24 @@ Start or continue phase P4 (Acceptance and release 1.0) of exam-practice-simulat
 1. Use the phase-kit:phase-start skill for P4. Read only docs/phases/P4-release/HANDOVER.md and SPEC.md; they contain everything needed.
 2. Carry on from "Next steps" in the handover. Work through the tasks in SPEC.md §7 in order: T1 to T6 on branch phase/p4-release, with a commit after each task once the checks pass, and T7 on main after the merge.
 3. Follow SPEC.md. If something in it is wrong or unclear, follow the review gates in CLAUDE.md. Record every decision or deviation in the handover.
-4. T1 to T5 are done, and so are checks A1 to A4. Ask me for the result of check A5, and wait for it before opening the pull request. If A5 finds a mistake, follow SPEC.md §4.3.4. If real question content is found in the git history, stop and ask me. If the pull request is already merged, stay on main and do T7: show me the release notes, and tag and publish only when I say so. Close the phase only after the release. If you need a document other than these two, note it in the handover as a gap.
-5. Before the session ends, or once T1 to T6 are done, use the phase-kit:handover skill. When the done criteria for the pull request pass, it opens the pull request; then wait for me to merge it.
+4. T1 to T6 are done, and pull request #4 is open. If it has review comments, deal with them on the branch. If it is already merged, stay on main and do T7: the file built there must have the SHA-256 of ACCEPTANCE.md §2. If real question content is found in the git history, stop and ask me. In T7, show me the release notes, and tag and publish only when I say so. Close the phase only after the release. If you need a document other than these two, note it in the handover as a gap.
+5. If the pull request isn't merged, use the phase-kit:handover skill before the session ends, and wait for me to merge it. After the merge, record the release and the checks of the download in the handover, straight on main.
 ```
 
 ## Current state
 
-T1 to T5 are done, and T6 except for the user's check A5. A1 to A4 pass on the file of `ACCEPTANCE.md` §2, built from `c0a32e8`.
+T1 to T6 are done, and pull request [#4](https://github.com/davamix/exam-practice-simulator/pull/4) is open. Every requirement passes, as `ACCEPTANCE.md` says: the automated tests, A1 to A4, and the user's A5, all with the file of its §2. 1.0.0 isn't tagged or published yet.
 
-The app meets both limits of NF-9 as it is (Q3), a file marked as downloaded works in Edge (Q4), and the build gives the same bytes every time. The speed tests run at the end of `npm run check`. The version is 1.0.0, and the page has it. The content check can read the history and the files of a release, and finds nothing in today's history. The README has the instructions, and the licence is MIT.
+`npm run check` passes on the user's PC, on commit `c0a32e8`: the type check, 292 core, text and tool tests, 73 app tests in Edge 158, and the content check, which compared the files with the real question file. Only documents changed after it. CI passes too. All 44 deliberate bugs are caught.
+
+The app's own code didn't change in this phase. It meets both limits of NF-9 as it is (Q3), a file marked as downloaded works in Edge (Q4), and the build gives the same bytes every time.
 
 ## Next steps
 
-1. The user does A5 (SPEC.md §6.2) with `F:\Development\exam-practice-simulator-A5\exam-practice-simulator-1.0.0.html`. It is the file of `ACCEPTANCE.md` §2, marked as downloaded. If it is gone, build it again and compare its SHA-256.
-2. Record A5 in `ACCEPTANCE.md`: its §5, the 26 rows of §4 that wait for it, and the status. Delete that folder.
-3. The pull request, with the `handover` skill. Then add the link to its CI checks to `ACCEPTANCE.md` §1 and §3.
-4. After the user merges it: T7, on `main`.
+1. Deal with the review comments on the pull request, if there are any. The user merges it.
+2. After the merge, T7 on `main`, with the `release` skill and CLAUDE.md's Release section. The file must have the SHA-256 of `ACCEPTANCE.md` §2. Show the user the release notes, and tag and publish only with their go-ahead.
+3. The checks after the release (SPEC.md §6.2): Claude compares the published file's SHA-256, and the user downloads the file with Edge and does a short test. If Edge or Windows shows a warning, the README mentions it.
+4. The results go into this handover, straight on `main`. Then `phase-close`.
 
 ## Tasks
 
@@ -47,7 +49,7 @@ The task IDs come from SPEC.md §7.
 | T3 | Done | 10 deliberate bugs, all caught |
 | T4 | Done | 25 deliberate bugs, all caught |
 | T5 | Done | CLAUDE.md is within its budget |
-| T6 | In progress | A1 to A4 pass. Waiting for the user's A5. 2 deliberate bugs, both caught |
+| T6 | In review | A1 to A5 pass. 2 deliberate bugs, both caught |
 | T7 | To do | After the merge. Needs the user's go-ahead, and their check of the download |
 
 ## Decisions and deviations
@@ -105,10 +107,10 @@ Newest first.
 
 ### 2026-12-08 (implementation)
 
-- Done: T1 to T5, and A1 to A4 of T6.
+- Done: T1 to T6, and the pull request. The user did A5, and everything worked as expected.
 - Checks: `npm run check` passes on `c0a32e8`, on the user's PC: the type check, 292 core, text and tool tests, 73 app tests in Edge 158, and the content check, which compared the files with the real question file. Only documents changed after it.
 - Documents: SPEC.md and this handover were enough. Of the others, only P1's and P3's change logs and P3's handover were opened, to record the measurements in the same form.
-- Left behind, until A5 is done: the folder `F:\Development\exam-practice-simulator-A5`, with the file for the user. The user's own Edge profile wasn't used.
+- Left behind: nothing. The throwaway scripts, the folder with the file for A5 and the Edge profiles are deleted. The scripts didn't use the user's own Edge profile.
 - Deliberate bugs, by task. Each is caught by a named test:
   - T2, speed (5), in `speed.spec.ts`. 1.2 seconds of work before the import, of waiting before it, and of work after it but before the frame: "importing 250 questions". 150 ms of work when the question changes, and the same before the frame: "showing the next question".
   - T2, the generated file (2), in `fixture.test.ts`. One that always repeats the example, and one whose IDs repeat: "the file of the speed tests".
