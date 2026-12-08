@@ -25,11 +25,11 @@ Start or continue phase P4 (Acceptance and release 1.0) of exam-practice-simulat
 
 ## Current state
 
-T1 is done: the app meets both limits of NF-9 as it is (Q3), a file marked as downloaded works in Edge (Q4), and the build gives the same bytes every time. The speed tests run at the end of `npm run check`. The version is 1.0.0, and the page has it. The content check can read the history and the files of a release, and finds nothing in today's history.
+T1 is done: the app meets both limits of NF-9 as it is (Q3), a file marked as downloaded works in Edge (Q4), and the build gives the same bytes every time. The speed tests run at the end of `npm run check`. The version is 1.0.0, and the page has it. The content check can read the history and the files of a release, and finds nothing in today's history. The README has the instructions, and the licence is MIT.
 
 ## Next steps
 
-1. T5: the README, the licence and CLAUDE.md.
+1. T6: the acceptance, starting with the build that every check uses.
 
 ## Tasks
 
@@ -41,7 +41,7 @@ The task IDs come from SPEC.md §7.
 | T2 | Done | 7 deliberate bugs, all caught |
 | T3 | Done | 10 deliberate bugs, all caught |
 | T4 | Done | 25 deliberate bugs, all caught |
-| T5 | To do | |
+| T5 | Done | CLAUDE.md is within its budget |
 | T6 | To do | Needs the user, for A5 |
 | T7 | To do | After the merge. Needs the user's go-ahead, and their check of the download |
 
@@ -99,7 +99,7 @@ Newest first.
 
 ### 2026-12-08 (implementation)
 
-- Done: T1 to T4.
+- Done: T1 to T5.
 - Deliberate bugs, by task. Each is caught by a named test:
   - T2, speed (5), in `speed.spec.ts`. 1.2 seconds of work before the import, of waiting before it, and of work after it but before the frame: "importing 250 questions". 150 ms of work when the question changes, and the same before the frame: "showing the next question".
   - T2, the generated file (2), in `fixture.test.ts`. One that always repeats the example, and one whose IDs repeat: "the file of the speed tests".
