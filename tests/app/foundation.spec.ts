@@ -1,6 +1,7 @@
 import { readdir } from 'node:fs/promises';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import packageFile from '../../package.json' with { type: 'json' };
 import { watchPage } from './app-test.ts';
 import { appUrl, distFolder, openApp } from './open-app.ts';
 
@@ -19,6 +20,13 @@ test('the file opens from disk, and its script and styles work', async ({ page }
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Exam practice simulator');
   await expect(page.locator('body')).toHaveCSS('margin', '0px');
   expect(problems).toEqual([]);
+});
+
+test('the page has the version of package.json', async ({ page }) => {
+  await openApp(page);
+  const versions = await page.locator('meta[name=version]').evaluateAll((all) => all.map((meta) => meta.getAttribute('content')));
+
+  expect(versions).toEqual([packageFile.version]);
 });
 
 test('opening the page requests nothing but the file itself', async ({ page }) => {

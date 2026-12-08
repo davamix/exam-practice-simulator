@@ -25,11 +25,11 @@ Start or continue phase P4 (Acceptance and release 1.0) of exam-practice-simulat
 
 ## Current state
 
-T1 is done: the app meets both limits of NF-9 as it is (Q3), a file marked as downloaded works in Edge (Q4), and the build gives the same bytes every time. The speed tests run at the end of `npm run check`.
+T1 is done: the app meets both limits of NF-9 as it is (Q3), a file marked as downloaded works in Edge (Q4), and the build gives the same bytes every time. The speed tests run at the end of `npm run check`. The version is 1.0.0, and the page has it.
 
 ## Next steps
 
-1. T3: the version in the page.
+1. T4: the content check with the history and with files.
 
 ## Tasks
 
@@ -39,7 +39,7 @@ The task IDs come from SPEC.md §7.
 |---|---|---|
 | T1 | Done | Every assumption of SPEC.md §4.3.2 holds. The results are below. |
 | T2 | Done | 7 deliberate bugs, all caught |
-| T3 | To do | |
+| T3 | Done | 10 deliberate bugs, all caught |
 | T4 | To do | |
 | T5 | To do | |
 | T6 | To do | Needs the user, for A5 |
@@ -97,10 +97,12 @@ Newest first.
 
 ### 2026-12-08 (implementation)
 
-- Done: T1 and T2.
+- Done: T1 to T3.
 - Deliberate bugs, by task. Each is caught by a named test:
   - T2, speed (5), in `speed.spec.ts`. 1.2 seconds of work before the import, of waiting before it, and of work after it but before the frame: "importing 250 questions". 150 ms of work when the question changes, and the same before the frame: "showing the next question".
   - T2, the generated file (2), in `fixture.test.ts`. One that always repeats the example, and one whose IDs repeat: "the file of the speed tests".
+  - T3, in `single-file.test.ts` (7). No version element, and one before the policy: "puts the policy first". A version that isn't checked, isn't checked from its start or to its end, needs only two numbers, or can be empty: "refuses a version of…", "refuses a version with…" and "refuses an empty version".
+  - T3, in `foundation.spec.ts` (3). No element, two of them, and a fixed version instead of the one in `package.json`: "the page has the version of package.json".
 
 ### 2026-12-08 (review)
 

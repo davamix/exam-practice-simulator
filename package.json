@@ -1,6 +1,6 @@
 {
   "name": "exam-practice-simulator",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Local web app to practise a certification exam from a JSON file of questions",
   "private": true,
   "type": "module",
