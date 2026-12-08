@@ -4,7 +4,7 @@
 |---|---|
 | **Status** | v0.6, agreed |
 | **Last updated** | 2026-12-07 |
-| **Releases** | None yet |
+| **Releases** | [1.0.0](https://github.com/davamix/exam-practice-simulator/releases/tag/v1.0.0), 2026-12-08 |
 
 This document describes *what* exam-practice-simulator does. Once it is agreed, it is the base for the [implementation plan](IMPLEMENTATION_PLAN.md).
 
