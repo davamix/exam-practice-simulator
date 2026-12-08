@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { bankOf } from '../core/helpers.ts';
 import lighthouse from '../fixtures/lighthouse.json' with { type: 'json' };
-import { END, longTextsFile, markupFile } from '../fixtures/question-files.ts';
+import { END, generatedFile, longTextsFile, markupFile } from '../fixtures/question-files.ts';
 
 it("has the 5 questions of the specification's example, with their numbers of correct options", () => {
   const correct = lighthouse.questions.map((question) => [question.id, question.options.filter((option) => option.correct).length]);
@@ -28,6 +28,18 @@ describe.each(['words', 'unbroken'] as const)('the file with long texts, as %s',
     bankOf(longTextsFile(kind));
     expect(/\s/.test(JSON.stringify(longTextsFile(kind)))).toBe(kind === 'words');
   });
+});
+
+it('the file of the speed tests has 250 different questions, each with the lengths of NF-6', () => {
+  const { questions } = bankOf(generatedFile(250, longTextsFile('words')));
+  expect(new Set(questions.map((question) => question.id)).size).toBe(250);
+  for (const { stem, options, explanation } of questions) {
+    expect(stem).toHaveLength(700);
+    for (const option of options) expect(option.text).toHaveLength(250);
+    const explanations = [explanation, ...options.map((option) => option.explanation)].filter((text) => text !== null);
+    expect(explanations.length).toBeGreaterThan(0);
+    for (const text of explanations) expect(text).toHaveLength(800);
+  }
 });
 
 it('the file with markup is a question file', () => {

@@ -25,11 +25,11 @@ Start or continue phase P4 (Acceptance and release 1.0) of exam-practice-simulat
 
 ## Current state
 
-T1 is done: the app meets both limits of NF-9 as it is (Q3), a file marked as downloaded works in Edge (Q4), and the build gives the same bytes every time. No code is written yet.
+T1 is done: the app meets both limits of NF-9 as it is (Q3), a file marked as downloaded works in Edge (Q4), and the build gives the same bytes every time. The speed tests run at the end of `npm run check`.
 
 ## Next steps
 
-1. T2: the speed tests.
+1. T3: the version in the page.
 
 ## Tasks
 
@@ -38,7 +38,7 @@ The task IDs come from SPEC.md §7.
 | Task | Status | Notes |
 |---|---|---|
 | T1 | Done | Every assumption of SPEC.md §4.3.2 holds. The results are below. |
-| T2 | To do | |
+| T2 | Done | 7 deliberate bugs, all caught |
 | T3 | To do | |
 | T4 | To do | |
 | T5 | To do | |
@@ -51,6 +51,7 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 
 | ID | Date | Decision | Reason | Review |
 |---|---|---|---|---|
+| P4-D8 | 2026-12-08 | The speed tests keep no trace when they fail. The other app tests still do. | While Playwright records a trace, it copies the page at each action. That would be part of the time measured. | — |
 
 ## Measurements of T1
 
@@ -93,6 +94,13 @@ Nothing to verify yet. Once there is code: `npm run check`, then the checks of S
 ## Session log
 
 Newest first.
+
+### 2026-12-08 (implementation)
+
+- Done: T1 and T2.
+- Deliberate bugs, by task. Each is caught by a named test:
+  - T2, speed (5), in `speed.spec.ts`. 1.2 seconds of work before the import, of waiting before it, and of work after it but before the frame: "importing 250 questions". 150 ms of work when the question changes, and the same before the frame: "showing the next question".
+  - T2, the generated file (2), in `fixture.test.ts`. One that always repeats the example, and one whose IDs repeat: "the file of the speed tests".
 
 ### 2026-12-08 (review)
 

@@ -26,21 +26,21 @@ export function lighthouse(): QuestionFile {
   return structuredClone(example);
 }
 
-/** A file with this many questions: the example's, repeated with new IDs, in modules of 10. */
-export function generatedFile(count: number): QuestionFile {
+/** A file with this many questions: those of `from`, by default the example, repeated with new IDs, in modules of 10. */
+export function generatedFile(count: number, from: QuestionFile = example): QuestionFile {
   const twoDigits = (number: number) => String(number).padStart(2, '0');
   const questions = Array.from({ length: count }, (_, index) => {
     const module = Math.floor(index / 10) + 1;
     const number = (index % 10) + 1;
     return {
-      ...structuredClone(example.questions[index % example.questions.length]!),
+      ...structuredClone(from.questions[index % from.questions.length]!),
       id: `m${twoDigits(module)}-q${twoDigits(number)}`,
       module,
       moduleTitle: `Module ${module}: Generated`,
       number,
     };
   });
-  return { ...lighthouse(), questions };
+  return { ...structuredClone(from), questions };
 }
 
 type TextKind = 'stem' | 'option' | 'explanation' | 'key' | 'other';
