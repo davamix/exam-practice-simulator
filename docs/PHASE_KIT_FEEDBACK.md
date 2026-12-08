@@ -25,6 +25,7 @@ New problems are added as they are found, with the next `KF-n`.
 | KF-20 | Medium | `deliberate_bugs.py` | A test file that doesn't load counts as a caught bug |
 | KF-22 | Medium | `deliberate_bugs.py`, `deliberate-bugs` | A test that fails for another reason, such as a timeout, counts as catching the bug |
 | KF-23 | Medium | `handover`, `phase-close`, `release` | Nothing says when a release's last phase is closed, since its release comes after the merge |
+| KF-24 | Medium | `release` | No step for a change that the user asks for when they see the release notes |
 | KF-10 | Low | The kit's repository, `project-init` | No `.gitattributes`, so line endings change on Windows |
 | KF-11 | Low | `deliberate_bugs.py` | Vitest's and Playwright's test names start with "ts" |
 | KF-12 | Low | `deliberate-bugs` | A bug that the compiler must catch can't count as caught |
@@ -114,6 +115,13 @@ KF-1 to KF-4 and KF-11 have a patch that was tried: see [the appendix](#appendix
 - **What was done here:** P4's SPEC has the release as its own task after the merge, its done criteria in two groups, and `phase-close` after the release. The handover's prompt says to stay on `main`.
 - **Suggested change:** say the order in contract §7: pull request, merge, `release`, `phase-close`. In `phase-close`, for a release's last phase, check that the release is published before marking it `Done`. In the SPEC template, a second group of done criteria for what comes after the merge.
 - **Also:** no skill says where the template of `ACCEPTANCE.md` is. A session that builds the phase reads only its two documents, so `phase-docs` should name the template in the SPEC of a release's last phase.
+
+### KF-24: a change asked for at the release notes
+
+- **What happened:** in P4's release, `release` showed the notes, and the user agreed, but first wanted a link added to the README. The notes link to the README at the tag, so the change had to be in the tagged commit.
+- **Cause:** step 4 expects either "publish" or other notes. The build, its hash and the commit to tag are already fixed by then, and the skill doesn't say how to change the repository at that moment, or which steps to repeat.
+- **What was done here:** a second pull request from the phase's branch, for the user to merge, because contract §6 sends a README change through one. After it, the skill starts again at step 1, on the new commit.
+- **Suggested change:** in step 4, a third answer, "change something in the repository first". It goes through a pull request, and then the skill starts again at step 1, with the new commit. Say when the user's agreement still counts: the same notes, and the same artifact hash.
 
 ## Low
 

@@ -18,7 +18,11 @@ After that, "New test" starts again with the same file.
 
 ## Question files
 
-The app comes without questions: you bring your own file. [Appendix A of the specification](docs/SPECIFICATION.md#appendix-a-question-file-format) describes its format. To try the app first, use [lighthouse.json](tests/fixtures/lighthouse.json), an invented course with 5 questions: GitHub shows it with a button to download it.
+The app comes without questions: you bring your own file.
+
+If you are enrolled in a course on AWS Skill Builder, [aws-skillbuilder-printable](https://github.com/davamix/aws-skillbuilder-printable) can make the file from it. Its README says how. For any other course, [Appendix A of the specification](docs/SPECIFICATION.md#appendix-a-question-file-format) describes the format.
+
+To try the app first, use [lighthouse.json](tests/fixtures/lighthouse.json), an invented course with 5 questions: GitHub shows it with a button to download it.
 
 ## What it keeps
 
