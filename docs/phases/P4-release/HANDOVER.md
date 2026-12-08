@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | In progress: [1.0.0](https://github.com/davamix/exam-practice-simulator/releases/tag/v1.0.0) is published. Waiting for the user's check of the download |
+| **Status** | Done. Merged in pull request [#4](https://github.com/davamix/exam-practice-simulator/pull/4) on 2026-12-08, with [#5](https://github.com/davamix/exam-practice-simulator/pull/5) on the same day. [1.0.0](https://github.com/davamix/exam-practice-simulator/releases/tag/v1.0.0) is published. |
 | **Spec** | [SPEC.md](SPEC.md), version v0.2 |
 | **Branch** | `phase/p4-release` |
 | **Last session** | 2026-12-08 |
@@ -11,31 +11,19 @@ This document tracks the phase as it's built. Update it at the end of every sess
 
 ## Prompt to start or continue
 
-Paste this prompt into a new Claude Code session to start or continue the phase. When the phase is done, replace it with "Phase done: no prompt needed."
-
-```text
-Start or continue phase P4 (Acceptance and release 1.0) of exam-practice-simulator.
-
-1. Use the phase-kit:phase-start skill for P4. Read only docs/phases/P4-release/HANDOVER.md and SPEC.md; they contain everything needed.
-2. Carry on from "Next steps" in the handover. Work through the tasks in SPEC.md §7 in order: T1 to T6 on branch phase/p4-release, with a commit after each task once the checks pass, and T7 on main after the merge.
-3. Follow SPEC.md. If something in it is wrong or unclear, follow the review gates in CLAUDE.md. Record every decision or deviation in the handover.
-4. Everything is merged, and 1.0.0 is published. Stay on main. Ask me for the result of my check of the download (SPEC.md §6.2, "After the release"), and whether Edge or Windows showed a warning. Then close the phase with the phase-kit:phase-close skill. If you need a document other than these two, note it in the handover as a gap.
-5. Record the result of that check in the handover, straight on main, before closing the phase.
-```
+Phase done: no prompt needed.
 
 ## Current state
 
-[1.0.0](https://github.com/davamix/exam-practice-simulator/releases/tag/v1.0.0) was published on 2026-12-08 with the user's go-ahead, from commit `96ae6b8` of `main`, with the tag `v1.0.0`. Its file was downloaded again from GitHub, and has the SHA-256 of `ACCEPTANCE.md` §2: it is the one that passed A1 to A5. The user's check of the download is the only thing left.
+Merged into `main`, and [1.0.0](https://github.com/davamix/exam-practice-simulator/releases/tag/v1.0.0) was published on 2026-12-08 with the user's go-ahead, from commit `96ae6b8`, with the tag `v1.0.0`. Its file was downloaded again from GitHub, and has the SHA-256 of `ACCEPTANCE.md` §2: it is the one that passed A1 to A5.
 
-Before publishing, on that commit: `npm run check` and CI pass, and the content check finds nothing in the history, the file, the release notes and the descriptions of the pull requests. GitHub shows the MIT licence, and the README's link to the latest release works.
+The user then followed the README from its start, downloaded the file with Edge and did a test with `lighthouse.json`. Everything works as expected, the instructions were enough, and neither Edge nor Windows showed a warning. So the README needs no change.
 
-T1 to T6 were merged with pull request [#4](https://github.com/davamix/exam-practice-simulator/pull/4), and the README's link to aws-skillbuilder-printable with [#5](https://github.com/davamix/exam-practice-simulator/pull/5) (P4-D12). The app's own code didn't change in this phase.
+On the released commit, `npm run check` passes on the user's PC: the type check, 292 core, text and tool tests, 73 app tests in Edge 158, and the content check. CI passes too. The content check also finds nothing in the history, the file, the release notes and the descriptions of the pull requests. All 44 deliberate bugs are caught. The app's own code didn't change in this phase.
 
 ## Next steps
 
-1. The user follows the README from its start: downloads the file with Edge, double-clicks it, imports a question file and does a test of a few questions. They say whether Edge or Windows showed a warning.
-2. If there was one, the README mentions it, through a pull request.
-3. `phase-close`.
+None for P4. It is the last phase of 1.0, and every phase in the plan is `Done`. A later release starts with the specification (`doc-review`), and then `plan-draft` adds its phases. The ideas for it are in specification §10.
 
 ## Tasks
 
@@ -49,7 +37,7 @@ The task IDs come from SPEC.md §7.
 | T4 | Done | 25 deliberate bugs, all caught |
 | T5 | Done | CLAUDE.md is within its budget |
 | T6 | Done | A1 to A5 pass. 2 deliberate bugs, both caught |
-| T7 | In progress | Published, and the download has the right SHA-256. Waiting for the user's check of it |
+| T7 | Done | Published. The download has the right SHA-256, and the user's check of it passes |
 
 ## Decisions and deviations
 
@@ -104,6 +92,10 @@ None. This is the last phase of 1.0, so it can't leave any for this release.
 ## Session log
 
 Newest first.
+
+### 2026-12-08 (close)
+
+- Done: the user's check of the download passes, pull requests [#4](https://github.com/davamix/exam-practice-simulator/pull/4) and [#5](https://github.com/davamix/exam-practice-simulator/pull/5) are merged, and the phase is closed. Q3 and Q4 moved to SPEC.md §9.1.
 
 ### 2026-12-08 (release)
 

@@ -459,32 +459,30 @@ The checks that must all pass before the phase is merged, and then those that ne
 
 Before the pull request:
 
-- [ ] T1 to T6 are done
-- [ ] `npm run check` passes locally, and CI passes on the pull request
-- [ ] The measurements of §4.3.2 are in the handover, and both limits of NF-9 are met on the PC
-- [ ] Every deliberate bug is caught, and the handover lists them with the tests that caught them
-- [ ] `ACCEPTANCE.md` has the 57 requirements, each with a passing result, and A1 to A5, the user's one included
-- [ ] The README's instructions are enough to get, open and use the app
-- [ ] `LICENSE` has the MIT text, and `package.json` and the README name it
-- [ ] CLAUDE.md's Release section is filled in, and the file is within its budget
-- [ ] Plan §5.4 has no open item
-- [ ] HANDOVER.md is up to date, with every decision
+- [x] T1 to T6 are done
+- [x] `npm run check` passes locally, and CI passes on the pull request
+- [x] The measurements of §4.3.2 are in the handover, and both limits of NF-9 are met on the PC
+- [x] Every deliberate bug is caught, and the handover lists them with the tests that caught them
+- [x] `ACCEPTANCE.md` has the 57 requirements, each with a passing result, and A1 to A5, the user's one included
+- [x] The README's instructions are enough to get, open and use the app
+- [x] `LICENSE` has the MIT text, and `package.json` and the README name it
+- [x] CLAUDE.md's Release section is filled in, and the file is within its budget
+- [x] Plan §5.4 has no open item
+- [x] HANDOVER.md is up to date, with every decision
 
 After the merge, before `phase-close`:
 
-- [ ] 1.0.0 is published on GitHub with the user's go-ahead, and its file has the SHA-256 of `ACCEPTANCE.md` §2
-- [ ] The user has downloaded it, opened it with a double-click, and done a short test
-- [ ] GitHub shows the MIT licence for the repository (`gh repo view --json licenseInfo`)
-- [ ] CLAUDE.md's status and the specification's header row Releases say that 1.0.0 is out
+- [x] 1.0.0 is published on GitHub with the user's go-ahead, and its file has the SHA-256 of `ACCEPTANCE.md` §2
+- [x] The user has downloaded it, opened it with a double-click, and done a short test
+- [x] GitHub shows the MIT licence for the repository (`gh repo view --json licenseInfo`)
+- [x] CLAUDE.md's status and the specification's header row Releases say that 1.0.0 is out
 
 ## 9. Open questions
 
-T1 answers both.
+None.
 
 | # | Question | Draft assumption |
 |---|---|---|
-| Q3 | Is the app fast enough for NF-9 as it is? | Yes, with less than half of each limit. T1 measures it. |
-| Q4 | Does the file work in Edge when Windows has marked it as downloaded from the internet? | Yes, like the file that the build makes. T1 measures it, and A5 opens such a file with a double-click. |
 
 ### 9.1 Answered questions
 
@@ -492,6 +490,8 @@ T1 answers both.
 |---|---|---|
 | Q1 | Where the user sees the app's version | In the downloaded file's name, `exam-practice-simulator-1.0.0.html`, and not on the screen. The page has it in its source (P4-D3). |
 | Q2 | A licence for the public repository | Yes, a permissive one, so that anyone can reuse it: MIT (D-14, plan v0.3). T5 adds it. |
+| Q3 | Whether the app is fast enough for NF-9 as it is | Measured in T1, as assumed: yes, with less than half of each limit. The table is in the handover. |
+| Q4 | Whether the file works in Edge when Windows has marked it as downloaded from the internet | Measured in T1, as assumed: yes. The user opened such a file with a double-click in A5, and then the published one. |
 
 ## 10. Change log
 
