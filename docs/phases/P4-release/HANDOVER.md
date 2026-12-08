@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | In progress |
+| **Status** | In progress: waiting for the user's check A5 |
 | **Spec** | [SPEC.md](SPEC.md), version v0.2 |
 | **Branch** | `phase/p4-release` |
 | **Last session** | 2026-12-08 |
@@ -19,17 +19,22 @@ Start or continue phase P4 (Acceptance and release 1.0) of exam-practice-simulat
 1. Use the phase-kit:phase-start skill for P4. Read only docs/phases/P4-release/HANDOVER.md and SPEC.md; they contain everything needed.
 2. Carry on from "Next steps" in the handover. Work through the tasks in SPEC.md §7 in order: T1 to T6 on branch phase/p4-release, with a commit after each task once the checks pass, and T7 on main after the merge.
 3. Follow SPEC.md. If something in it is wrong or unclear, follow the review gates in CLAUDE.md. Record every decision or deviation in the handover.
-4. T1 only measures, with throwaway scripts outside the repository. If a file marked as downloaded doesn't work in Edge, or if real question content is found in the git history, stop and ask me. In T6, ask me for check A5 and wait for it before opening the pull request. If the pull request is already merged, stay on main and do T7: show me the release notes, and tag and publish only when I say so. Close the phase only after the release. If you need a document other than these two, note it in the handover as a gap.
+4. T1 to T5 are done, and so are checks A1 to A4. Ask me for the result of check A5, and wait for it before opening the pull request. If A5 finds a mistake, follow SPEC.md §4.3.4. If real question content is found in the git history, stop and ask me. If the pull request is already merged, stay on main and do T7: show me the release notes, and tag and publish only when I say so. Close the phase only after the release. If you need a document other than these two, note it in the handover as a gap.
 5. Before the session ends, or once T1 to T6 are done, use the phase-kit:handover skill. When the done criteria for the pull request pass, it opens the pull request; then wait for me to merge it.
 ```
 
 ## Current state
 
-T1 is done: the app meets both limits of NF-9 as it is (Q3), a file marked as downloaded works in Edge (Q4), and the build gives the same bytes every time. The speed tests run at the end of `npm run check`. The version is 1.0.0, and the page has it. The content check can read the history and the files of a release, and finds nothing in today's history. The README has the instructions, and the licence is MIT.
+T1 to T5 are done, and T6 except for the user's check A5. A1 to A4 pass on the file of `ACCEPTANCE.md` §2, built from `c0a32e8`.
+
+The app meets both limits of NF-9 as it is (Q3), a file marked as downloaded works in Edge (Q4), and the build gives the same bytes every time. The speed tests run at the end of `npm run check`. The version is 1.0.0, and the page has it. The content check can read the history and the files of a release, and finds nothing in today's history. The README has the instructions, and the licence is MIT.
 
 ## Next steps
 
-1. T6: the acceptance, starting with the build that every check uses.
+1. The user does A5 (SPEC.md §6.2) with `F:\Development\exam-practice-simulator-A5\exam-practice-simulator-1.0.0.html`. It is the file of `ACCEPTANCE.md` §2, marked as downloaded. If it is gone, build it again and compare its SHA-256.
+2. Record A5 in `ACCEPTANCE.md`: its §5, the 26 rows of §4 that wait for it, and the status. Delete that folder.
+3. The pull request, with the `handover` skill. Then add the link to its CI checks to `ACCEPTANCE.md` §1 and §3.
+4. After the user merges it: T7, on `main`.
 
 ## Tasks
 
@@ -42,7 +47,7 @@ The task IDs come from SPEC.md §7.
 | T3 | Done | 10 deliberate bugs, all caught |
 | T4 | Done | 25 deliberate bugs, all caught |
 | T5 | Done | CLAUDE.md is within its budget |
-| T6 | To do | Needs the user, for A5 |
+| T6 | In progress | A1 to A4 pass. Waiting for the user's A5. 2 deliberate bugs, both caught |
 | T7 | To do | After the merge. Needs the user's go-ahead, and their check of the download |
 
 ## Decisions and deviations
@@ -54,6 +59,7 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 | P4-D8 | 2026-12-08 | The speed tests keep no trace when they fail. The other app tests still do. | While Playwright records a trace, it copies the page at each action. That would be part of the time measured. | — |
 | P4-D9 | 2026-12-08 | The tests of the history are in a file of their own, `check-content-history.test.ts`. They also run the command itself, as a copy in the temporary repository. | Each of them needs a repository, and the tests of `check-content.test.ts` don't. SPEC.md §6.1 had no test of the arguments, or of the failure when there is nothing to compare with. | — |
 | P4-D10 | 2026-12-08 | `historyFiles` lists the files of every commit, instead of asking git for every object once. A finding names the first commit that has that version. | Git gives each object with only one of its paths, so a file that was once in `questions/` could be missed if the same content was also in another folder. | — |
+| P4-D11 | 2026-12-08 | The keyboard test of `whole-app.spec.ts` also goes to the previous question. | Found while writing the row of NF-10: "every action", but the test only passed over that button, and never pressed it. The app needed no change. | — |
 
 ## Measurements of T1
 
@@ -91,7 +97,7 @@ None. This is the last phase of 1.0, so it can't leave any for this release.
 
 ## How to verify
 
-Nothing to verify yet. Once there is code: `npm run check`, then the checks of SPEC.md §6.2.
+`npm run check`, then the checks of SPEC.md §6.2. `ACCEPTANCE.md` has their results.
 
 ## Session log
 
@@ -99,7 +105,10 @@ Newest first.
 
 ### 2026-12-08 (implementation)
 
-- Done: T1 to T5.
+- Done: T1 to T5, and A1 to A4 of T6.
+- Checks: `npm run check` passes on `c0a32e8`, on the user's PC: the type check, 292 core, text and tool tests, 73 app tests in Edge 158, and the content check, which compared the files with the real question file. Only documents changed after it.
+- Documents: SPEC.md and this handover were enough. Of the others, only P1's and P3's change logs and P3's handover were opened, to record the measurements in the same form.
+- Left behind, until A5 is done: the folder `F:\Development\exam-practice-simulator-A5`, with the file for the user. The user's own Edge profile wasn't used.
 - Deliberate bugs, by task. Each is caught by a named test:
   - T2, speed (5), in `speed.spec.ts`. 1.2 seconds of work before the import, of waiting before it, and of work after it but before the frame: "importing 250 questions". 150 ms of work when the question changes, and the same before the frame: "showing the next question".
   - T2, the generated file (2), in `fixture.test.ts`. One that always repeats the example, and one whose IDs repeat: "the file of the speed tests".
@@ -112,6 +121,7 @@ Newest first.
     - No messages, only their first line, only their last paragraph, or the author with them: "in a commit's message" and "has each version of a file once".
     - Sizes counted in characters instead of bytes: all of them.
   - T4, the command (10), in the same file. The history always or never read, the text printed, and a finding that doesn't fail: "looks at the history only with --history". Only the first file given, or files only with `--history`: "looks at every file given". A missing file or an unknown option ignored: "fails when a file given isn't there". Nothing to compare with that passes, or that always fails: "fails with --history when there is no question file".
+  - T6, the keyboard (2), in `whole-app.spec.ts`. Previous that ignores Enter, or that Tab leaves out: "a whole test".
 
 ### 2026-12-08 (review)
 
