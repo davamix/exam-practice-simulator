@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | In progress: the user's check A5 is pending |
+| **Status** | Every requirement passes, as each row of §4 says (2026-12-08) |
 | **Version** | 1.0.0, the release build |
 | **Commit** | The code as of `c0a32e8`; later commits change documents only |
 | **Specification** | [SPECIFICATION.md](../../SPECIFICATION.md) v0.6 |
@@ -53,63 +53,63 @@ The text of each requirement is in [SPECIFICATION.md](../../SPECIFICATION.md). T
 
 | ID | How it was checked | Result |
 |---|---|---|
-| QB-1 | `main-screen` "importing a file". A1, A5 | Pending: A5 |
+| QB-1 | `main-screen` "importing a file". A1, A5 | Pass |
 | QB-2 | `question-file` "a question file that is accepted"; `main-screen` "of another course". A1 | Pass |
 | QB-3 | `question-file` "has version"; `text` "says the file's version"; `main-screen` "that has another version" | Pass |
 | QB-4 | `question-file` "a question file that is refused", "the first problem of several"; `text` "the text of a refused file"; `main-screen` "a refused file" | Pass |
 | QB-5 | `app-state` "that is refused", "that the browser can't read"; `main-screen` "a refused file" | Pass |
 | QB-6 | `app-state` "of the same course"; `main-screen` "again, after changing the length" | Pass |
 | QB-7 | `app-state` and `main-screen` "of another course" | Pass |
-| QB-8 | `main-screen` "shows its course". A1, A5 | Pending: A5 |
-| QB-9 | `main-screen` "shows its course". A1, A5 | Pending: A5 |
-| QB-10 | `main-screen` "reloading the main screen". A5 | Pending: A5 |
-| TS-1 | `main-screen` "the test length". A5 | Pending: A5 |
+| QB-8 | `main-screen` "shows its course". A1, A5 | Pass |
+| QB-9 | `main-screen` "shows its course". A1, A5 | Pass |
+| QB-10 | `main-screen` "reloading the main screen". A5 | Pass |
+| TS-1 | `main-screen` "the test length". A5 | Pass |
 | TS-2 | `test-length` "parseTestLength"; `app-state` "the length entry"; `main-screen` "the test length" | Pass |
-| TS-3 | `test-length` "defaultTestLength"; `main-screen` "shows its course", "of 250 questions". A1, A5 | Pending: A5 |
-| TS-4 | `shuffle`; `draw`; `main-screen` "the test length"; the example. A1, A5 | Pending: A5 |
-| TS-5 | `app-state` "the app at the start"; `main-screen` "before an import". A5 | Pending: A5 |
-| TQ-1 | `test-screen` "shows its position". A1, A5 | Pending: A5 |
-| TQ-2 | `test-screen` "stays on the screen", "does nothing when Enter". A5 | Pending: A5 |
+| TS-3 | `test-length` "defaultTestLength"; `main-screen` "shows its course", "of 250 questions". A1, A5 | Pass |
+| TS-4 | `shuffle`; `draw`; `main-screen` "the test length"; the example. A1, A5 | Pass |
+| TS-5 | `app-state` "the app at the start"; `main-screen` "before an import". A5 | Pass |
+| TQ-1 | `test-screen` "shows its position". A1, A5 | Pass |
+| TQ-2 | `test-screen` "stays on the screen", "does nothing when Enter". A5 | Pass |
 | TQ-3 | `test-screen` "has radio buttons". A1 | Pass |
 | TQ-4 | `question-file` "uses the options marked correct"; `test-screen` "shows its position". A1 | Pass |
 | TQ-5 | `test-session` "selecting in a multi-select question"; `test-screen` "with N of 3" | Pass |
-| TQ-6 | `test-session` "lets the user change"; `test-screen` "brings back each question". A5 | Pending: A5 |
+| TQ-6 | `test-session` "lets the user change"; `test-screen` "brings back each question". A5 | Pass |
 | TQ-7 | `test-session` "going to the next question", "finishing"; `test-screen` "of a test of 4" | Pass |
-| TQ-9 | `test-screen` "shows its position". A5 | Pending: A5 |
+| TQ-9 | `test-screen` "shows its position". A5 | Pass |
 | TQ-10 | `test-session` "has what the screen shows"; `test-screen` "shows its position" | Pass |
 | TQ-11 | `test-session` "has what the screen shows"; `test-screen` "shows its position" | Pass |
-| TQ-12 | `test-screen` "of a test of 4", "of a test of 1"; the example. A5 | Pending: A5 |
+| TQ-12 | `test-screen` "of a test of 4", "of a test of 1"; the example. A5 | Pass |
 | TQ-13 | `app-state` "by abandoning"; `test-screen` "a confirmation" | Pass |
-| TQ-14 | `test-screen` "leaving the page". A5 | Pending: A5 |
-| TQ-15 | `test-session` "going to the first and to the previous question"; `test-screen` "the navigation". A5 | Pending: A5 |
+| TQ-14 | `test-screen` "leaving the page". A5 | Pass |
+| TQ-15 | `test-session` "going to the first and to the previous question"; `test-screen` "the navigation". A5 | Pass |
 | TQ-16 | `test-session` "going away from a question and back"; `test-screen` "brings back each question" | Pass |
 | TQ-17 | `test-session` "going to the first and to the previous question"; `test-screen` "of a test of 4" | Pass |
-| TQ-18 | `test-screen` "a confirmation". A5 | Pending: A5 |
+| TQ-18 | `test-screen` "a confirmation". A5 | Pass |
 | TQ-19 | `test-session` "going to the first and to the previous question"; `test-screen` "leads to the question" | Pass |
-| TQ-20 | `test-session` "going straight to the final question"; `test-screen` "the navigation". A5 | Pending: A5 |
+| TQ-20 | `test-session` "going straight to the final question"; `test-screen` "the navigation". A5 | Pass |
 | TQ-21 | `test-session` "going straight to the final question", "random walks"; `test-screen` "of a test of 4" | Pass |
 | TQ-22 | `test-screen` "of a test of 4" | Pass |
-| RV-1 | `marking`; the example. A1, A5 | Pending: A5 |
-| RV-2 | `marking` "lists the failed questions"; `review-screen` "is in the list". A1, A5 | Pending: A5 |
-| RV-3 | The example; `review-screen` "a failed question". A5 | Pending: A5 |
-| RV-4 | The example; `text` "the marks of an option in review". A5 | Pending: A5 |
+| RV-1 | `marking`; the example. A1, A5 | Pass |
+| RV-2 | `marking` "lists the failed questions"; `review-screen` "is in the list". A1, A5 | Pass |
+| RV-3 | The example; `review-screen` "a failed question". A5 | Pass |
+| RV-4 | The example; `text` "the marks of an option in review". A5 | Pass |
 | RV-5 | `review-screen` "shows an explanation", "with both forms of explanation". A1 | Pass |
 | RV-6 | The example; `text` "is right for a question's source"; `review-screen` "shows an explanation". A1 | Pass |
 | RV-7 | `marking` "lists no question"; `review-screen` "with every answer right" | Pass |
-| RV-8 | `app-state` "by finishing"; `review-screen` "a new test needs no import". A5 | Pending: A5 |
-| NF-1 | `foundation` "the file opens from disk". A5 | Pending: A5 |
-| NF-2 | `foundation` "opening the page requests nothing", "the page's policy refuses a connection"; every other app test fails on a request. A5, on a PC without a connection | Pending: A5 |
+| RV-8 | `app-state` "by finishing"; `review-screen` "a new test needs no import". A5 | Pass |
+| NF-1 | `foundation` "the file opens from disk". A5 | Pass |
+| NF-2 | `foundation` "opening the page requests nothing", "the page's policy refuses a connection"; every other app test fails on a request. A5, on a PC without a connection | Pass |
 | NF-3 | `whole-app` "nothing is left behind" | Pass |
 | NF-4 | `check-content`, `check-content-history`, and `npm run check:content`, which passes with the real file in `questions/`. A2 | Pass |
 | NF-5 | `whole-app` "every text of a file"; `text` "a text from the file" | Pass |
 | NF-6 | `layout` "every screen shows long texts" | Pass |
-| NF-7 | Every app test runs in the installed Edge, whose version the record gives. A5 | Pending: A5 |
+| NF-7 | Every app test runs in the installed Edge, whose version the record gives. A5 | Pass |
 | NF-8 | `layout` "every screen shows long texts" | Pass |
 | NF-9 | `speed`. A3 | Pass |
 | NF-10 | `whole-app` "a whole test" | Pass |
 | NF-11 | `layout` "every screen passes axe"; `text` "the marks of an option in review" | Pass |
 | NF-12 | A4 | Pass |
-| NF-13 | `foundation` "the build makes only the one file", "the file opens from disk". A5 | Pending: A5 |
+| NF-13 | `foundation` "the build makes only the one file", "the file opens from disk". A5 | Pass |
 
 ## 5. Checks
 
@@ -149,6 +149,8 @@ Without a window, the longest times were 300 ms and 7 ms. The 300 ms is a wait f
 
 Every text of `src/ui/text.ts` and `index.html` is in English, and the page says `lang="en"`. No other file of `src/` has a text for the user. **Pass.**
 
-### A5. The scenario of the brief, by the user
+### A5. The scenario of the brief, by the user (2026-12-08)
 
-Pending.
+The user did the 8 steps of SPEC.md §6.2 on their PC, with the real question file. The app was a copy of the file of §2, named `exam-practice-simulator-1.0.0.html` and marked by Windows as downloaded from the internet. The steps are to open it with a double-click and without a network connection, import the file, do a test of 20 questions with some wrong answers, going back and changing one, try to close the window during the test, finish, read the review, ask for a new test, and reload the page.
+
+The user reported that all 8 steps worked as expected. Nothing had to change. **Pass.**
