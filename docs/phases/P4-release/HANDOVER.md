@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Status** | Not started. SPEC.md is waiting for the user's review. |
-| **Spec** | [SPEC.md](SPEC.md), version v0.1 |
+| **Status** | Not started. SPEC.md is agreed. |
+| **Spec** | [SPEC.md](SPEC.md), version v0.2 |
 | **Branch** | `phase/p4-release` |
 | **Last session** | 2026-12-08 |
 
@@ -25,12 +25,11 @@ Start or continue phase P4 (Acceptance and release 1.0) of exam-practice-simulat
 
 ## Current state
 
-Only the documents exist. SPEC.md is a draft with four open questions (its §9): Q1 and Q2 are for the user, and T1 measures Q3 and Q4. No code is written.
+Only the documents exist. SPEC.md is agreed. Its two open questions, Q3 and Q4, are for T1 to measure. No code is written, and the branch doesn't exist yet.
 
 ## Next steps
 
-1. The user reviews SPEC.md and answers Q1 and Q2. Then `phase-docs` applies the review, the specification first if the version must be on the screen, and the phase becomes `Ready`.
-2. T1: the measurements of SPEC.md §4.3.2, starting with the speed.
+1. T1: the measurements of SPEC.md §4.3.2, starting with the speed.
 
 ## Tasks
 
@@ -73,6 +72,10 @@ Nothing to verify yet. Once there is code: `npm run check`, then the checks of S
 ## Session log
 
 Newest first.
+
+### 2026-12-08 (review)
+
+- Done: the user agreed with Q1 as drafted, and asked for a permissive licence (Q2): MIT. Plan v0.3, SPEC.md v0.2, and the phase is `Ready`.
 
 ### 2026-12-08 (documents)
 

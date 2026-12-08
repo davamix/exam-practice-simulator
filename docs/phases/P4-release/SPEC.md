@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Draft v0.1 |
+| **Status** | Ready v0.2 |
 | **Phase** | P4, see [implementation plan §5](../../IMPLEMENTATION_PLAN.md#5-phases) |
 | **Depends on** | P3 |
 | **Branch** | `phase/p4-release` |
@@ -12,7 +12,7 @@ This document holds everything needed to implement the phase. Working on it shou
 
 ## 1. Goal
 
-Version 1.0.0 is published as a GitHub release: one HTML file that the user downloads and double-clicks. Before that, every requirement has a passing result in `ACCEPTANCE.md`, checked on the user's PC with the same file that is released. The app itself is finished: this phase measures its speed, gives it a version, and adds the instructions.
+Version 1.0.0 is published as a GitHub release: one HTML file that the user downloads and double-clicks. Before that, every requirement has a passing result in `ACCEPTANCE.md`, checked on the user's PC with the same file that is released. The app itself is finished: this phase measures its speed, gives it a version, and adds the instructions and the licence.
 
 ## 2. Requirements covered
 
@@ -129,6 +129,7 @@ A question of the end-of-module assessment has the lesson `Assessment`. Every ot
 
 - **D-1, D-2, D-3:** the app is one HTML file. `build/single-file.ts` puts Vite's script and styles into the page, and writes a policy that allows only those two, by hash.
 - **D-4:** no dependency at run time, so the released file holds only this project's code.
+- **D-14:** the project has the MIT licence, in `LICENSE`, with `davamix` as the copyright holder. It covers everything in the repository and the released file. Question files aren't part of either.
 - **PQ-3:** 1.0 is published as a GitHub release in the public repository, with the single HTML file to download and no questions in it.
 - **Plan §4, speed:** NF-9 is tested with a generated bank of 250 questions. The PC of specification §3 counts; CI only reports.
 - **Plan §4, by hand:** the real question file against the counts above, and a whole test by double-clicking the file, by the user on their PC.
@@ -146,7 +147,7 @@ A question of the end-of-module assessment has the lesson `Assessment`. Every ot
 - **P1-D3:** Node.js runs the scripts directly, so imports name the file with its `.ts` extension, and only syntax that can be erased is used.
 - **P1-D5:** the content check compares sequences of 6 words. It never prints the text that it finds, because CI's log is public.
 - **P3-D4:** the page's title and address never change, so the version can't go there.
-- **P3-D12:** app tests take the app's texts from `src/ui/text.ts`. Several compare the whole text of the main screen, so a version shown there would change them (Q1).
+- **P3-D12:** app tests take the app's texts from `src/ui/text.ts`. Several compare the whole text of the main screen, which is one more reason not to show a version there (Q1).
 
 **App test helpers,** in `tests/app/app-test.ts` (P3): `test` opens the built file and fails if the page writes to the console or requests anything. `App` has `importFile`, `startTest`, `answer`, `answerAll`, `finish`, `button` and `question`, which finds the current question in the file by its stem.
 
@@ -166,6 +167,7 @@ A question of the end-of-module assessment has the lesson `Assessment`. Every ot
 - The version 1.0.0 in `package.json`, `package-lock.json` and the page.
 - The content check for the whole history and for the files of a release.
 - The README's instructions: getting the file, opening it and importing questions.
+- The MIT licence.
 - CLAUDE.md's Release section.
 - `ACCEPTANCE.md`, with a result for each of the 57 requirements.
 - The release of 1.0.0, with the user's go-ahead.
@@ -187,6 +189,7 @@ New:
 ```
 tests/app/speed.spec.ts               the limits of NF-9
 docs/phases/P4-release/ACCEPTANCE.md  the acceptance record
+LICENSE                               the MIT licence
 ```
 
 Changed:
@@ -194,12 +197,12 @@ Changed:
 | File | Change |
 |---|---|
 | `build/single-file.ts`, `vite.config.ts` | The version goes into the page. |
-| `package.json`, `package-lock.json` | The version, 1.0.0. |
+| `package.json`, `package-lock.json` | The version, 1.0.0, and the licence. |
 | `scripts/check-content.ts` | `--history`, and files given by their path. |
 | `playwright.config.ts` | Two projects, so that the speed tests run last and alone. |
 | `tests/fixtures/question-files.ts` | `generatedFile` can repeat another file than the example. |
 | `tests/tools/single-file.test.ts`, `check-content.test.ts`, `fixture.test.ts`, `tests/app/foundation.spec.ts` | Their tests. |
-| `README.md` | The instructions. |
+| `README.md` | The instructions, and the licence. |
 | `CLAUDE.md` | Release, Commands and Code structure. |
 
 `src/` changes only if the speed isn't enough, or if a check finds a mistake.
@@ -282,7 +285,7 @@ What follows if an assumption is wrong:
 - **The marked file doesn't work:** stop and ask the user, because the release would have to be something else than one HTML file to download.
 - **The bytes differ:** look for the cause. If it can't be avoided, A1, A3 and A5 are done again on the file built from `main`, before it is published.
 
-#### 4.3.3 Version, content check and README
+#### 4.3.3 Version, content check, README and licence
 
 **The version** is in `package.json`, and nowhere else by hand.
 
@@ -306,6 +309,13 @@ What follows if an assumption is wrong:
 4. **Question files:** the app comes with none. A link to the format (specification, Appendix A), and to `tests/fixtures/lighthouse.json` as a small file to try.
 5. **What it keeps:** nothing. The file is imported again each time the app is opened. A new version replaces the old file.
 6. **Build it** and **How it is made,** as today.
+7. **Licence:** MIT, with a link to `LICENSE`. Question files aren't covered: each has its own terms.
+
+**The licence** (D-14):
+
+- `LICENSE`, at the root, has the standard MIT text, unchanged, with the line "Copyright (c) 2026 davamix". GitHub recognises the standard text, and shows the licence on the repository's page.
+- `package.json` has `"license": "MIT"`, and `npm install --package-lock-only` copies it into `package-lock.json`. That command must change nothing else there.
+- The release notes name the licence, with a link to `LICENSE` at the tag.
 
 #### 4.3.4 Acceptance
 
@@ -356,7 +366,7 @@ No new package. From P1, the build step and the content check. From P3, the app 
 |---|---|---|
 | P4-D1 | Speed is measured inside the page, from the event of the user's action to the first frame that shows the result. | It is what the user notices. Playwright's own time for a click isn't the app's. |
 | P4-D2 | The speed tests run after all the others, one at a time, in a Playwright project of their own. | Six browsers at a time make this PC slow enough to fail them without a mistake in the app. |
-| P4-D3 | The version is in a `<meta>` element, and not on a screen. | The plan wants it in the page, and no requirement asks to show it (Q1). |
+| P4-D3 | The version is in a `<meta>` element, and not on a screen. | The plan wants it in the page, and no requirement asks to show it. The user agreed (Q1). |
 | P4-D4 | The content check learns to read the history, instead of a throwaway script. | Every release needs this check (NF-4), and what it looks for can't be taken back once it is public. |
 | P4-D5 | The released file is the accepted one, shown by its SHA-256. | The checks on one file say nothing sure about another. It also shows that merging changed nothing in the app. |
 | P4-D6 | The README has no status line. | It went out of date in every phase (KF-8). The latest release and plan §5.1 say the same. |
@@ -369,7 +379,7 @@ From plan §3:
 - **A release is public, and can't really be taken back.** Tagging and publishing need the user's go-ahead, whatever the review gates.
 - **No real question content** in the repository, its history, the pull requests or the release (NF-4). GitHub adds the source code of the tag to each release, so the repository's files are in it too. If A2 finds something in the history, stop and ask the user: correcting it means rewriting `main`.
 - **The checks with the real file** (A1, A3) use scripts outside the repository that print only numbers. They take no screenshots and no traces, and are deleted afterwards. `ACCEPTANCE.md` has only counts and times, and the course's name, which specification A.6 already has.
-- **No personal data** in `ACCEPTANCE.md` or in the release notes: of the PC, only the versions and the screen, as in specification §3. No folder with a user's name.
+- **No personal data** in `ACCEPTANCE.md` or in the release notes: of the PC, only the versions and the screen, as in specification §3. No folder with a user's name. The licence names the copyright holder by their GitHub name.
 - **No new dependency, permission, secret or network access.** The release is published from the PC with `gh`. CI keeps its read-only access.
 - **The version element** holds only numbers and dots, so it can't change the page or its policy.
 
@@ -439,7 +449,7 @@ In order. Each task takes one working session or less. T2 to T4 include their te
 | T2 | The speed tests, their Playwright project, and the larger generated file. |
 | T3 | The version in the page, and 1.0.0 in `package.json` and `package-lock.json`. |
 | T4 | The content check with `--history` and with files. |
-| T5 | The README, and CLAUDE.md's Release, Commands and Code structure. |
+| T5 | The README, the licence, and CLAUDE.md's Release, Commands and Code structure. |
 | T6 | The acceptance: the build, A1 to A4, `ACCEPTANCE.md`, and the user's A5 with what comes out of it. Then the pull request. |
 | T7 | After the merge, on `main`: the release with the `release` skill and the user's go-ahead, the checks of the download, and their results in the handover. |
 
@@ -455,6 +465,7 @@ Before the pull request:
 - [ ] Every deliberate bug is caught, and the handover lists them with the tests that caught them
 - [ ] `ACCEPTANCE.md` has the 57 requirements, each with a passing result, and A1 to A5, the user's one included
 - [ ] The README's instructions are enough to get, open and use the app
+- [ ] `LICENSE` has the MIT text, and `package.json` and the README name it
 - [ ] CLAUDE.md's Release section is filled in, and the file is within its budget
 - [ ] Plan §5.4 has no open item
 - [ ] HANDOVER.md is up to date, with every decision
@@ -463,16 +474,15 @@ After the merge, before `phase-close`:
 
 - [ ] 1.0.0 is published on GitHub with the user's go-ahead, and its file has the SHA-256 of `ACCEPTANCE.md` §2
 - [ ] The user has downloaded it, opened it with a double-click, and done a short test
+- [ ] GitHub shows the MIT licence for the repository (`gh repo view --json licenseInfo`)
 - [ ] CLAUDE.md's status and the specification's header row Releases say that 1.0.0 is out
 
 ## 9. Open questions
 
-Q1 and Q2 are for the user. T1 answers Q3 and Q4.
+T1 answers both.
 
 | # | Question | Draft assumption |
 |---|---|---|
-| Q1 | Where does the user see the app's version? | In the downloaded file's name, `exam-practice-simulator-1.0.0.html`, and not on the screen. The page has it in its source. Showing it on the main screen, for example as a small "Version 1.0.0", would be a new requirement: the specification first, then the main screen and its tests. |
-| Q2 | Does the public repository get a licence with 1.0? | No: it stays without one, as it is now. Anyone can see and download the code and the app on GitHub, but has no permission to reuse the code. A licence can be added at any time, and doesn't change the app. |
 | Q3 | Is the app fast enough for NF-9 as it is? | Yes, with less than half of each limit. T1 measures it. |
 | Q4 | Does the file work in Edge when Windows has marked it as downloaded from the internet? | Yes, like the file that the build makes. T1 measures it, and A5 opens such a file with a double-click. |
 
@@ -480,9 +490,12 @@ Q1 and Q2 are for the user. T1 answers Q3 and Q4.
 
 | # | Question | Decision |
 |---|---|---|
+| Q1 | Where the user sees the app's version | In the downloaded file's name, `exam-practice-simulator-1.0.0.html`, and not on the screen. The page has it in its source (P4-D3). |
+| Q2 | A licence for the public repository | Yes, a permissive one, so that anyone can reuse it: MIT (D-14, plan v0.3). T5 adds it. |
 
 ## 10. Change log
 
 | Version | Date | Changes |
 |---|---|---|
 | 0.1 | 2026-12-08 | First draft |
+| 0.2 | 2026-12-08 | First review: Q1 answered as drafted. Q2: the project gets the MIT licence, which is D-14 in plan v0.3. Q3 and Q4 stay open for T1 to measure. Ready to implement. |
