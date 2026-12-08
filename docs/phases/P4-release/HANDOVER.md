@@ -25,11 +25,11 @@ Start or continue phase P4 (Acceptance and release 1.0) of exam-practice-simulat
 
 ## Current state
 
-T1 is done: the app meets both limits of NF-9 as it is (Q3), a file marked as downloaded works in Edge (Q4), and the build gives the same bytes every time. The speed tests run at the end of `npm run check`. The version is 1.0.0, and the page has it.
+T1 is done: the app meets both limits of NF-9 as it is (Q3), a file marked as downloaded works in Edge (Q4), and the build gives the same bytes every time. The speed tests run at the end of `npm run check`. The version is 1.0.0, and the page has it. The content check can read the history and the files of a release, and finds nothing in today's history.
 
 ## Next steps
 
-1. T4: the content check with the history and with files.
+1. T5: the README, the licence and CLAUDE.md.
 
 ## Tasks
 
@@ -40,7 +40,7 @@ The task IDs come from SPEC.md §7.
 | T1 | Done | Every assumption of SPEC.md §4.3.2 holds. The results are below. |
 | T2 | Done | 7 deliberate bugs, all caught |
 | T3 | Done | 10 deliberate bugs, all caught |
-| T4 | To do | |
+| T4 | Done | 25 deliberate bugs, all caught |
 | T5 | To do | |
 | T6 | To do | Needs the user, for A5 |
 | T7 | To do | After the merge. Needs the user's go-ahead, and their check of the download |
@@ -52,6 +52,8 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 | ID | Date | Decision | Reason | Review |
 |---|---|---|---|---|
 | P4-D8 | 2026-12-08 | The speed tests keep no trace when they fail. The other app tests still do. | While Playwright records a trace, it copies the page at each action. That would be part of the time measured. | — |
+| P4-D9 | 2026-12-08 | The tests of the history are in a file of their own, `check-content-history.test.ts`. They also run the command itself, as a copy in the temporary repository. | Each of them needs a repository, and the tests of `check-content.test.ts` don't. SPEC.md §6.1 had no test of the arguments, or of the failure when there is nothing to compare with. | — |
+| P4-D10 | 2026-12-08 | `historyFiles` lists the files of every commit, instead of asking git for every object once. A finding names the first commit that has that version. | Git gives each object with only one of its paths, so a file that was once in `questions/` could be missed if the same content was also in another folder. | — |
 
 ## Measurements of T1
 
@@ -97,12 +99,19 @@ Newest first.
 
 ### 2026-12-08 (implementation)
 
-- Done: T1 to T3.
+- Done: T1 to T4.
 - Deliberate bugs, by task. Each is caught by a named test:
   - T2, speed (5), in `speed.spec.ts`. 1.2 seconds of work before the import, of waiting before it, and of work after it but before the frame: "importing 250 questions". 150 ms of work when the question changes, and the same before the frame: "showing the next question".
   - T2, the generated file (2), in `fixture.test.ts`. One that always repeats the example, and one whose IDs repeat: "the file of the speed tests".
   - T3, in `single-file.test.ts` (7). No version element, and one before the policy: "puts the policy first". A version that isn't checked, isn't checked from its start or to its end, needs only two numbers, or can be empty: "refuses a version of…", "refuses a version with…" and "refuses an empty version".
   - T3, in `foundation.spec.ts` (3). No element, two of them, and a fixed version instead of the one in `package.json`: "the page has the version of package.json".
+  - T4, the history (15), in `check-content-history.test.ts`:
+    - Only the current branch, only branches, or only tags: "only on another branch" and "only on another tag".
+    - Only the last or the first version of each file, and the newest commit first: "changed later". No deleted files: "that was deleted". No subfolders: most of them.
+    - Only the first or the last path of each content: "once in the questions folder". The first wasn't caught until the test also moved the file into the folder.
+    - No messages, only their first line, only their last paragraph, or the author with them: "in a commit's message" and "has each version of a file once".
+    - Sizes counted in characters instead of bytes: all of them.
+  - T4, the command (10), in the same file. The history always or never read, the text printed, and a finding that doesn't fail: "looks at the history only with --history". Only the first file given, or files only with `--history`: "looks at every file given". A missing file or an unknown option ignored: "fails when a file given isn't there". Nothing to compare with that passes, or that always fails: "fails with --history when there is no question file".
 
 ### 2026-12-08 (review)
 

@@ -2,12 +2,16 @@
 //
 // It looks at every file git tracks, and every new one it doesn't ignore. It never prints the text it finds, because
 // CI's log is public. In CI there is no `questions/`, so only the first part applies.
+//
+// Before a release: `npm run check:content -- --history <file> …` also looks at the whole history, and at each file
+// given, such as the one to be released.
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { parseArgs } from 'node:util';
 
 export interface RepositoryFile {
-  /** From the repository's root, with `/`. */
+  /** From the repository's root, with `/`. In the history, the commit comes after it. */
   path: string;
   content: string;
 }
@@ -65,11 +69,57 @@ export function findContent(files: readonly RepositoryFile[], texts: readonly So
   });
 }
 
+/** What git prints, in the repository with this root. */
+function git(root: string, args: readonly string[], input = ''): Buffer {
+  return execFileSync('git', args, { cwd: root, input, maxBuffer: 2 ** 30 });
+}
+
 function repositoryFiles(root: string): RepositoryFile[] {
-  const list = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], { cwd: root, encoding: 'utf8' });
+  const list = git(root, ['ls-files', '-z', '--cached', '--others', '--exclude-standard']).toString();
   return [...new Set(list.split('\0'))]
     .filter((path) => path !== '' && existsSync(join(root, path)))
     .map((path) => ({ path, content: readFileSync(join(root, path), 'utf8') }));
+}
+
+/** The content of these git objects, by hash. */
+function objectContents(root: string, hashes: readonly string[]): Map<string, string> {
+  const contents = new Map<string, string>();
+  const output = git(root, ['cat-file', '--batch'], hashes.map((hash) => `${hash}\n`).join(''));
+  // For each object, a line with its hash, type and size, then the content and a line feed.
+  for (let start = 0; start < output.length;) {
+    const contentStart = output.indexOf('\n', start) + 1;
+    const [hash, , size] = output.toString('utf8', start, contentStart - 1).split(' ');
+    if (hash === undefined || size === undefined) throw new Error(`git has no object ${hash}`);
+    const end = contentStart + Number(size);
+    contents.set(hash, output.toString('utf8', contentStart, end));
+    start = end + 1;
+  }
+  return contents;
+}
+
+/** Every version of every file, on every branch and tag, and the message of every commit. */
+export function historyFiles(root: string): RepositoryFile[] {
+  // The oldest first, so that each version is shown with the commit that added it. `--all` has the remote branches too.
+  const commits = git(root, ['rev-list', '--all', '--topo-order', '--reverse']).toString().split('\n').filter((hash) => hash !== '');
+  const versions = new Map<string, { path: string; hash: string; commit: string }>();
+  for (const commit of commits) {
+    // Each entry is "<mode> <type> <hash>", a tab and the path.
+    for (const entry of git(root, ['ls-tree', '-r', '-z', '--full-tree', commit]).toString().split('\0')) {
+      const [, hash, path] = /^\d+ blob (\w+)\t(.+)$/s.exec(entry) ?? [];
+      const version = `${hash} ${path}`;
+      if (hash !== undefined && path !== undefined && !versions.has(version)) versions.set(version, { path, hash, commit });
+    }
+  }
+
+  const contents = objectContents(root, [...commits, ...new Set([...versions.values()].map((version) => version.hash))]);
+  const shortHash = (commit: string) => commit.slice(0, 7);
+  return [
+    ...[...versions.values()].map(({ path, hash, commit }) =>
+      ({ path: `${path} in commit ${shortHash(commit)}`, content: contents.get(hash)! })),
+    // A commit's message comes after its first empty line.
+    ...commits.map((commit) =>
+      ({ path: `the message of commit ${shortHash(commit)}`, content: contents.get(commit)!.replace(/^.*?\n\n/s, '') })),
+  ];
 }
 
 function questionFiles(root: string): string[] {
@@ -81,19 +131,30 @@ function questionFiles(root: string): string[] {
 }
 
 if (import.meta.main) {
+  const { values, positionals } = parseArgs({ options: { history: { type: 'boolean', default: false } }, allowPositionals: true });
   const root = join(import.meta.dirname, '..');
   const sources = questionFiles(root);
   const texts = sources.flatMap((path) => textsOf(JSON.parse(readFileSync(path, 'utf8'))));
   const files = repositoryFiles(root);
-  const findings = findContent(files, texts);
+  const history = values.history ? historyFiles(root) : [];
+  const given = positionals.map((path) => ({ path, content: readFileSync(path, 'utf8') }));
+  const findings = findContent([...files, ...history, ...given], texts);
+  const checked = [
+    `${files.length} files`,
+    ...(values.history ? [`${history.length} versions and messages in the history`] : []),
+    ...(given.length > 0 ? [`${given.length} given file(s)`] : []),
+  ].join(', ');
 
   for (const { path, problem } of findings) console.error(`${path} ${problem}`);
   if (findings.length > 0) {
-    console.error('Real question content must not be in the repository.');
+    console.error('Real question content must not be in the repository, in its history or in a release.');
     process.exitCode = 1;
   } else if (sources.length > 0) {
-    console.log(`No real question content: ${files.length} files checked against ${texts.length} texts of ${sources.length} question file(s).`);
+    console.log(`No real question content: ${checked} checked against ${texts.length} texts of ${sources.length} question file(s).`);
+  } else if (values.history) {
+    console.error('No file in questions/: without a question file to compare with, checking the history proves nothing.');
+    process.exitCode = 1;
   } else {
-    console.log(`No file in questions/: ${files.length} files checked. There is no question file here to compare their text with.`);
+    console.log(`No file in questions/: ${checked} checked. There is no question file here to compare their text with.`);
   }
 }
