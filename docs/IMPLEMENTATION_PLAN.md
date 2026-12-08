@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Status** | v0.2, agreed |
-| **Last updated** | 2026-12-07 |
-| **Based on** | [SPECIFICATION.md](SPECIFICATION.md) v0.4 |
+| **Status** | v0.3, agreed |
+| **Last updated** | 2026-12-08 |
+| **Based on** | [SPECIFICATION.md](SPECIFICATION.md) v0.6 |
 | **Kit** | phase-kit, contract 1 |
 
 [SPECIFICATION.md](SPECIFICATION.md) says *what* the project does. This plan says *how* it is built: the stack, the technical decisions, the architecture and the phases of work. Each phase gets its own specification and handover documents. Like the specification, it is a living document for every release.
@@ -67,6 +67,7 @@ The versions are the current ones on 2026-12-07, read from npm. P1 pins them in 
 | D-11 | Every text the app shows is in one file, `src/ui/text.ts`. | One place to review the wording. The specification fixes only "Choose N". |
 | D-12 | There is one light theme. | The specification doesn't ask for themes, and the PC of §3 uses the light mode. A second theme would double the contrast checks of NF-11. |
 | D-13 | No linter or formatter. | The compiler's strict mode, D-5 and the tests cover what matters at this size. `typescript-eslint` doesn't support TypeScript 7 yet: it needs a version below 6.1. |
+| D-14 | The project has the MIT licence, in `LICENSE`, with `davamix` as the copyright holder. It covers everything in the repository and the released file. Question files aren't part of either. | The user wants anyone to be able to reuse it. MIT is short and well known, and asks only to keep its notice. With no dependency at run time (D-4), the released file has no code under another licence. The holder is the GitHub name, because the repository never gets personal data. |
 
 ## 2. Architecture
 
@@ -236,6 +237,7 @@ The summaries below are the source for each phase's own SPEC.md, which expands t
   - The speed of NF-9, measured on the PC, and what is needed to meet it.
   - `ACCEPTANCE.md`: how each requirement was checked, and the result. It includes the import of the real file against the counts of specification A.6, and the scenario of the brief: import, choose the number of questions, answer to the end, and see the score with the failed questions.
   - The README's instructions: getting the file, opening it and importing questions.
+  - The licence (D-14).
   - CLAUDE.md's Release section, with the version set in `package.json` and written into the page by the build.
   - The release, with the `release` skill and the user's go-ahead (PQ-3).
 - **Done when:** every requirement has a passing result in `ACCEPTANCE.md`, §5.4 has no open item, and 1.0.0 is published and opens on the PC from its download.
@@ -304,3 +306,4 @@ None is planned from the start: npm scripts build and test the app, and Playwrig
 |---|---|---|
 | 0.1 | 2026-12-07 | First draft, based on specification v0.4. |
 | 0.2 | 2026-12-07 | First review: PQ-1 to PQ-3 answered as drafted. The plan is agreed. |
+| 0.3 | 2026-12-08 | From the P4 spec review (P4 Q2): added D-14, the MIT licence, which P4 adds. Based on specification v0.6, whose changes since v0.4 needed none here. |
