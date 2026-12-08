@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | In progress: T1 to T6 are done, and pull request [#4](https://github.com/davamix/exam-practice-simulator/pull/4) is open. T7, the release, comes after the merge |
+| **Status** | In progress: pull request [#4](https://github.com/davamix/exam-practice-simulator/pull/4) is merged, and T7, the release, has started |
 | **Spec** | [SPEC.md](SPEC.md), version v0.2 |
 | **Branch** | `phase/p4-release` |
 | **Last session** | 2026-12-08 |
@@ -19,22 +19,24 @@ Start or continue phase P4 (Acceptance and release 1.0) of exam-practice-simulat
 1. Use the phase-kit:phase-start skill for P4. Read only docs/phases/P4-release/HANDOVER.md and SPEC.md; they contain everything needed.
 2. Carry on from "Next steps" in the handover. Work through the tasks in SPEC.md §7 in order: T1 to T6 on branch phase/p4-release, with a commit after each task once the checks pass, and T7 on main after the merge.
 3. Follow SPEC.md. If something in it is wrong or unclear, follow the review gates in CLAUDE.md. Record every decision or deviation in the handover.
-4. T1 to T6 are done, and pull request #4 is open. If it has review comments, deal with them on the branch. If it is already merged, stay on main and do T7: the file built there must have the SHA-256 of ACCEPTANCE.md §2. If real question content is found in the git history, stop and ask me. In T7, show me the release notes, and tag and publish only when I say so. Close the phase only after the release. If you need a document other than these two, note it in the handover as a gap.
-5. If the pull request isn't merged, use the phase-kit:handover skill before the session ends, and wait for me to merge it. After the merge, record the release and the checks of the download in the handover, straight on main.
+4. T1 to T6 are done and merged. A second pull request from the same branch adds a link to the README, and I must merge it before the release. After that, stay on main and do T7: the file built there must have the SHA-256 of ACCEPTANCE.md §2. If real question content is found in the git history, stop and ask me. In T7, show me the release notes, and tag and publish only when I say so. Close the phase only after the release. If you need a document other than these two, note it in the handover as a gap.
+5. If that pull request isn't merged yet, wait for me to merge it. After the release, record the release and the checks of the download in the handover, straight on main.
 ```
 
 ## Current state
 
-T1 to T6 are done, and pull request [#4](https://github.com/davamix/exam-practice-simulator/pull/4) is open. Every requirement passes, as `ACCEPTANCE.md` says: the automated tests, A1 to A4, and the user's A5, all with the file of its §2. 1.0.0 isn't tagged or published yet.
+T1 to T6 are done and merged, with pull request [#4](https://github.com/davamix/exam-practice-simulator/pull/4). Every requirement passes, as `ACCEPTANCE.md` says: the automated tests, A1 to A4, and the user's A5, all with the file of its §2.
 
-`npm run check` passes on the user's PC, on commit `c0a32e8`: the type check, 292 core, text and tool tests, 73 app tests in Edge 158, and the content check, which compared the files with the real question file. Only documents changed after it. CI passes too. All 44 deliberate bugs are caught.
+T7 has started. On `adb86be`, the merge on `main`, `npm run check` and CI pass, the file has the SHA-256 of `ACCEPTANCE.md` §2, and the content check finds nothing in the history, the file, the release notes and the pull requests. GitHub shows the MIT licence.
+
+The user agreed to publish with the release notes that they saw, once the README links to [aws-skillbuilder-printable](https://github.com/davamix/aws-skillbuilder-printable), which makes question files. A second pull request from this branch has that change. 1.0.0 isn't tagged or published yet.
 
 The app's own code didn't change in this phase. It meets both limits of NF-9 as it is (Q3), a file marked as downloaded works in Edge (Q4), and the build gives the same bytes every time.
 
 ## Next steps
 
-1. Deal with the review comments on the pull request, if there are any. The user merges it.
-2. After the merge, T7 on `main`, with the `release` skill and CLAUDE.md's Release section. The file must have the SHA-256 of `ACCEPTANCE.md` §2. Show the user the release notes, and tag and publish only with their go-ahead.
+1. The user merges the second pull request, with the README's link.
+2. The steps of the `release` skill again, on the new commit of `main`: the build, its SHA-256 and the content check. Then tag and publish. If the SHA-256 or the release notes aren't the ones that the user agreed to, ask first.
 3. The checks after the release (SPEC.md §6.2): Claude compares the published file's SHA-256, and the user downloads the file with Edge and does a short test. If Edge or Windows shows a warning, the README mentions it.
 4. The results go into this handover, straight on `main`. Then `phase-close`.
 
@@ -49,8 +51,8 @@ The task IDs come from SPEC.md §7.
 | T3 | Done | 10 deliberate bugs, all caught |
 | T4 | Done | 25 deliberate bugs, all caught |
 | T5 | Done | CLAUDE.md is within its budget |
-| T6 | In review | A1 to A5 pass. 2 deliberate bugs, both caught |
-| T7 | To do | After the merge. Needs the user's go-ahead, and their check of the download |
+| T6 | Done | A1 to A5 pass. 2 deliberate bugs, both caught |
+| T7 | In progress | The user agreed to publish, after the README's link. Then it needs their check of the download |
 
 ## Decisions and deviations
 
@@ -62,6 +64,7 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 | P4-D9 | 2026-12-08 | The tests of the history are in a file of their own, `check-content-history.test.ts`. They also run the command itself, as a copy in the temporary repository. | Each of them needs a repository, and the tests of `check-content.test.ts` don't. SPEC.md §6.1 had no test of the arguments, or of the failure when there is nothing to compare with. | — |
 | P4-D10 | 2026-12-08 | `historyFiles` lists the files of every commit, instead of asking git for every object once. A finding names the first commit that has that version. | Git gives each object with only one of its paths, so a file that was once in `questions/` could be missed if the same content was also in another folder. | — |
 | P4-D11 | 2026-12-08 | The keyboard test of `whole-app.spec.ts` also goes to the previous question. | Found while writing the row of NF-10: "every action", but the test only passed over that button, and never pressed it. The app needed no change. | — |
+| P4-D12 | 2026-12-08 | The README links to aws-skillbuilder-printable, as the tool that makes question files. It goes through a second pull request from this branch, and the tag goes on the commit that has it. | The user asked for it when they saw the release notes. The notes link to the README at the tag. | Agreed |
 
 ## Measurements of T1
 
