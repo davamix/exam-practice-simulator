@@ -11,10 +11,18 @@ Download `exam-practice-simulator-<version>.html` from the [latest release](http
 1. Double-click the file. It opens in your browser, and works without an internet connection.
 2. Choose "Import a question file", and then your file.
 3. Set the number of questions, and start the test.
+
+   <img src="docs/images/main-screen.png" width="560" alt="The main screen with a course loaded: its name, the number of questions for the test, and the button to start it">
+
 4. Answer each question to go on to the next one. "Choose 2" means that the question needs two options. Until you finish, you can go back and change any answer.
+
+   <img src="docs/images/question.png" width="560" alt="Question 2 of 5, which says “Choose 2”: two options are selected, and the others are disabled">
+
 5. Finish the test. You see your score, and each question you failed with the correct options, yours, and the explanations that the file has.
 
-After that, "New test" starts again with the same file.
+   <img src="docs/images/review.png" width="560" alt="The end of the test: 3 of 5 correct, and the two failed questions with the correct options, the user’s answers and the explanations">
+
+After that, "New test" starts again with the same file. The pictures show the invented course of [lighthouse.json](tests/fixtures/lighthouse.json).
 
 ## Question files
 
