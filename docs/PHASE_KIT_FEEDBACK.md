@@ -24,6 +24,7 @@ New problems are added as they are found, with the next `KF-n`.
 | KF-9 | Medium | `phase-close`, contract §9 | Feedback for the kit is collected only at a phase's close, and only as issues |
 | KF-20 | Medium | `deliberate_bugs.py` | A test file that doesn't load counts as a caught bug |
 | KF-22 | Medium | `deliberate_bugs.py`, `deliberate-bugs` | A test that fails for another reason, such as a timeout, counts as catching the bug |
+| KF-23 | Medium | `handover`, `phase-close`, `release` | Nothing says when a release's last phase is closed, since its release comes after the merge |
 | KF-10 | Low | The kit's repository, `project-init` | No `.gitattributes`, so line endings change on Windows |
 | KF-11 | Low | `deliberate_bugs.py` | Vitest's and Playwright's test names start with "ts" |
 | KF-12 | Low | `deliberate-bugs` | A bug that the compiler must catch can't count as caught |
@@ -103,6 +104,16 @@ KF-1 to KF-4 and KF-11 have a patch that was tried: see [the appendix](#appendix
 - **What happened:** P3's app tests run in a browser, and 4 of 28 bugs were credited to tests that had nothing to do with them. A click had hung for longer than the short wait set for these runs, on a busy PC. One of the four had no other failure, so nothing had shown yet that a test catches it. The total said `caught 28 of 28`. It was noticed only because the names didn't fit the bugs. With longer waits, the right tests caught all four.
 - **Cause:** the script looks only at which tests failed. The run without a bug doesn't help: it passes most of the time.
 - **Suggested change:** print the first line of each failure next to the test's name, so a timeout stands out from a failed assertion. In the skill, say to check that each name fits its bug, and what to do with slow tests: normal waits, fewer at a time.
+
+### KF-23: when is a release's last phase closed?
+
+- **What happened:** found while writing the documents of P4, this project's first release. Contract §7 says that the last phase "ends with the `release` skill", and this plan counts the published release in what makes P4 done. But `release` works only on a merged `main`, and the skills around the merge don't mention it:
+  - `handover` opens the pull request when every done criterion passes, "apart from those that need the pull request itself". A criterion about the release needs the merge.
+  - `phase-close` runs once the pull request is merged, and ticks every criterion. Followed as written, it marks the phase `Done` before anything is released.
+  - `phase-start`, in a new session after the merge, switches back to the phase's branch.
+- **What was done here:** P4's SPEC has the release as its own task after the merge, its done criteria in two groups, and `phase-close` after the release. The handover's prompt says to stay on `main`.
+- **Suggested change:** say the order in contract §7: pull request, merge, `release`, `phase-close`. In `phase-close`, for a release's last phase, check that the release is published before marking it `Done`. In the SPEC template, a second group of done criteria for what comes after the merge.
+- **Also:** no skill says where the template of `ACCEPTANCE.md` is. A session that builds the phase reads only its two documents, so `phase-docs` should name the template in the SPEC of a release's last phase.
 
 ## Low
 
