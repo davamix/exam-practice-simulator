@@ -25,11 +25,11 @@ Start or continue phase P4 (Acceptance and release 1.0) of exam-practice-simulat
 
 ## Current state
 
-Only the documents exist. SPEC.md is agreed. Its two open questions, Q3 and Q4, are for T1 to measure. No code is written, and the branch doesn't exist yet.
+T1 is done: the app meets both limits of NF-9 as it is (Q3), a file marked as downloaded works in Edge (Q4), and the build gives the same bytes every time. No code is written yet.
 
 ## Next steps
 
-1. T1: the measurements of SPEC.md §4.3.2, starting with the speed.
+1. T2: the speed tests.
 
 ## Tasks
 
@@ -37,7 +37,7 @@ The task IDs come from SPEC.md §7.
 
 | Task | Status | Notes |
 |---|---|---|
-| T1 | To do | |
+| T1 | Done | Every assumption of SPEC.md §4.3.2 holds. The results are below. |
 | T2 | To do | |
 | T3 | To do | |
 | T4 | To do | |
@@ -51,6 +51,27 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 
 | ID | Date | Decision | Reason | Review |
 |---|---|---|---|---|
+
+## Measurements of T1
+
+In Edge 158.0.4370.61, from `file://`, on 2026-12-08, with throwaway scripts outside the repository. The build is of commit `f5eb33d`.
+
+**Speed (Q3),** in milliseconds, measured as SPEC.md §4.3.1 says. The generated file has 250 questions with the longest texts of NF-6 (1,016,467 bytes), and the real one 248 (440,955 bytes). Each import was on a new page, 10 times; Next was clicked 100 times.
+
+| | Import: median | Import: longest | Next: median | Next: longest |
+|---|---|---|---|---|
+| Limit | | 1,000 | | 100 |
+| Window of 2552 × 1308, generated file | 17 | 39 | 6 | 7 |
+| Window of 2552 × 1308, real file | 12 | 13 | 5 | 6 |
+| No window, generated file | 16 | 296 | 5 | 7 |
+| No window, real file | 11 | 12 | 5 | 7 |
+
+- So Q3 is as assumed: every time is under half of its limit. The 296 ms is a wait of about 300 ms for a frame, soon after Edge starts. It came up in other tries too, with a window and without one, and not in the app's own work.
+- The browser's own timing of the click agrees. It leaves out what takes less than 16 ms, so it has nothing for the app as it is. With 20, 50 and 150 ms of extra work in the click, the script measured 22–24, 52–54 and 152–153 ms, and the browser, which rounds to 8 ms, 24–32, 56–64 and 160 ms.
+
+**A file marked as downloaded (Q4).** A copy named `exam-practice-simulator-1.0.0.html`, with `ZoneId=3` in its stream `Zone.Identifier`. Its script and styles work, it imports the example and starts a test, and nothing is written to the console. It is the same with Playwright's options and in an Edge started without them, with a new profile. The double-click is the user's check, A5.
+
+**The same bytes.** Three builds in this folder, and one in a fresh clone in another folder after `npm ci`, have the same SHA-256.
 
 ## Known issues
 
