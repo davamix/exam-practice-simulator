@@ -145,6 +145,17 @@ test('a whole test, from the import to the next one, works with the keyboard alo
   await press('Enter');
   await expect(app.title(text.position(4, 4))).toBeVisible();
   await expect(app.stem).toBeFocused();
+
+  // One question back, to the final one again, and the end.
+  await press('Tab', 'Tab', 'Tab', 'Tab');
+  await expect(app.button(text.previous)).toBeFocused();
+  await press('Enter');
+  await expect(app.title(text.position(3, 4))).toBeVisible();
+  await expect(app.stem).toBeFocused();
+  await press('Tab', 'Tab', 'Tab', 'Tab', 'Tab');
+  await expect(app.button(text.final)).toBeFocused();
+  await press('Enter');
+  await expect(app.title(text.position(4, 4))).toBeVisible();
   await press('Tab', 'Tab', 'Tab', 'Tab', 'Tab');
   await expect(app.button(text.finishTest)).toBeFocused();
   await press('Enter');
