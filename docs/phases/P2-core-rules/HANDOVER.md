@@ -58,6 +58,21 @@ None is known: connecting the core to the screens is P3's own scope.
 | ID | What | For |
 |---|---|---|
 
+## For later phases
+
+What this phase leaves for a later one: a decision, a limit, something left out of scope, a pitfall. `handover` adds items as they come up, `phase-close` completes the section, and `phase-docs` reads it when it writes a later phase's documents. For: a phase ID, several (`P4, P5`), or `Any`. What: the knowledge itself, in a sentence or two. Where: the exact place that says more, a file and section, or an ID.
+
+| For | What | Where |
+|---|---|---|
+| Any | The import check gives the first problem in the order of Appendix A's fields, not of the file's text (P2-D2), as one broken rule with its field and its place (P2-D1). A question without a usable ID is named by its position (P2-D3). | SPEC.md §4.3.1, §4.5 |
+| Any | Inside `question-file.ts`, the first problem is thrown, and `readQuestionFile` turns it into its result, so the order of the checks is the order of the lines (P2-D10). A new check goes where its field is in Appendix A. | P2-D10 |
+| Any | Texts from a file are kept exactly as they are, never trimmed or normalised. The one exception is an explanation that is empty or has only spaces, which becomes null, so the review never shows an empty one (P2-D4). | SPEC.md §4.3.1, P2-D4 |
+| Any | The state keeps the test length as the user typed it, so a value that isn't allowed can stay on the screen, and `parseTestLength` decides (P2-D5). That is why the field is a text field, not `type="number"` (P3-D6). | P2-D5; P3's SPEC.md §4.5, P3-D6 |
+| Any | Selections are sets of source keys, not positions in the order shown (P2-D8). Keys are unique in a question, because the import checks it. | P2-D8 |
+| Any | `drawTest` shuffles the whole bank and takes the first questions, then shuffles each one's options, all with one random source in that order. The example's draw in the tests depends on it: a change to the draw, such as a filter by module, changes the numbers that give it. | SPEC.md §4.3.3 |
+| Any | The percentage is `Math.round(correctCount * 100 / testLength)`, multiplying first: dividing first rounds 40 scores wrongly, 23 of 40 among them. Rule 6 can give 100% with a failed question, such as 247 of 248. | SPEC.md §4.3.5 |
+| Any | `scripts/check-content.ts` keeps its own simple reading of a question file, without the import check: it must work even on a file that the import would refuse. | SPEC.md §3, Out of scope |
+
 ## How to verify
 
 - `npm run check` runs everything. `npm test -- tests/core` runs only the rules, in less than a second.

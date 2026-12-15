@@ -85,6 +85,23 @@ None. This is the last phase of 1.0, so it can't leave any for this release.
 | ID | What | For |
 |---|---|---|
 
+## For later phases
+
+What this phase leaves for a later one: a decision, a limit, something left out of scope, a pitfall. `handover` adds items as they come up, `phase-close` completes the section, and `phase-docs` reads it when it writes a later phase's documents. For: a phase ID, several (`P4, P5`), or `Any`. What: the knowledge itself, in a sentence or two. Where: the exact place that says more, a file and section, or an ID.
+
+| For | What | Where |
+|---|---|---|
+| Any | Left out of 1.0: other browsers than Edge, phones, hosting the app on a web address, and a release made by CI, which can only read the repository. | SPEC.md §3, Out of scope |
+| Any | NF-9 is measured inside the page, from the event of the user's action to the first frame that shows the result, and every time must be within its limit, not their average (P4-D1). In 1.0 the longest times were 39 ms for an import and 7 ms for Next, apart from a wait of about 300 ms for a frame soon after Edge starts. | SPEC.md §4.3.1, P4-D1; this handover, "Measurements of T1" |
+| Any | The speed tests run after all the others, one at a time, because six browsers at a time slow this PC enough to fail them (P4-D2). They keep no trace when they fail, because recording one copies the page at each action (P4-D8). In CI they only print. | SPEC.md §4.3.1, P4-D2, P4-D8 |
+| Any | The version is only in `package.json`. The build writes it into `<meta name="version">`, and fails unless it is three numbers with dots; no screen shows it, and the user sees it in the file's name (P4-D3). | SPEC.md §4.3.3, P4-D3 |
+| Any | The build gives the same bytes every time, here and in a fresh clone, so the released file is shown to be the accepted one by its SHA-256 (P4-D5). A change that makes two builds differ breaks that check. | P4-D5; this handover, "Measurements of T1" |
+| Any | Claude's checks with the real file use throwaway scripts outside the repository that print only numbers, never `playwright test`: the trace of a failed test keeps the page's content. | SPEC.md §2.2 (Pitfalls), §5 |
+| Any | `historyFiles` lists the files of every commit, because git gives each object with only one of its paths (P4-D10). Its tests need a git repository of their own, so they are in `check-content-history.test.ts` (P4-D9). | P4-D9, P4-D10 |
+| Any | Writing `ACCEPTANCE.md` found a gap: the keyboard test passed over Previous and never pressed it (P4-D11). A release's acceptance reads each named test against the whole requirement. | SPEC.md §4.3.4, P4-D11 |
+| Any | A file marked as downloaded (`Zone.Identifier` with `ZoneId=3`) works in Edge, and neither Edge nor Windows warned the user when they downloaded 1.0.0, so the README mentions no warning. | This handover, "Measurements of T1" and "Current state"; SPEC.md §9.1, Q4 |
+| Any | The README describes the released version, and has no status line: it went out of date in every phase (P4-D6). | P4-D6 |
+
 ## How to verify
 
 `npm run check`, then the checks of SPEC.md §6.2. `ACCEPTANCE.md` has their results.
