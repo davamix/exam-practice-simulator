@@ -72,6 +72,19 @@ Connections to other phases left for later. ID `—` until `phase-close` registe
 | ID | What | For |
 |---|---|---|
 
+## For later phases
+
+What this phase leaves for a later one: a decision, a limit, something left out of scope, a pitfall. `handover` adds items as they come up, `phase-close` completes the section, and `phase-docs` reads it when it writes a later phase's documents. For: a phase ID, several (`P4, P5`), or `Any`. What: the knowledge itself, in a sentence or two. Where: the exact place that says more, a file and section, or an ID.
+
+| For | What | Where |
+|---|---|---|
+| Any | Edge asks before closing, reloading or leaving a `file://` page with Back only once the user has clicked or pressed a key in it, with a window and without one. During a test, the user always has. | This handover, "Measurement for TQ-14"; SPEC.md §9.1, Q1 |
+| Any | In Playwright, that question is a dialog of the type `beforeunload`: `dismiss()` stays and `accept()` leaves. Only `page.close({ runBeforeUnload: true })` asks on closing, and after `dismiss()`, `page.reload()` and `page.goBack()` never finish, so they need a short timeout. | This handover, "Measurement for TQ-14" |
+| Any | The build fails, instead of escaping, when the script has `</script` or `<!--`, the styles have `</style`, or either has a carriage return, which would change its hash (P1-D1). Code and styles must avoid them. | SPEC.md §4.3.2, P1-D1 |
+| Any | The content check looks for 6 words in a row from a question file. With the real file, that covers every stem and explanation, but only 513 of its 1,019 options: the shorter ones, such as a service's name, can't be told from ordinary text. It reads no images, so it can't check a screenshot. | SPEC.md §4.3.3, P1-D5 |
+| Any | The compiler options of the three TypeScript projects are in `tsconfig.base.json`, which each of them extends. A new project extends it too, so the strict rules stay the same everywhere. | P1-D7 |
+| Any | Tests of randomness go through evenly spread random values and count the results, so they are exact and never fail by chance. The test of `shuffle` does it, and the draw's test follows it. | SPEC.md §6.1; `tests/core/shuffle.test.ts` |
+
 ## How to verify
 
 1. `npm ci`, then `npm run check`: it ends with "No real question content", compared with the texts of 1 question file.

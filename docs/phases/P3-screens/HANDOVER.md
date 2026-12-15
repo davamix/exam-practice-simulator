@@ -95,6 +95,23 @@ None is known. The speed of NF-9 and the version in the page are P4's own scope.
 | ID | What | For |
 |---|---|---|
 
+## For later phases
+
+What this phase leaves for a later one: a decision, a limit, something left out of scope, a pitfall. `handover` adds items as they come up, `phase-close` completes the section, and `phase-docs` reads it when it writes a later phase's documents. For: a phase ID, several (`P4, P5`), or `Any`. What: the knowledge itself, in a sentence or two. Where: the exact place that says more, a file and section, or an ID.
+
+| For | What | Where |
+|---|---|---|
+| Any | Left out of 1.0: dragging a file onto the page, and a dark theme. There is one light theme (D-12), and a second one would double the contrast checks. | SPEC.md §3, Out of scope; specification §10 |
+| Any | During a test, the page has nothing that tells the answer or where the question comes from: no key, ID, module or lesson, not even in an attribute (P3-D11, TQ-10, TQ-11). The tests compare the test screen's whole text, and look in every attribute. | SPEC.md §4.3.4, §6.1, P3-D11 |
+| Any | After a change that removes or disables the button used, the focus goes to the stem or to the screen's heading, and the window to its top (P3-D1); a new action needs its row in the table of the focus. Controls have a `scroll-margin`, because Edge otherwise cuts off the outline of a control that Tab scrolls into view (P3-D18). | SPEC.md §4.3.7, P3-D1, P3-D18 |
+| Any | Texts are at most 36em wide, not a width in `ch`: at 36em the real file's longest line has 88 characters, within NF-8's 90, and at 38em it has 93 (P3-D7). Long words break with `overflow-wrap: anywhere`, grid and flex items that hold text need `min-width: 0`, and nothing has a fixed height or hides a text. | SPEC.md §4.3.8, P3-D7; this handover, "Measurements of T1" |
+| Any | The contrast of 4.5:1 holds for disabled controls, and for buttons under the mouse too (P3-D8, P3-D19). axe skips disabled controls, so the test "every screen passes axe, and every text has a contrast of 4.5:1" measures the computed colours itself. | SPEC.md §4.3.8; `tests/app/layout.spec.ts` |
+| Any | Edge keeps the page's title and address in its history, on disk, so neither ever changes (P3-D4). It writes the state of a control that isn't in a form with `autocomplete="off"` about a second after it changes, so the tests "on disk" close Edge on each screen: a new screen needs its own case there. | P3-D4, P3-D17; this handover, "Measurements of T1"; `tests/app/whole-app.spec.ts` |
+| Any | App tests can replace `Math.random` and `File.prototype.text` before the app starts (P3-D9). axe uses `Math.random` in the page, so `fixDraw` gives the page its own function back once the app has started. | P3-D9; this handover's session log, 2026-12-07 (implementation) |
+| Any | Playwright reports every choice of a file as a change, so the test of choosing the same file again checks that the file control is emptied (P3-D15). `App` always listens for the file dialog: otherwise a key pressed at once can open the browser's own. | P3-D15; this handover's session log, 2026-12-07 (implementation) |
+| Any | In Edge 158, Enter on an option submits its form only if the form has a submit button, and the options' form has none. Its handler that stops a submission stays, because the HTML standard lets a browser submit it (P3-D16). | SPEC.md §4.3.4, §9.1 Q5, P3-D16 |
+| Any | A confirmation opens with the focus on the choice that changes nothing, so a second Enter can't end a test (P3-D10). Confirming removes the dialog before it sends the action, so the dialog can't move the focus after the new screen has set it. | SPEC.md §4.3.5, P3-D10 |
+
 ## How to verify
 
 1. `npm run check`. Afterwards, `test-results/app/layout-*/` has the screenshots of every screen with long texts.
